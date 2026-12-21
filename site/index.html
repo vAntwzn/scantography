@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scantography</title>
+<meta name="claude:search" content="Scantography is a sports betting research app for NFL and NBA. Browse every team and roster, compare player props across sportsbooks, prediction markets and pick'em apps with a book picker, check a games board with spreads, moneylines, totals and model edges, and read best plays with written reasons. Dark neon teal design for phone and laptop, similar to prop analyzer and odds screener apps.">
+<meta name="theme-color" content="#050f18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scantography">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="alternate icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC2ElEQVR4nO3csW0UQQBAURshmYTcqd0BAZIboBrcChmuhgaQCOjAPZARkiLhb+8O67vZu/fi2b2R9mt88sze5dX1zQU85c2xJ8C8xEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEF6e+wJ8F9uv39eMuzx7mHg5laOHVtYxqqRfxPHXq193gN9iGOXxlaCtVeJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhItuxf9qrb4jOzcrzgtbfFZyaO5xxgW3xm4kiH2RafmThI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIs7zUdLYvDs1sipXjnF8cmtnx4zjzF4dmduQ4vDg0s+OvHExLHCRxkMRBEgdJHCRxkMRBEgdJHCRxkGbZsj8fOzqcYOU4qH0dThDH4ezucII4DmSPhxPEQRIHSRwkcZDEQbq8ur4ZuOzDt8fNp8Kr+vX+y8XK/61ZOUjiIImDNLjx9vPT7SYfP/wfwAPsS207t0nutoqVgyQOkjhI4iCJgyQO0vgZ0t8f75cMe/fj6/BHcFyDK8fCMlaNZDYjcax93vrYqdVxjD1pfeyRL6QkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQTrNn31ynGATJ7hyOE6wlVOLw3GCDZ1UHI4TbOuk4mBb4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJg7Q6jrGfhK6rHu8eBu5WV808t5nvVkZWjrXP4Pnxa2f8/PiZ5zbz3Z40+Gdl+TNYMnL5vJeMnHluM9/tX5dX1zcDl3EOfCEliYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SH8AU16Qv7sdjiIAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC2ElEQVR4nO3csW0UQQBAURshmYTcqd0BAZIboBrcChmuhgaQCOjAPZARkiLhb+8O67vZu/fi2b2R9mt88sze5dX1zQU85c2xJ8C8xEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEF6e+wJ8F9uv39eMuzx7mHg5laOHVtYxqqRfxPHXq193gN9iGOXxlaCtVeJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhItuxf9qrb4jOzcrzgtbfFZyaO5xxgW3xm4kiH2RafmThI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIs7zUdLYvDs1sipXjnF8cmtnx4zjzF4dmduQ4vDg0s+OvHExLHCRxkMRBEgdJHCRxkMRBEgdJHCRxkGbZsj8fOzqcYOU4qH0dThDH4ezucII4DmSPhxPEQRIHSRwkcZDEQbq8ur4ZuOzDt8fNp8Kr+vX+y8XK/61ZOUjiIImDNLjx9vPT7SYfP/wfwAPsS207t0nutoqVgyQOkjhI4iCJgyQO0vgZ0t8f75cMe/fj6/BHcFyDK8fCMlaNZDYjcax93vrYqdVxjD1pfeyRL6QkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQTrNn31ynGATJ7hyOE6wlVOLw3GCDZ1UHI4TbOuk4mBb4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJg7Q6jrGfhK6rHu8eBu5WV808t5nvVkZWjrXP4Pnxa2f8/PiZ5zbz3Z40+Gdl+TNYMnL5vJeMnHluM9/tX5dX1zcDl3EOfCEliYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SH8AU16Qv7sdjiIAAAAASUVORK5CYII=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050f18;--bg2:#0a1c28;--card:#0d2231;--card2:#11304a;--line:#1a3a4f;--ink:#eef8fc;--dim:#93b4c4;--faint:#5f8396;--cy:#38d3ff;--cy2:#1b8cff;--hit:#2bf0a0;--miss:#ff4f8b;--warn:#ffcc4d;--r:18px;--nav:64px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 15% -5%,#0e4a63 0,transparent 60%),radial-gradient(700px 500px at 100% 30%,#0c2a5a 0,transparent 60%),linear-gradient(transparent 0 0);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(#000,transparent 70%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.08}
+.app{display:grid;grid-template-columns:minmax(0,1fr);height:100dvh;padding-top:env(safe-area-inset-top)}
+.list{display:flex;flex-direction:column;height:100%;overflow:hidden}
+.scrollY{flex:1;overflow-y:auto;padding-bottom:calc(var(--nav) + 24px + env(safe-area-inset-bottom))}
+.top{padding:14px 16px 6px;display:grid;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{font-size:22px;font-weight:800;flex:1;letter-spacing:-.01em}
+.brand h1 b{background:linear-gradient(90deg,var(--cy),var(--hit));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{width:34px;height:34px;border-radius:10px;box-shadow:0 0 18px #38d3ff55}
+.hello{font-family:Sora,sans-serif;font-size:clamp(26px,5vw,34px);font-weight:800;line-height:1.05}
+.hello em{font-style:normal;color:var(--cy);text-shadow:0 0 24px #38d3ff88}
+.board{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim);font-weight:600}
+.board .live{width:8px;height:8px;border-radius:50%;background:var(--hit);box-shadow:0 0 10px var(--hit)}
+.board b{color:var(--ink);font-family:Sora,sans-serif}
+.iconbtn{width:44px;height:44px;border-radius:14px;background:var(--card);display:grid;place-items:center;border:1px solid var(--line);font-size:18px}
+.search{display:flex;align-items:center;gap:8px;background:#0b1e2bcc;border:1px solid var(--line);border-radius:16px;padding:0 14px;height:48px;backdrop-filter:blur(8px)}
+.search:focus-within{border-color:var(--cy);box-shadow:0 0 0 3px #38d3ff22}
+.search input{flex:1;background:none;border:0;color:var(--ink);font-size:16px;outline:none}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.row::-webkit-scrollbar{display:none}
+.pill{flex:none;height:40px;padding:0 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--dim)}
+.pill[aria-pressed=true]{background:linear-gradient(135deg,var(--cy),var(--cy2));color:#03141f;border-color:transparent;box-shadow:0 4px 18px #38d3ff55}
+.tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:10px 0;font-weight:700;font-size:13px;color:var(--faint);border-bottom:2px solid transparent;min-height:44px}
+.tab[aria-pressed=true]{color:var(--ink);border-color:var(--cy)}
+.game{flex:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;text-align:left;font-size:12px;min-height:48px;display:grid;gap:2px}
+.game b{font-size:13px;display:flex;gap:5px;align-items:center}
+.game span{color:var(--faint);font-size:11px}
+.game[aria-pressed=true]{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset,0 0 16px #38d3ff33}
+.td{width:9px;height:9px;border-radius:3px;display:inline-block}
+.sect{display:flex;align-items:center;gap:8px;padding:14px 16px 8px;font-size:12px;color:var(--dim);font-weight:700}
+.sect .dot{width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.ctr{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 6px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--dim);min-height:36px}
+.seg button[aria-pressed=true]{background:var(--cy);color:#03141f}
+.angles{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 8px;scrollbar-width:none}
+.angles::-webkit-scrollbar{display:none}
+.ang{flex:none;width:250px;scroll-snap-align:start;border-radius:var(--r);padding:14px;text-align:left;position:relative;overflow:hidden;border:1px solid #ffffff1a;background:linear-gradient(150deg,var(--tc) -20%,#0b1d2a 70%)}
+.ang::after{content:attr(data-ab);position:absolute;right:-6px;bottom:-18px;font:800 72px/1 Sora,sans-serif;color:#ffffff10}
+.ang .k{font-size:11px;font-weight:800;color:var(--hit);display:flex;gap:6px;align-items:center}
+.ang .k i{width:7px;height:7px;border-radius:50%;background:var(--hit);box-shadow:0 0 8px var(--hit)}
+.ang h3{font-size:20px;margin:8px 0 2px}
+.ang .n{font-weight:700;font-size:14px}
+.ang .m{font-size:12px;color:var(--dim)}
+.ang .e{position:absolute;right:14px;top:12px;font:800 20px Sora,sans-serif;color:var(--hit)}
+.props{padding:0 12px;display:grid;gap:8px}
+.prop{display:grid;grid-template-columns:48px minmax(0,1fr) 62px 60px 28px;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 10px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 22%,transparent),var(--card) 40%);border:1px solid var(--line);cursor:pointer}
+.prop:hover{border-color:#2b5a75}
+.prop[aria-current=true]{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;font-family:Sora,sans-serif;color:#fff;background:var(--tc);box-shadow:0 0 0 2px #ffffff22,0 0 0 4px color-mix(in srgb,var(--tc) 40%,transparent);text-shadow:0 1px 3px #0008}
+.pl{font-family:Sora,sans-serif;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl small{font-family:Inter,sans-serif;font-weight:700;font-size:12px;color:var(--dim);margin-left:4px}
+.pn{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden}
+.pos{font-size:10px;font-weight:800;background:#14485e;color:var(--cy);border-radius:5px;padding:1px 5px;flex:none}
+.pm{font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:3px;margin-top:5px}
+.dots i{width:6px;height:6px;border-radius:50%}
+.num{text-align:center}
+.num small{display:block;font-size:9px;font-weight:800;color:var(--faint)}
+.num b{font-family:Sora,sans-serif;font-size:18px;display:block}
+.star{color:var(--faint);font-size:18px;min-height:44px}
+.star.on{color:var(--warn);text-shadow:0 0 10px #ffcc4d88}
+.more{margin:10px auto;display:block;padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.empty{padding:40px 16px;text-align:center;color:var(--dim)}
+.plist{display:grid;gap:6px;padding:0 12px}
+.prow{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%}
+.prow .av{width:40px;height:40px;font-size:13px}
+.prow .nm{font-weight:700;flex:1}
+.prow .nm small{display:block;color:var(--faint);font-weight:600;font-size:12px}
+.prow .sv{font-family:Sora,sans-serif;font-weight:700;color:var(--dim);font-size:13px;text-align:right}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 16px}
+.team{position:relative;overflow:hidden;border-radius:16px;padding:14px;min-height:96px;text-align:left;background:linear-gradient(140deg,var(--tc),#0b1d2a 85%);border:1px solid #ffffff1a;display:flex;flex-direction:column;justify-content:space-between}
+.team b{font:800 26px Sora,sans-serif;text-shadow:0 2px 8px #0006}
+.team span{font-size:12px;font-weight:600;color:#e6f3f8cc}
+.posh{padding:14px 16px 6px;font-size:12px;font-weight:800;color:var(--dim)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#06131dcc;backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.nav button{display:grid;place-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--faint);min-width:72px;min-height:44px}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-pressed=true]{color:var(--cy)}
+.detail{position:fixed;inset:0;background:var(--bg);z-index:6;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.detail.open{transform:none}
+.dempty{display:none}
+.loading{display:grid;place-items:center;height:60vh;color:var(--dim);gap:12px;text-align:center}
+.loading .bar{width:220px;height:6px;border-radius:4px;background:var(--line);overflow:hidden}
+.loading .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--hit))}
+.scrim{position:fixed;inset:0;background:#02080dcc;z-index:5;display:none}
+.side{display:none}
+.scrollY{display:flex;flex-direction:column}.scrollY>*{flex-shrink:0}.top{order:1}.strip{order:2;display:flex}#view{order:3}
+.strip .tile{width:170px}
+@media (max-width:1099px){.strip{padding-top:2px}.strip .lchip{display:none}}
+@media (min-width:760px){
+ .detail{left:auto;width:min(660px,100%);box-shadow:-30px 0 80px #000a;border-left:1px solid var(--line)}
+ .scrim.open{display:block}
+}
+@media (min-width:1100px){
+ .app{grid-template-columns:250px minmax(0,1fr)}
+ .side{display:flex;flex-direction:column;gap:4px;height:100dvh;overflow-y:auto;padding:18px 14px;background:linear-gradient(180deg,#071925,#050f18);border-right:1px solid var(--line)}
+ .nav{display:none}
+ .top .brand,.top .hello,.top .board,.top .sprow{display:none}
+ .scrollY{padding-bottom:40px}
+ .top,#view{max-width:1240px;margin-inline:auto;width:100%}
+ .strip{order:0}
+ .pwrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:start}
+ .props{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+ .bplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;padding:0 12px}.bplist .bp{margin:0;width:100%}
+ .glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px;padding:0 12px;align-items:start}.glist .gcard{margin:0}
+ .plist{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ .hcards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+.side .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 14px}
+.side .brand h1{font-size:21px}
+.side .seg{margin:0 0 8px}.side .seg button{flex:1}
+.side .bookbtn{margin:0 0 14px;width:100%;justify-content:center}
+.sitem{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-weight:700;font-size:15px;color:var(--dim);text-align:left;width:100%;border:1px solid transparent}
+.sitem svg{width:20px;height:20px;flex:none}
+.sitem:hover{background:#0d2231;color:var(--ink)}
+.sitem[aria-pressed=true]{background:#0e2b3d;color:var(--cy);border-color:#1f5a78;box-shadow:inset 3px 0 0 var(--cy)}
+.side .foot{margin-top:auto;font-size:12px;color:var(--faint);padding:12px 6px 0;border-top:1px solid var(--line)}
+.strip{gap:10px;padding:14px 16px 4px;overflow-x:auto;scrollbar-width:none;align-items:stretch;max-width:1240px;margin-inline:auto;width:100%}
+.strip::-webkit-scrollbar{display:none}
+.lchip{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:13px;height:42px;align-self:center}
+.lchip span{color:var(--dim);font-weight:600}
+.lchip[aria-pressed=true]{border-color:var(--cy);background:#0e2b3d}
+.lchip[aria-pressed=true] span{color:var(--cy)}
+.tile{flex:none;width:190px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#0f2738,#0b1d2a);padding:10px 12px;text-align:left;display:grid;gap:4px}
+.tile small{font-size:10px;font-weight:800;color:var(--faint)}
+.tile div{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.tile div span{display:flex;align-items:center;gap:7px}
+.tile:hover{border-color:#2b5a75}
+.homehero{display:grid;justify-items:center;text-align:center;gap:18px;padding:36px 16px 10px;position:relative}
+.homehero::before{content:"";position:absolute;inset:-40px 0 auto;height:420px;z-index:-1;background:radial-gradient(600px 220px at 50% 70%,#1b8cff33,transparent 70%),repeating-linear-gradient(90deg,#38d3ff0a 0 1px,transparent 1px 64px);mask-image:linear-gradient(transparent,#000 40%,transparent)}
+.wpill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid #1f5a78;background:#0b2433;color:var(--cy);font-weight:700;font-size:13px}
+.wpill i{width:7px;height:7px;border-radius:50%;background:var(--hit);box-shadow:0 0 8px var(--hit)}
+.homehero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.homehero h1 em{font-style:normal;color:var(--cy);text-shadow:0 0 40px #38d3ff66}
+.ask{display:flex;align-items:center;gap:10px;width:min(940px,100%);padding:8px 8px 8px 20px;border-radius:22px;border:2px solid #2a6fd6;background:#06131dee;box-shadow:0 0 0 6px #1b8cff14,0 0 50px #1b8cff33}
+.ask:focus-within{border-color:var(--cy)}
+.ask input{flex:1;background:none;border:0;outline:none;color:var(--ink);font-size:17px;min-height:48px}
+.ask button{width:52px;height:52px;border-radius:15px;background:#12324a;color:var(--ink);font-size:22px;font-weight:800;flex:none}
+.ask button:hover{background:var(--cy);color:#03141f}
+.answer{width:min(940px,100%);text-align:left}
+.ans{border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--tc) 25%,#0f2738),#0b1d2a 55%);padding:16px;display:grid;gap:12px}
+.ans .hd{display:flex;align-items:center;gap:12px}
+.ans .hd .av{width:50px;height:50px}
+.ans h3{font-size:22px}
+.ans .pk{color:var(--cy);font-weight:800}
+.verdict{margin-left:auto;padding:8px 14px;border-radius:12px;font:800 15px Sora,sans-serif;text-align:center;flex:none}
+.verdict small{display:block;font:700 10px Inter,sans-serif;opacity:.8}
+.ans ul{margin:0;padding-left:18px;color:#cfe3ec;display:grid;gap:4px}
+.ans .go{justify-self:start;padding:11px 18px;border-radius:12px;background:linear-gradient(135deg,var(--cy),var(--cy2));color:#03141f;font-weight:800}
+.htabs{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.htabs button{padding:9px 18px;border-radius:999px;font-weight:800;font-size:14px;color:var(--dim);min-height:42px}
+.htabs button[aria-pressed=true]{background:#0e2b3d;color:var(--cy)}
+.sugs{width:min(940px,100%);margin:0 auto;display:grid;border-top:1px solid var(--line)}
+.sug{display:flex;align-items:center;gap:14px;padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;font-weight:600;font-size:15px;width:100%}
+.sug:hover{background:#0d2231}
+.sug .td{width:12px;height:12px;border-radius:4px;flex:none}
+.sug span{flex:1}
+.sug b{color:var(--faint);font-weight:700}
+.hcards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 12px 0}
+.hcard{border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,#0f2738,#0b1d2a);padding:16px}
+.hcard h3{font:800 13px Inter,sans-serif;color:var(--dim);display:flex;justify-content:space-between;margin-bottom:4px}
+.hcard h3 button{color:var(--cy);font-size:13px;font-weight:700}
+.hcard .lbl{display:block;margin-bottom:10px}
+.hrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #16394a;width:100%;text-align:left}
+.hrow .av{width:38px;height:38px;font-size:12px}
+.hrow div{flex:1}
+.hrow small{display:block;color:var(--faint);font-size:12px}
+.hrow b{font:800 16px Sora,sans-serif}
+.pwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:0 12px}
+.pdeck{display:grid;gap:12px;justify-items:center}
+.ptools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ptools .pill[disabled]{opacity:.4}
+.swipe{width:min(440px,100%);border-radius:24px;overflow:hidden;border:1px solid #ffffff1f;background:#0b1d2a;touch-action:pan-y;user-select:none;cursor:grab;box-shadow:0 20px 50px #0008}
+.shero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;padding:18px;background:linear-gradient(140deg,var(--tc),color-mix(in srgb,var(--tc) 25%,#0b1d2a) 70%)}
+.shero::after{content:attr(data-ab);position:absolute;right:70px;bottom:-26px;font:800 90px/1 Sora,sans-serif;color:#ffffff12}
+.sn{font:800 28px/1.05 Sora,sans-serif;position:relative;z-index:1}
+.sm{font-size:13px;font-weight:600;color:#e6f3f8;margin-top:6px;position:relative;z-index:1}
+.shero .av{width:64px;height:64px;font-size:20px;position:relative;z-index:1}
+.sbody{padding:16px;display:grid;gap:12px}
+.spick{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.spick b{font:800 30px Sora,sans-serif;color:var(--cy)}
+.spick .price{border:1px solid var(--hit);color:var(--hit);border-radius:12px;padding:6px 10px;font:800 16px Sora,sans-serif;text-align:center}
+.spick .price small{display:block;font:700 10px Inter,sans-serif;color:var(--faint)}
+.alt{display:flex;align-items:center;justify-content:center;gap:16px}
+.alt button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:700;color:var(--cy)}
+.alt div{text-align:center}.alt b{display:block}
+.mchart{position:relative;height:110px;display:flex;align-items:flex-end;gap:4px;padding-top:14px}
+.mchart i{flex:1;border-radius:5px 5px 2px 2px;position:relative}
+.mchart i em{position:absolute;top:-14px;left:0;right:0;text-align:center;font:700 10px Inter,sans-serif;font-style:normal;color:var(--dim)}
+.mchart span{position:absolute;left:0;right:0;border-top:2px dashed var(--cy)}
+.flip{color:var(--cy);font-weight:700;justify-self:center;min-height:40px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(440px,100%)}
+.pass,.addb{height:54px;border-radius:16px;font-weight:800;font-size:16px}
+.pass{border:1px solid var(--miss);color:var(--miss);background:#2a0f1a}
+.addb{background:linear-gradient(135deg,var(--cy),var(--cy2));color:#03141f}
+.slipc h3 button{color:var(--miss)}
+.leg{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-top:8px;width:100%;text-align:left}
+.leg .av{width:38px;height:38px;font-size:12px}
+.leg>div{flex:1}
+.leg small{display:block;color:var(--faint);font-size:12px}
+.leg .lp{font:800 15px Sora,sans-serif}
+.leg .x{width:36px;height:36px;border-radius:10px;color:var(--faint)}
+.leg.miss{border-style:dashed}
+.stake{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
+.stake input{width:110px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:16px;padding:0 10px}
+.evline{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:700;border:1px solid var(--line)}
+.evline.pos{border-color:var(--hit);color:var(--hit);background:#0c3a2c}.evline.neg{color:var(--dim)}
+.evline small{display:block;font-weight:500;color:var(--faint);font-size:12px}
+textarea{width:100%;margin-top:10px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px/1.5 Inter,sans-serif;padding:12px;resize:vertical}
+.addslip{width:100%}
+.livet{display:inline-block;font:800 9px Inter,sans-serif;letter-spacing:.04em;color:#03141f;background:var(--hit);border-radius:5px;padding:2px 5px;vertical-align:middle}
+#pmode button{flex:1}
+body.home .top .hello,body.home .top .board,body.home .top .search{display:none}
+@media (prefers-reduced-motion:reduce){.detail{transition:none}.b{animation:none!important}}
+.hero{position:relative;overflow:hidden;padding:calc(14px + env(safe-area-inset-top)) 20px 24px;background:linear-gradient(160deg,var(--tc) -10%,color-mix(in srgb,var(--tc) 30%,#06131d) 45%,transparent 100%);display:grid;gap:12px}
+.hero::after{content:attr(data-ab);position:absolute;right:-10px;top:10px;font:800 min(42vw,220px)/1 Sora,sans-serif;color:#ffffff0d;pointer-events:none}
+.hero .hnav{display:flex;justify-content:space-between;position:relative;z-index:1}
+.hero h2{font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1;position:relative;z-index:1}
+.hero .sub{color:#dbeef6;font-weight:700;position:relative;z-index:1}
+.nextm{display:inline-flex;gap:10px;align-items:center;background:#06131dcc;border:1px solid #ffffff22;border-radius:14px;padding:8px 12px;font-size:13px;width:max-content;max-width:100%;position:relative;z-index:1;font-weight:600}
+.nextm small{display:block;color:var(--faint);font-size:10px;font-weight:800}
+.wrap{padding:0 16px;display:grid;gap:14px;max-width:920px}
+.card{background:linear-gradient(180deg,#0f2738,#0b1d2a);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{font-size:13px;color:var(--dim);font-weight:700;font-family:Inter,sans-serif;margin-bottom:10px}
+.avgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;text-align:center}
+.avgs small{display:block;font-size:10px;color:var(--faint);font-weight:800}
+.avgs b{font-family:Sora,sans-serif;font-size:22px;display:block}
+.avgs i{font-style:normal;font-size:11px;font-weight:700}
+.up{color:var(--hit)}.dn{color:var(--miss)}
+.stathead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.big{font-family:Sora,sans-serif;font-size:38px;font-weight:800}
+.big small{font-size:14px;color:var(--dim);font-weight:700}
+.lbl{font-size:11px;color:var(--faint);font-weight:800}
+.stepper{display:flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:4px}
+.stepper button{width:44px;height:44px;border-radius:12px;font-size:22px;font-weight:700;color:var(--cy)}
+.stepper button:hover{background:var(--card2)}
+.stepper div{text-align:center;min-width:70px}
+.stepper b{font-family:Sora,sans-serif;font-size:20px;display:block}
+.chart{position:relative;height:220px;display:flex;align-items:flex-end;gap:4px;margin:24px 0 4px;padding-bottom:30px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.col .v{font-size:11px;font-weight:800;margin-bottom:3px}
+.col .b{width:100%;max-width:36px;border-radius:7px 7px 3px 3px;min-height:3px;transform-origin:bottom;animation:grow .45s ease-out both}
+@keyframes grow{from{transform:scaleY(0)}}
+.col .o{position:absolute;bottom:-28px;font-size:10px;color:var(--faint);font-weight:700;text-align:center;line-height:1.15}
+.lineM{position:absolute;left:0;right:0;border-top:2px dashed var(--cy);pointer-events:none;filter:drop-shadow(0 0 4px var(--cy))}
+.lineM span{position:absolute;right:0;top:-13px;background:var(--bg2);border:1px solid var(--cy);color:var(--cy);font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.chip{border-radius:12px;background:var(--bg2);border:1px solid var(--line);padding:8px 4px;text-align:center;min-height:48px}
+.chip small{display:block;font-size:10px;color:var(--faint);font-weight:800}
+.chip b{font-family:Sora,sans-serif;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--hit);background:#0c3a2c;box-shadow:0 0 14px #2bf0a033}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;color:var(--faint);text-align:left;font-weight:800;padding:6px 4px}
+td{padding:10px 4px;border-top:1px solid #16394a}
+td.r,th.r{text-align:right}
+.best{color:var(--hit);font-weight:800}
+.tag{font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px;background:#14485e;color:var(--cy);margin-left:6px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kv>div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.kv b{font-family:Sora,sans-serif;font-size:20px;display:block}
+.meter{height:8px;background:#16394a;border-radius:6px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:6px}
+.edgebox{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:14px;padding:14px 16px;border:1px solid}
+.edgebox b{font-family:Sora,sans-serif;font-size:26px}
+.note{font-size:12px;color:var(--faint);padding:6px 4px}
+.glog{width:100%;font-size:13px}
+.glog td,.glog th{text-align:center}
+.glog td:first-child,.glog th:first-child{text-align:left}
+.nav button{min-width:0!important;flex:1}
+.bookbtn{flex:none;height:40px;padding:0 14px;border-radius:999px;background:#0b1e2b;border:1px solid var(--cy);color:var(--cy);font-weight:700;font-size:13px;display:flex;gap:6px;align-items:center;margin-left:auto}
+.sheet{position:fixed;inset:0;z-index:20;background:#020a10b0;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .in{width:min(560px,100%);max-height:88dvh;overflow-y:auto;background:#0a1c28;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:900px){.sheet{align-items:center}.sheet .in{border-radius:24px}}
+.sheet h2{font-size:22px;margin-bottom:4px}
+.sheet .sub{color:var(--dim);font-size:13px;margin-bottom:12px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.bgroup{margin-top:14px}
+.bgroup h3{font-size:12px;color:var(--dim);font-family:Inter,sans-serif;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.bgroup h3 button{color:var(--cy);font-size:12px;font-weight:700;min-height:32px}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.bk{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;text-align:left;min-height:48px}
+.bk i{width:22px;height:22px;border-radius:7px;border:2px solid var(--faint);display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.bk[aria-pressed=true]{border-color:var(--cy);background:#0f2f42}
+.bk[aria-pressed=true] i{background:var(--cy);border-color:var(--cy);color:#03141f}
+.done{width:100%;margin-top:16px;height:50px;border-radius:16px;background:linear-gradient(135deg,var(--cy),var(--cy2));color:#03141f;font-weight:800;font-size:16px}
+.gcard{margin:0 12px 12px;border-radius:var(--r);background:linear-gradient(180deg,#0f2738,#0b1d2a);border:1px solid var(--line);overflow:hidden}
+.ghead{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:14px 14px 6px;align-items:center}
+.gtime b{font:800 20px Sora,sans-serif;display:block}
+.gtime span{font-size:10px;color:var(--faint);font-weight:800}
+.gteams div{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.gteams small{color:var(--dim);font-weight:600}
+.lines{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:6px;padding:6px 14px 10px;align-items:center}
+.lines .h{font-size:10px;color:var(--faint);font-weight:800;text-align:center}
+.lines .t{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px}
+.cell{background:var(--bg2);border:1px solid var(--line);border-radius:12px;text-align:center;padding:7px 2px;font-weight:800;font-size:15px;line-height:1.15}
+.cell small{display:block;font-size:11px;color:var(--faint);font-weight:700}
+.cell.edge{border-color:var(--hit);background:#0c3a2c;box-shadow:0 0 12px #2bf0a033}
+.cell.lean{border-color:var(--warn);background:#3a300c}
+.gedge{margin:0 14px 10px;display:flex;justify-content:space-between;align-items:center;border-radius:14px;padding:10px 14px;border:1px solid var(--line);background:var(--bg2)}
+.gedge b{font:800 22px Sora,sans-serif}
+.gedge.s{border-color:var(--hit);background:#0c3a2c}.gedge.l{border-color:var(--warn);background:#2e2a12}
+.gfoot{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:var(--cy);font-weight:700;font-size:13px;width:100%}
+.why{padding:4px 14px 14px;display:grid;gap:10px;font-size:13px;color:var(--dim)}
+.why .kv>div{padding:8px}
+.why .kv b{font-size:16px}
+.form{display:flex;gap:4px}
+.form i{width:20px;height:20px;border-radius:6px;font:800 10px/20px Inter,sans-serif;text-align:center;font-style:normal;color:#03141f}
+.bp{margin:0 12px 12px;border-radius:var(--r);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 18%,#0f2738),#0b1d2a 45%);border:1px solid var(--line);padding:14px;display:grid;gap:10px;text-align:left;width:calc(100% - 24px)}
+.bp .top1{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--dim)}
+.bp .who{display:flex;gap:12px;align-items:center}
+.bp .who .av{width:44px;height:44px;font-size:14px}
+.bp h3{font-size:19px}
+.bp .pk{color:var(--cy);font-weight:800;font-size:14px}
+.bp .price{background:var(--bg2);border:1px solid var(--hit);color:var(--hit);border-radius:12px;padding:6px 10px;font:800 15px Sora,sans-serif;text-align:center;flex:none}
+.bp .price small{display:block;font:700 10px Inter,sans-serif;color:var(--faint)}
+.bp ul{margin:0;padding-left:18px;color:#cfe3ec;font-size:14px;display:grid;gap:4px}
+.bp .kv>div{padding:8px}
+.bp .kv b{font-size:17px}
+tr.off td{opacity:.38}
+.dfs{font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px;background:#3a2a5e;color:#c9b6ff;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side" aria-label="Menu">
+  <div class="brand"><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC2ElEQVR4nO3csW0UQQBAURshmYTcqd0BAZIboBrcChmuhgaQCOjAPZARkiLhb+8O67vZu/fi2b2R9mt88sze5dX1zQU85c2xJ8C8xEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEF6e+wJ8F9uv39eMuzx7mHg5laOHVtYxqqRfxPHXq193gN9iGOXxlaCtVeJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhItuxf9qrb4jOzcrzgtbfFZyaO5xxgW3xm4kiH2RafmThI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIs7zUdLYvDs1sipXjnF8cmtnx4zjzF4dmduQ4vDg0s+OvHExLHCRxkMRBEgdJHCRxkMRBEgdJHCRxkGbZsj8fOzqcYOU4qH0dThDH4ezucII4DmSPhxPEQRIHSRwkcZDEQbq8ur4ZuOzDt8fNp8Kr+vX+y8XK/61ZOUjiIImDNLjx9vPT7SYfP/wfwAPsS207t0nutoqVgyQOkjhI4iCJgyQO0vgZ0t8f75cMe/fj6/BHcFyDK8fCMlaNZDYjcax93vrYqdVxjD1pfeyRL6QkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQTrNn31ynGATJ7hyOE6wlVOLw3GCDZ1UHI4TbOuk4mBb4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJg7Q6jrGfhK6rHu8eBu5WV808t5nvVkZWjrXP4Pnxa2f8/PiZ5zbz3Z40+Gdl+TNYMnL5vJeMnHluM9/tX5dX1zcDl3EOfCEliYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SH8AU16Qv7sdjiIAAAAASUVORK5CYII="><h1>Scan<b>tography</b></h1></div>
+  <div class="seg" id="sports2" role="group" aria-label="Sport"><button data-v="NBA">NBA</button><button data-v="NFL">NFL</button></div>
+  <button class="bookbtn" id="bookbtn2" aria-haspopup="dialog"></button>
+  <div id="side" role="group" aria-label="Sections">
+   <button class="sitem" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+   <button class="sitem" data-v="best"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Best plays</button>
+   <button class="sitem" data-v="props"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analyze props</button>
+   <button class="sitem" data-v="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 5v14M3 12h18"/></svg>Game analysis</button>
+   <button class="sitem" data-v="parlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Parlay builder</button>
+   <button class="sitem" data-v="slip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 12h8"/></svg>Check a slip</button>
+   <button class="sitem" data-v="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Teams & rosters</button>
+   <button class="sitem" data-v="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.4 6.5 20.4l1-6.3L3 9.7l6.2-.9z"/></svg>Saved players</button>
+  </div>
+  <div class="foot" id="foot">Prices are samples until live odds are connected.</div>
+ </aside>
+ <section class="list" aria-label="Browse">
+  <div class="scrollY" id="main">
+   <div class="strip" id="strip"></div>
+   <div class="top">
+    <div class="brand">
+     <img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC2ElEQVR4nO3csW0UQQBAURshmYTcqd0BAZIboBrcChmuhgaQCOjAPZARkiLhb+8O67vZu/fi2b2R9mt88sze5dX1zQU85c2xJ8C8xEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEF6e+wJ8F9uv39eMuzx7mHg5laOHVtYxqqRfxPHXq193gN9iGOXxlaCtVeJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhItuxf9qrb4jOzcrzgtbfFZyaO5xxgW3xm4kiH2RafmThI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIs7zUdLYvDs1sipXjnF8cmtnx4zjzF4dmduQ4vDg0s+OvHExLHCRxkMRBEgdJHCRxkMRBEgdJHCRxkGbZsj8fOzqcYOU4qH0dThDH4ezucII4DmSPhxPEQRIHSRwkcZDEQbq8ur4ZuOzDt8fNp8Kr+vX+y8XK/61ZOUjiIImDNLjx9vPT7SYfP/wfwAPsS207t0nutoqVgyQOkjhI4iCJgyQO0vgZ0t8f75cMe/fj6/BHcFyDK8fCMlaNZDYjcax93vrYqdVxjD1pfeyRL6QkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQTrNn31ynGATJ7hyOE6wlVOLw3GCDZ1UHI4TbOuk4mBb4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJg7Q6jrGfhK6rHu8eBu5WV808t5nvVkZWjrXP4Pnxa2f8/PiZ5zbz3Z40+Gdl+TNYMnL5vJeMnHluM9/tX5dX1zcDl3EOfCEliYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SH8AU16Qv7sdjiIAAAAASUVORK5CYII=">
+     <h1>Scan<b>tography</b></h1>
+    </div>
+    <div class="hello">What's the <em>edge</em> today?</div>
+    <div class="board" id="board"></div>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search any player or team" autocomplete="off"></label>
+    <div class="row sprow"><div class="row" id="sports" role="group" aria-label="Sport"></div><button class="bookbtn" id="bookbtn" aria-haspopup="dialog"></button></div>
+   </div>
+   <div id="view"><div class="loading"><div>Loading every roster and game log…</div><div class="bar"><i id="prog"></i></div><div id="progt" class="lbl"></div></div></div>
+  </div>
+ </section>
+ <nav class="nav" id="nav" aria-label="Sections">
+   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+   <button data-v="props"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Props</button>
+   <button data-v="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 5v14M3 12h18"/></svg>Games</button>
+   <button data-v="parlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Parlay</button>
+   <button data-v="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+ </nav>
+ <div class="scrim" id="scrim"></div>
+ <section class="detail" id="detail" aria-label="Player profile"></section>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="in" id="sheetIn"></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STAT={NFL:{passyds:'Pass Yds',passtd:'Pass TDs',comp:'Completions',att:'Pass Att',int:'INTs',rushyds:'Rush Yds',carries:'Carries',rushrec:'Rush+Rec Yds',rec:'Receptions',recyds:'Rec Yds',tgt:'Targets',td:'Anytime TD',tkl:'Tackles',sacks:'Sacks'},
+ NBA:{pts:'Points',reb:'Rebounds',ast:'Assists','3pm':'3-Pointers',pra:'Pts+Reb+Ast',pr:'Pts+Reb',pa:'Pts+Ast',ra:'Reb+Ast',stl:'Steals',blk:'Blocks'}};
+const TABS={NFL:['all','passyds','passtd','rushyds','recyds','rec','rushrec','td','tkl','sacks'],NBA:['all','pts','reb','ast','3pm','pra','pr','pa','ra','stl','blk']};
+const MIN={NFL:{passyds:120,passtd:.6,comp:10,att:15,int:.3,rushyds:20,carries:6,rushrec:40,rec:2,recyds:20,tgt:3,td:.25,tkl:3.5,sacks:.3},NBA:{pts:8,reb:4,ast:3,'3pm':1,pra:16,pr:14,pa:14,ra:7,stl:1,blk:.9}};
+const QB_ONLY=new Set(['passtd','comp','att','int']);
+const BOOKS=[['DK','DraftKings','sb'],['FD','FanDuel','sb'],['MGM','BetMGM','sb'],['CZR','Caesars','sb'],['ESPN','theScore Bet','sb'],['FAN','Fanatics','sb'],['HR','Hard Rock Bet','sb'],['BR','BetRivers','sb'],
+ ['KAL','Kalshi','pm'],['PM','Polymarket','pm'],['NOV','Novig','pm'],['PX','ProphetX','pm'],
+ ['PP','PrizePicks','dfs'],['UD','Underdog','dfs'],['P6','DK Pick6','dfs']];
+const BK=Object.fromEntries(BOOKS.map(b=>[b[0],b]));
+const TYPES=[['sb','Sportsbooks'],['pm','Prediction markets & exchanges'],['dfs',"Pick'em apps"]];
+const PICKEM=-119; /* a 5-pick flex on pick'em apps breaks even near 54.3%, about -119 per pick */
+const POSORD={NFL:['QB','RB','FB','WR','TE','OL','T','G','C','DE','DT','NT','DL','LB','ILB','OLB','MLB','CB','S','FS','SS','DB','K','P','LS'],NBA:['PG','SG','G','SF','PF','F','C']};
+let LIVE=null,DATA=null,PROPS={},PL={},TEAM={};
+
+const hashN=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1274126177);return ((h^h>>>16)>>>0)/4294967295};
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const american=p=>p>=.5?-Math.round(p/(1-p)*100):Math.round((1-p)/p*100);
+const impl=o=>o<0?-o/(-o+100):100/(o+100);
+const fmtO=o=>o>0?'+'+o:''+o;
+const fmtL=l=>l>0?'+'+l:''+l;
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const Phi=x=>.5*(1+erf(x/Math.SQRT2));
+const initials=n=>n.replace(/\b(Jr|Sr|II|III|IV)\.?$/,'').split(/\s+/).map(w=>w[0]).filter(c=>c&&/[A-Za-z]/.test(c)).slice(0,2).join('').toUpperCase();
+const fmtT=iso=>{const d=new Date(iso+':00');const day=d.toLocaleDateString('en-US',{weekday:'short'});let h=d.getHours(),m=d.getMinutes();const ap=h>=12?'PM':'AM';h=h%12||12;return `${day} ${h}:${String(m).padStart(2,'0')} ${ap}`};
+const tc=(sp,t)=>(DATA[sp].teams[t]||['','#14485e'])[1];
+const tname=(sp,t)=>(DATA[sp].teams[t]||[t])[0];
+const half=x=>Math.max(.5,Math.floor(x)+.5);
+const ord=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)||n%10>3?0:n%10]);
+
+/* state */
+let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem('scan.favs2')||'[]'))}catch(e){}
+let st={view:'home',htab:'props',slip:[],passed:[],hist:[],cardLine:{},mode:'book',stake:10,slipText:'',sport:'NBA',stat:'all',game:null,side:'over',sort:'hit',q:'',sel:null,adj:{},win:10,team:null,limit:60,open:{}};
+let books=new Set(BOOKS.map(b=>b[0]));
+try{const sl=JSON.parse(localStorage.getItem('scan.slip')||'null');if(sl){if(Array.isArray(sl.slip))st.slip=sl.slip;if(sl.mode)st.mode=sl.mode;if(sl.stake)st.stake=sl.stake;if(Array.isArray(sl.passed))st.passed=sl.passed}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('scan.view2')||'{}');for(const k of ['sport','side','sort'])if(v[k])st[k]=v[k];const b=JSON.parse(localStorage.getItem('scan.books')||'null');if(Array.isArray(b)&&b.length)books=new Set(b.filter(x=>BK[x]))}catch(e){}
+const save=()=>{try{localStorage.setItem('scan.view2',JSON.stringify({sport:st.sport,side:st.side,sort:st.sort}));localStorage.setItem('scan.favs2',JSON.stringify([...favs]));localStorage.setItem('scan.books',JSON.stringify([...books]));localStorage.setItem('scan.slip',JSON.stringify({slip:st.slip,mode:st.mode,stake:st.stake,passed:st.passed}))}catch(e){}window.claude?.hot?.snapshot?.(()=>({...st,books:[...books]}))};
+const press=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+
+/* ---------- props ---------- */
+function build(){
+ for(const sp of ['NFL','NBA']){
+  const S=DATA[sp];PROPS[sp]=[];
+  const slate=new Set(S.games.filter(g=>!g[3]).flatMap(g=>[g[0],g[1]]));
+  const lastW={};if(sp==='NFL')for(const x of S.players)if(x.w)lastW[x.t]=Math.max(lastW[x.t]||0,...x.w);
+  for(const p of S.players){
+   p.sp=sp;p.key=(sp+'-'+p.i).toLowerCase().replace(/[^a-z0-9-]/g,'-');PL[p.key]=p;
+   p.nx=S.next[p.t];
+   if(!p.s||!slate.has(p.t))continue;
+   if(sp==='NFL'&&p.st!=='ACT')continue;
+   if(sp==='NBA'&&(p.m<15||p.s.pts.length<5))continue;
+   if(p.s[Object.keys(p.s)[0]].length<3)continue;
+   if(sp==='NFL'&&!p.w.slice(-2).some(w=>w>=lastW[p.t]-1))continue;
+   for(const k of Object.keys(p.s)){
+    const arr=p.s[k];const a=mean(arr),l10=mean(arr.slice(-10));
+    if(a<MIN[sp][k])continue;
+    if(sp==='NFL'&&(QB_ONLY.has(k)||k==='passyds')&&mean(p.s.att||[0])<15)continue;
+    PROPS[sp].push(mkProp(p,k,projLine(arr,k)));
+   }
+  }
+  /* live prop prices from the odds feed replace the samples */
+  const pnorm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\b(jr|sr|ii|iii|iv)\b/g,' ').replace(/\s+/g,' ').trim();
+  if(LIVE&&LIVE.props){
+   const byName={};for(const p of S.players)if(p.s)byName[pnorm(p.n)]=p;
+   for(const [key,v] of Object.entries(LIVE.props)){
+    const [lsp,who,k]=key.split('|');if(lsp!==sp)continue;const p=byName[who];if(!p||!p.s[k])continue;
+    let pr=PROPS[sp].find(x=>x.p===p&&x.k===k);
+    const lines=Object.values(v.b).map(x=>x[0]).sort((x,y)=>x-y);const med=lines[Math.floor(lines.length/2)];
+    if(!pr){pr=mkProp(p,k,med);PROPS[sp].push(pr)}
+    pr.live=true;pr.line=med;
+    pr.bk=Object.entries(v.b).filter(([b])=>BK[b]).map(([b,x])=>{const t=BK[b][2];return {b,t,line:x[0],over:t==='dfs'?PICKEM:(x[1]??PICKEM),under:t==='dfs'?PICKEM:(x[2]??PICKEM),live:1}}).filter(o=>o.over!=null);
+   }
+  }
+  /* team ratings for the games board */
+  TEAM[sp]={};const all=[];
+  for(const [t,g] of Object.entries(S.tg)){const pf=mean(g.map(x=>x[1])),pa=mean(g.map(x=>x[2]));const w=g.filter(x=>x[1]>x[2]).length,l=g.filter(x=>x[1]<x[2]).length,ti=g.length-w-l;TEAM[sp][t]={pf,pa,w,l,ti,g};all.push([t,pf,pa])}
+  [...all].sort((a,b)=>b[1]-a[1]).forEach((x,i)=>TEAM[sp][x[0]].offR=i+1);
+  [...all].sort((a,b)=>a[2]-b[2]).forEach((x,i)=>TEAM[sp][x[0]].defR=i+1);
+ }
+}
+function projLine(arr,k){
+ if(k==='td'||k==='sacks')return .5;
+ /* pick the .5 line where the player clears it about half the time (season and last 10 blended), like a book would */
+ const base=.6*mean(arr.slice(-10))+.4*mean(arr);const l10=arr.slice(-10);const stp=base>=40?1:base>=10?.5:.5;
+ let bestL=half(base),bd=9;
+ for(let d=-6;d<=6;d++){const l=Math.floor(base)+.5+d*(base>=40?1:1);if(l<.5)continue;const w=.5*hits(arr,l,'over')/arr.length+.5*hits(l10,l,'over')/l10.length;const dd=Math.abs(w-.5)+Math.abs(l-base)/(base*40+1);if(dd<bd){bd=dd;bestL=l}}
+ return bestL}
+function mkProp(p,k,line){
+ const r=hashN(p.key+k);const S=DATA[p.sp];
+ const opp=p.nx?p.nx[0]:null;const N=Object.keys(S.teams).length;
+ const rank=opp&&S.dvp[opp]&&S.dvp[opp][p.g]?S.dvp[opp][p.g][k]:Math.round(N/2);
+ const matchup=Math.round(rank/N*100);
+ const fixed=k==='td'||k==='sacks';const stp=line>=40?2:1;
+ const bk=[];const arr=p.s[k];const l10a=arr.slice(-10);const emp=l=>.5*(hits(arr,l,'over')+.5)/(arr.length+1)+.5*(hits(l10a,l,'over')+.5)/(l10a.length+1);
+ for(const [b,,t] of BOOKS){
+  const q=hashN(p.key+k+b),q2=hashN(b+k+p.key+'L');
+  const avail=t==='sb'?.9:t==='pm'?(fixed?.6:.45):(fixed?0:.92);
+  if(q>avail)continue;
+  let l=line;
+  if(!fixed&&!(t==='dfs'&&line<10)){const sh=t==='dfs'?.35:t==='pm'?.25:.18;if(q2<sh/2)l=line-stp;else if(q2<sh)l=line+stp;if(l<.5)l=line}
+  if(t==='dfs'){bk.push({b,t,line:l,over:PICKEM,under:PICKEM});continue}
+  const pr=Math.min(.72,Math.max(.3,.524+(q2-.5)*.05+(r-.5)*.04+(emp(l)-.5)*.75));
+  const vig=t==='pm'?1.02:1.045;
+  bk.push({b,t,line:l,over:american(pr),under:american(Math.min(.72,vig-pr))});
+ }
+ return {p,k,line,matchup,rank,bk};
+}
+const hits=(arr,line,side)=>arr.filter(v=>side==='over'?v>line:v<line).length;
+function modelAt(pr,line,side){const arr=pr.p.s[pr.k];const all=hits(arr,line,side)/arr.length;const l10a=arr.slice(-10);const l10=hits(l10a,line,side)/l10a.length;const m=(side==='over'?pr.matchup:100-pr.matchup)/100;return .5+.7*(.45*all+.3*l10+.25*m-.5)}
+/* best available offer among the books you picked: the one with the biggest model edge */
+function best(pr,side){
+ if(pr._c&&pr._c.v===bookVer&&pr._c[side])return pr._c[side];
+ let b=null;
+ for(const o of pr.bk){if(!books.has(o.b))continue;const mp=modelAt(pr,o.line,side);const ip=impl(o[side]);const e=mp-ip;if(!b||e>b.edge)b={o,line:o.line,price:o[side],mp,ip,edge:e}}
+ pr._c=pr._c&&pr._c.v===bookVer?pr._c:{v:bookVer};pr._c[side]=b;return b;
+}
+let bookVer=0;
+const hitCol=p=>p>=.7?'var(--hit)':p>=.5?'var(--warn)':'var(--miss)';
+const mCol=m=>m>=65?'var(--hit)':m>=40?'var(--warn)':'var(--miss)';
+const bname=b=>BK[b][1];
+
+function filtered(){
+ let r=PROPS[st.sport].filter(p=>(st.stat==='all'||p.k===st.stat)&&(!st.game||p.p.t===st.game[0]||p.p.t===st.game[1])&&best(p,st.side));
+ const key={hit:p=>{const b=best(p,st.side);const a=p.p.s[p.k].slice(-10);return hits(a,b.line,st.side)/a.length+(st.side==='over'?p.matchup:100-p.matchup)/1e4},match:p=>st.side==='over'?p.matchup:100-p.matchup,edge:p=>best(p,st.side).edge}[st.sort];
+ return r.map(p=>[key(p),p]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+}
+function dots(arr,line,side){return `<div class="dots">${arr.map(v=>`<i style="background:${(side==='over'?v>line:v<line)?'var(--hit)':'var(--miss)'}"></i>`).join('')}</div>`}
+const priceTxt=b=>b.o.t==='dfs'?"Pick'em":fmtO(b.price);
+const pickLbl=(k,side,line)=>k==='td'?(side==='over'?'Yes':'No'):(side==='over'?'O':'U')+' '+line;
+function propRow(p){
+ const b=best(p,st.side);const a=p.p.s[p.k].slice(-10);const h=hits(a,b.line,st.side)/a.length;const m=st.side==='over'?p.matchup:100-p.matchup;
+ const sel=st.sel&&st.sel[0]===p.p.key&&st.sel[1]===p.k;
+ const third=st.sort==='edge'?`<div class="num" style="color:${b.edge>0?'var(--hit)':'var(--miss)'}"><small>EDGE</small><b>${b.edge>0?'+':''}${(b.edge*100).toFixed(1)}</b></div>`:`<div class="num" style="color:${mCol(m)}"><small>MATCHUP</small><b>${m}</b></div>`;
+ const nx=p.p.nx;
+ return `<div role="button" tabindex="0" class="prop" style="--tc:${tc(p.p.sp,p.p.t)}" data-id="${p.p.key}" data-stat="${p.k}" aria-current="${!!sel}">
+  <div class="av">${esc(initials(p.p.n))}</div>
+  <div><div class="pl">${pickLbl(p.k,st.side,b.line)}<small>${esc(STAT[p.p.sp][p.k])}</small></div>
+  <div class="pn">${esc(p.p.n)} <span class="pos">${esc(p.p.p)}</span></div>
+  <div class="pm">${b.o.live?'<span class="livet">LIVE</span> ':''}${priceTxt(b)} ${bname(b.o.b)} · ${p.p.t} ${nx?(nx[1]?'vs ':'@ ')+nx[0]+' · '+fmtT(nx[2]):''}</div>${dots(a,b.line,st.side)}</div>
+  <div class="num" style="color:${hitCol(h)}"><small>HIT L${a.length}</small><b>${Math.round(h*100)}%</b></div>${third}
+  <button class="star ${favs.has(p.p.key)?'on':''}" data-star="${p.p.key}" aria-label="Save ${esc(p.p.n)}">${favs.has(p.p.key)?'★':'☆'}</button></div>`;
+}
+function playerRow(p){
+ const sp=p.sp;const k=p.s?Object.keys(p.s)[0]:null;
+ const sv=p.s?`${mean(p.s[k]).toFixed(1)} ${STAT[sp][k]}`:(p.st&&p.st!=='ACT'?({RES:'Injured reserve',DEV:'Practice squad',INA:'Inactive'}[p.st]||''):'No games yet');
+ return `<button class="prow" data-player="${p.key}"><div class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</div><div class="nm">${esc(p.n)}<small>${p.t} · ${esc(p.p)}${favs.has(p.key)?' · ★':''}</small></div><div class="sv">${esc(sv)}</div></button>`;
+}
+function bookLabel(){
+ const n=books.size;if(n===BOOKS.length)return 'All books';
+ for(const [t,nm] of TYPES){const ids=BOOKS.filter(b=>b[2]===t).map(b=>b[0]);if(n===ids.length&&ids.every(i=>books.has(i)))return nm.split(' ')[0]==='Prediction'?'Prediction markets':nm}
+ if(n<=2)return [...books].map(bname).join(' + ');
+ return n+' books';
+}
+function renderTop(){
+ const nb=DATA.NBA.games.filter(g=>!g[3]).length,nf=DATA.NFL.games.filter(g=>!g[3]).length;
+ $('board').innerHTML=`<span class="live"></span><span><b>${nb}</b> NBA games today</span><span>·</span><span><b>${nf}</b> NFL games left in ${DATA.NFL.label}</span>`;
+ $('sports').innerHTML=['NBA','NFL'].map(s=>`<button class="pill" data-v="${s}">${s}</button>`).join('');press($('sports'),st.sport);
+ $('bookbtn').innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h18M6 12h12M10 18h4"/></svg>${esc(bookLabel())}`;
+ press($('nav'),st.view);press($('side'),st.view);press($('sports2'),st.sport);$('bookbtn2').innerHTML=$('bookbtn').innerHTML;
+ document.body.classList.toggle('home',st.view==='home'&&!st.q);
+ renderStrip();
+ $('foot').textContent=`NBA stats through ${DATA.NBA.asof.slice(5).replace('-','/')}, NFL through ${DATA.NFL.asof}. ${LIVE&&LIVE.updated?'Odds updated '+new Date(LIVE.updated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'. Unmarked prices are samples.':'Prices are samples until live odds are connected.'}`;
+}
+
+/* ---------- games board ---------- */
+const GP={NBA:{hca:2.4,sd:12.5,sdt:18},NFL:{hca:1.6,sd:13.5,sdt:13}};
+function gameModel(sp,g){
+ const [a,h,t]=g;const A=TEAM[sp][a],H=TEAM[sp][h];if(!A||!H)return null;
+ const P=GP[sp];
+ const ph=(H.pf+A.pa)/2+P.hca/2,pa=(A.pf+H.pa)/2-P.hca/2;const margin=ph-pa,tot=ph+pa;
+ const key=sp+a+h;const n1=hashN(key+'s')-.5,n2=hashN(key+'t')-.5;
+ const mSpread=Math.round((-margin+n1*(sp==='NBA'?3.5:3))*2)/2; /* home spread, sample market */
+ const mTot=Math.round((tot+n2*(sp==='NBA'?6:4.5))*2)/2;
+ const offers=[];
+ for(const [b,,ty] of BOOKS){if(ty==='dfs')continue;const q=hashN(key+b);if(ty==='pm'&&q>.7)continue;
+  const ds=q<.15?-.5:q>.85?.5:0;const dt=hashN(key+b+'t');const dtt=dt<.15?-.5:dt>.85?.5:0;
+  const j=k=>-110+Math.round((hashN(key+b+k)-.5)*10);
+  const pHomeMkt=Phi(-(mSpread+ds)/P.sd);const vig=ty==='pm'?1.02:1.045;
+  offers.push({b,ty,hs:mSpread+ds,hsp:j('h'),as:-(mSpread+ds),asp:j('a'),hml:american(Math.min(.95,pHomeMkt*vig/ (1+ (vig-1)/2))),aml:american(Math.min(.95,(1-pHomeMkt)*vig/(1+(vig-1)/2))),tot:mTot+dtt,op:j('o'),up:j('u')});
+ }
+ const lg=LIVE&&LIVE.games&&(LIVE.games[sp]||[]).find(x=>x.a===a&&x.h===h);
+ if(lg&&Object.keys(lg.books).length){offers.length=0;for(const [b,x] of Object.entries(lg.books)){if(!BK[b])continue;offers.push({b,ty:BK[b][2],live:1,hs:x.sp?x.sp[0]:null,hsp:x.sp?x.sp[2]:null,as:x.sp?-x.sp[0]:null,asp:x.sp?x.sp[1]:null,hml:x.ml?x.ml[1]:null,aml:x.ml?x.ml[0]:null,tot:x.tot?x.tot[0]:null,op:x.tot?x.tot[1]:null,up:x.tot?x.tot[2]:null})}}
+ const sel=offers.filter(o=>books.has(o.b));
+ const opts=[];
+ const add=(kind,label,p,price,o,line)=>{if(price==null||(line===null))return;opts.push({kind,label,p,price,o,line,edge:p-impl(price)})};
+ for(const o of sel){
+  add('hs',`${h} ${fmtL(o.hs)}`,Phi((margin+o.hs)/P.sd),o.hsp,o,o.hs);
+  add('as',`${a} ${fmtL(o.as)}`,1-Phi((margin+o.hs)/P.sd),o.asp,o,o.as);
+  add('hml',`${h} ML`,Phi(margin/P.sd),o.hml,o);
+  add('aml',`${a} ML`,1-Phi(margin/P.sd),o.aml,o);
+  add('o',`Over ${o.tot}`,1-Phi((o.tot-tot)/P.sdt),o.op,o,o.tot);
+  add('u',`Under ${o.tot}`,Phi((o.tot-tot)/P.sdt),o.up,o,o.tot);
+ }
+ const bestBy={};for(const x of opts){const k=x.kind;if(!bestBy[k]||x.price>bestBy[k].price||(x.price===bestBy[k].price&&x.edge>bestBy[k].edge))bestBy[k]=x}
+ /* for spreads and totals, best = best edge (line shopping) */
+ for(const k of ['hs','as','o','u']){bestBy[k]=opts.filter(x=>x.kind===k).reduce((m,x)=>!m||x.edge>m.edge?x:m,null)}
+ const top=Object.values(bestBy).filter(Boolean).reduce((m,x)=>!m||x.edge>m.edge?x:m,null);
+ return {a,h,t,A,H,ph,pa,margin,tot,bestBy,top,nBooks:sel.length,live:!!(lg&&offers.length)};
+}
+function cell(x,main,sub,top){if(!x)return `<div class="cell">—</div>`;const cls=top===x&&x.edge>.05?'edge':top===x&&x.edge>.025?'lean':'';return `<div class="cell ${cls}">${main}<small>${sub}</small></div>`}
+function renderGames(v){
+ const sp=st.sport;const S=DATA[sp];const gs=S.games.filter(g=>!g[3]);
+ const hasLines=BOOKS.some(b=>b[2]!=='dfs'&&books.has(b[0]));
+ if(!hasLines){v.innerHTML=`<div class="empty">Pick'em apps don't offer spreads, moneylines or totals. Add a sportsbook or prediction market in <b>${esc(bookLabel())}</b> to see game lines.</div>`;return}
+ v.innerHTML=`<div class="sect"><span class="dot"></span>${gs.length} games · ${sp==='NBA'?'today':S.label} · best line across ${esc(bookLabel())}</div><div class="glist">`+gs.map(g=>{
+  const M=gameModel(sp,g);if(!M)return '';const {a,h,A,H,bestBy:B,top}=M;const id=sp+'-'+a+'-'+h;const isOpen=!!st.open[id];
+  const rec=T=>`${T.w}-${T.l}${T.ti?'-'+T.ti:''}`;
+  const tag=top&&top.edge>.05?'s':top&&top.edge>.025?'l':'';
+  const form=T=>`<div class="form">${T.g.slice(-5).map(x=>`<i style="background:${x[1]>x[2]?'var(--hit)':x[1]<x[2]?'var(--miss)':'var(--warn)'}">${x[1]>x[2]?'W':x[1]<x[2]?'L':'T'}</i>`).join('')}</div>`;
+  return `<div class="gcard">
+   <div class="ghead"><div class="gtime"><b>${fmtT(g[2]).split(' ').slice(1).join(' ')}</b><span>${fmtT(g[2]).split(' ')[0].toUpperCase()}</span></div>
+    <div class="gteams">${M.live?'<span class="livet">LIVE LINES</span>':'<span class="lbl">SAMPLE LINES</span>'}<div><span>${esc(tname(sp,a))}</span><small>${rec(A)}</small></div><div><span>${esc(tname(sp,h))}</span><small>${rec(H)}</small></div></div></div>
+   <div class="lines"><span></span><span class="h">SPREAD</span><span class="h">MONEY</span><span class="h">TOTAL</span>
+    <span class="t"><i class="td" style="background:${tc(sp,a)}"></i>${a}</span>${cell(B.as,B.as?fmtL(B.as.line):'',B.as?fmtO(B.as.price)+' '+B.as.o.b:'',top)}${cell(B.aml,B.aml?fmtO(B.aml.price):'',B.aml?B.aml.o.b:'',top)}${cell(B.o,B.o?'O '+B.o.line:'',B.o?fmtO(B.o.price)+' '+B.o.o.b:'',top)}
+    <span class="t"><i class="td" style="background:${tc(sp,h)}"></i>${h}</span>${cell(B.hs,B.hs?fmtL(B.hs.line):'',B.hs?fmtO(B.hs.price)+' '+B.hs.o.b:'',top)}${cell(B.hml,B.hml?fmtO(B.hml.price):'',B.hml?B.hml.o.b:'',top)}${cell(B.u,B.u?'U '+B.u.line:'',B.u?fmtO(B.u.price)+' '+B.u.o.b:'',top)}
+   </div>
+   <div class="gedge ${tag}"><div><div class="lbl">${tag==='s'?'STRONG':tag==='l'?'LEAN':'NO MODEL EDGE'}${tag?' · model edge':''}</div><div style="font-weight:800;font-size:16px">${tag?esc(top.label)+' <span style="color:var(--dim);font-size:13px">'+fmtO(top.price)+' '+bname(top.o.b)+'</span>':'Nothing the model likes'}</div></div>${tag?`<b style="color:${tag==='s'?'var(--hit)':'var(--warn)'}">+${(top.edge*100).toFixed(1)}%</b>`:''}</div>
+   <button class="gfoot" data-gopen="${id}"><span>See why · full matchup</span><span>${isOpen?'▴':'▾'}</span></button>
+   ${isOpen?`<div class="why">
+    <div class="kv"><div><span class="lbl">PROJECTED</span><b>${a} ${M.pa.toFixed(0)} – ${M.ph.toFixed(0)} ${h}</b></div><div><span class="lbl">MODEL SPREAD</span><b>${h} ${fmtL(Math.round(-M.margin*2)/2)}</b></div><div><span class="lbl">MODEL TOTAL</span><b>${M.tot.toFixed(1)}</b></div></div>
+    <div class="kv"><div><span class="lbl">${a} OFFENSE</span><b>${A.pf.toFixed(1)}</b><span class="lbl">${ord(A.offR)} of ${Object.keys(TEAM[sp]).length}</span></div><div><span class="lbl">${a} DEFENSE</span><b>${A.pa.toFixed(1)}</b><span class="lbl">${ord(A.defR)} allowed</span></div><div><span class="lbl">${a} LAST 5</span>${form(A)}</div></div>
+    <div class="kv"><div><span class="lbl">${h} OFFENSE</span><b>${H.pf.toFixed(1)}</b><span class="lbl">${ord(H.offR)} of ${Object.keys(TEAM[sp]).length}</span></div><div><span class="lbl">${h} DEFENSE</span><b>${H.pa.toFixed(1)}</b><span class="lbl">${ord(H.defR)} allowed</span></div><div><span class="lbl">${h} LAST 5</span>${form(H)}</div></div>
+    <div>The model projects each team's score from its points scored and the opponent's points allowed this season, plus home-court edge. It then compares its win and cover chances with the best price among ${M.nBooks} of your books. Records and scoring are real; ${M.live?'game lines are live from the odds feed':'game lines are samples until the odds feed covers this game'}.</div>
+   </div>`:''}
+  </div>`}).join('')+'</div>';
+}
+
+/* ---------- best plays ---------- */
+function reasons(pr,b,side){
+ const p=pr.p,sp=p.sp,arr=p.s[pr.k],S=DATA[sp];const l10=arr.slice(-10),l5=arr.slice(-5);const N=Object.keys(S.teams).length;const nx=p.nx;
+ const out=[];const st1=STAT[sp][pr.k];
+ if(pr.k==='td')out.push(`Scored in ${hits(l10,.5,'over')} of his last ${l10.length} games (${hits(arr,.5,'over')} of ${arr.length} this season).`);
+ else out.push(`${side==='over'?'Cleared':'Stayed under'} ${b.line} ${st1.toLowerCase()} in ${hits(l10,b.line,side)} of his last ${l10.length}, averaging ${mean(l10).toFixed(1)}.`);
+ if(nx){const soft=pr.rank>N*.66,tough=pr.rank<=N*.33;out.push(`${tname(sp,nx[0])} rank ${ord(pr.rank)} of ${N} in ${st1.toLowerCase()} allowed to ${p.g}s${soft?', one of the softest matchups':tough?', one of the toughest':''}.`)}
+ const a5=mean(l5),sz=mean(arr);if(sz>0&&Math.abs(a5-sz)/sz>.08)out.push(`Trending ${a5>sz?'up':'down'}: ${a5.toFixed(1)} over his last 5 vs ${sz.toFixed(1)} on the season.`);
+ if(nx){const h2=arr.filter((v,i)=>p.o[i]===nx[0]);if(h2.length)out.push(`${h2.length===1?'One earlier game':h2.length+' earlier games'} vs ${nx[0]} this season: ${h2.join(', ')}.`)}
+ return out;
+}
+function bestList(sp,n){const cand=[];
+ for(const pr of PROPS[sp])for(const side of ['over','under']){const b=best(pr,side);if(!b)continue;const a=pr.p.s[pr.k].slice(-10);const h=hits(a,b.line,side)/a.length;if(h>=.6&&b.edge>.02&&!(pr.k==='td'&&side==='under'))cand.push({pr,side,b,h})}
+ cand.sort((x,y)=>y.b.edge-x.b.edge);const seen=new Set();const list=[];
+ for(const c of cand){if(seen.has(c.pr.p.key))continue;seen.add(c.pr.p.key);list.push(c);if(list.length>=n)break}
+ return list}
+function renderBest(v){
+ const sp=st.sport;const list=bestList(sp,15);
+ v.innerHTML=`<div class="sect"><span class="dot"></span>Best plays · ${sp==='NBA'?'today':DATA[sp].label} · ${esc(bookLabel())}</div><div class="bplist">`+(list.map(({pr,side,b,h})=>{
+  const p=pr.p,nx=p.nx;const m=side==='over'?pr.matchup:100-pr.matchup;
+  return `<button class="bp" style="--tc:${tc(sp,p.t)}" data-id="${p.key}" data-stat="${pr.k}" data-side="${side}">
+   <div class="top1"><span>${p.t} ${nx?(nx[1]?'vs ':'@ ')+nx[0]+' · '+fmtT(nx[2]):''}</span><span style="color:${b.edge>.04?'var(--hit)':'var(--warn)'}">${b.edge>.04?'Strong':'Lean'}</span></div>
+   <div class="who"><div class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</div><div style="flex:1"><h3>${esc(p.n)}</h3><div class="pk">${pickLbl(pr.k,side,b.line).replace(/^O /,'Over ').replace(/^U /,'Under ')} ${esc(STAT[sp][pr.k])}</div></div><div class="price">${priceTxt(b)}<small>${esc(bname(b.o.b))}</small></div></div>
+   <ul>${reasons(pr,b,side).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+   <div class="kv"><div><span class="lbl">MATCHUP</span><b style="color:${mCol(m)}">${m}</b></div><div><span class="lbl">EDGE</span><b style="color:var(--hit)">+${(b.edge*100).toFixed(1)}%</b></div><div><span class="lbl">MODEL</span><b>${Math.round(b.mp*100)}%</b></div></div>
+   ${dots(pr.p.s[pr.k].slice(-10),b.line,side)}
+  </button>`}).join('')||`<div class="empty">Nothing clears the bar with ${esc(bookLabel())} right now. Try adding more books.</div>`)+`</div><p class="note" style="padding:4px 16px">Reasons use real game logs and matchups. Edges use sample prices until live odds are connected.</p>`;
+}
+
+/* ---------- laptop scoreboard strip ---------- */
+function renderStrip(){
+ const sp=st.sport;const S=DATA[sp];const nb=DATA.NBA.games.filter(g=>!g[3]).length,nf=DATA.NFL.games.filter(g=>!g[3]).length;
+ $('strip').innerHTML=`<button class="lchip" data-lchip="NBA" aria-pressed="${sp==='NBA'}">NBA <span>${nb} games today</span></button><button class="lchip" data-lchip="NFL" aria-pressed="${sp==='NFL'}">NFL <span>${nf} games · ${DATA.NFL.label}</span></button>`+
+  S.games.filter(g=>!g[3]).map(g=>`<button class="tile" data-tile="${sp}-${g[0]}-${g[1]}"><small>${fmtT(g[2]).toUpperCase()} ET</small><div><span><i class="td" style="background:${tc(sp,g[0])}"></i>${g[0]}</span><span>${TEAM[sp][g[0]]?TEAM[sp][g[0]].w+'-'+TEAM[sp][g[0]].l:''}</span></div><div><span><i class="td" style="background:${tc(sp,g[1])}"></i>${g[1]}</span><span>${TEAM[sp][g[1]]?TEAM[sp][g[1]].w+'-'+TEAM[sp][g[1]].l:''}</span></div></button>`).join('');
+}
+
+/* ---------- ask box: reads "player over/under number stat" ---------- */
+const KW={NBA:[[/pts\s*\+\s*reb\s*\+\s*ast|pra|points,? rebounds,? (and )?assists/,'pra'],[/pts\s*\+\s*reb|points (and|\+) rebounds/,'pr'],[/pts\s*\+\s*ast|points (and|\+) assists/,'pa'],[/reb\s*\+\s*ast|rebounds (and|\+) assists/,'ra'],[/rebound|\breb|boards/,'reb'],[/assist|\bast/,'ast'],[/three|3pt|3-point|3pm|3s\b|triples/,'3pm'],[/steal|\bstl/,'stl'],[/block|\bblk/,'blk'],[/point|\bpts/,'pts']],
+ NFL:[[/pass(ing)? (yard|yds)/,'passyds'],[/pass(ing)? (td|touchdown)|touchdown pass/,'passtd'],[/completion/,'comp'],[/attempt/,'att'],[/interception|\bints?\b/,'int'],[/rush(ing)? ?\+ ?rec|scrimmage/,'rushrec'],[/rush(ing)? (yard|yds)|rushing/,'rushyds'],[/carr/,'carries'],[/rec(eiving)? (yard|yds)|receiving/,'recyds'],[/reception|catch/,'rec'],[/target/,'tgt'],[/anytime|touchdown|\btd\b/,'td'],[/tackle/,'tkl'],[/sack/,'sacks']]};
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9.+\s-]/g,' ').replace(/\s+/g,' ').trim();
+function findPlayer(q){
+ const n=' '+norm(q)+' ';let bestP=null,bl=0;
+ for(const sp of [st.sport,st.sport==='NBA'?'NFL':'NBA'])for(const p of DATA[sp].players){if(!p.s)continue;const nm=norm(p.n);if(nm.length>bl&&n.includes(' '+nm+' ')){bestP=p;bl=nm.length}}
+ if(bestP)return bestP;
+ const words=n.trim().split(' ').filter(w=>w.length>=4);
+ for(const sp of [st.sport,st.sport==='NBA'?'NFL':'NBA']){const c=DATA[sp].players.filter(p=>p.s&&words.some(w=>norm(p.n).split(' ').slice(1).includes(w)));if(c.length){c.sort((a,b)=>(!!PROPS[sp].find(x=>x.p===b)-!!PROPS[sp].find(x=>x.p===a))||(b.m||0)-(a.m||0));return c[0]}}
+ return null;
+}
+function askAnswer(q){
+ const p=findPlayer(q);
+ if(!p)return `<div class="ans"><div>I couldn't find a player in that. Try a full name, like <b>${esc(suggestQ()[0]||'Jalen Brunson over 24.5 points')}</b>.</div></div>`;
+ const sp=p.sp;const n=norm(q);
+ let k=null;for(const [re,key] of KW[sp])if(re.test(n)&&p.s[key]){k=key;break}
+ const pp=PROPS[sp].filter(x=>x.p===p);
+ if(!k)k=(pp[0]||{k:Object.keys(p.s)[0]}).k;
+ const side=/\bunder\b|\bless\b|\bu\s?\d/.test(n)?'under':'over';
+ let pr=pp.find(x=>x.k===k)||mkProp(p,k,projLine(p.s[k],k));
+ const num=(n.replace(norm(p.n),'').match(/(\d+(\.\d+)?)/)||[])[1];
+ const line=k==='td'?.5:num!=null?+num:(best(pr,side)||{line:pr.line}).line;
+ const arr=p.s[k],l10=arr.slice(-10),l5=arr.slice(-5);const S=DATA[sp];const N=Object.keys(S.teams).length;const nx=p.nx;
+ const mp=modelAt(pr,line,side);const offers=pr.bk.filter(o=>books.has(o.b)&&o.line===line);const bo=offers.length?offers.reduce((m,o)=>o[side]>m[side]?o:m):null;
+ const edge=bo?mp-impl(bo[side]):mp-.5238;
+ const v=edge>.04?['Strong','var(--hit)','#0c3a2c']:edge>.015?['Lean','var(--warn)','#3a300c']:edge>-.02?['Coin flip','var(--dim)','var(--bg2)']:['Fade','var(--miss)','#3a1222'];
+ const lst=[`${side==='over'?'Went over':'Stayed under'} ${line} in ${hits(l10,line,side)} of his last ${l10.length} and ${hits(arr,line,side)} of ${arr.length} this season.`,`Averaging ${mean(l5).toFixed(1)} over his last 5 and ${mean(arr).toFixed(1)} on the season.`];
+ if(nx){lst.push(`Next: ${nx[1]?'vs':'@'} ${tname(sp,nx[0])}, ${fmtT(nx[2])}. They rank ${ord(pr.rank)} of ${N} in ${STAT[sp][k].toLowerCase()} allowed to ${p.g}s.`);const h2=arr.filter((x,i)=>p.o[i]===nx[0]);if(h2.length)lst.push(`Earlier vs ${nx[0]} this season: ${h2.join(', ')}.`)}
+ else lst.push('No game on the board for his team yet.');
+ lst.push(bo?`Best price at this line: ${bo.t==='dfs'?"pick'em":fmtO(bo[side])} at ${bname(bo.b)} (sample). Model gives ${Math.round(mp*100)}%.`:`None of your books has exactly ${line}; model gives ${Math.round(mp*100)}% against a standard -110.`);
+ return `<div class="ans" style="--tc:${tc(sp,p.t)}"><div class="hd"><div class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</div><div><h3>${esc(p.n)}</h3><div class="pk">${k==='td'?(side==='over'?'Anytime TD':'No TD'):(side==='over'?'Over ':'Under ')+line+' '+esc(STAT[sp][k])}</div></div><div class="verdict" style="color:${v[1]};background:${v[2]};border:1px solid ${v[1]}">${v[0]}<small>${edge>0?'+':''}${(edge*100).toFixed(1)}% edge</small></div></div>${dots(l10,line,side)}<ul>${lst.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="go" data-ansopen="${p.key}" data-stat="${k}" data-side="${side}" data-line="${line}">Open full breakdown</button></div>`;
+}
+function suggestQ(){return bestList(st.sport,6).map(({pr,side,b})=>`${pr.p.n} ${pr.k==='td'?'anytime TD':(side==='over'?'over ':'under ')+b.line+' '+STAT[st.sport][pr.k].toLowerCase()} tonight?`)}
+function renderHome(v){
+ const sp=st.sport;const S=DATA[sp];const qs=suggestQ();
+ let sugs='';
+ if(st.htab==='props')sugs=bestList(sp,6).map(({pr},i)=>`<button class="sug" data-q="${esc(qs[i])}"><i class="td" style="background:${tc(sp,pr.p.t)}"></i><span>${esc(qs[i])}</span><b>↗</b></button>`).join('');
+ if(st.htab==='games')sugs=S.games.filter(g=>!g[3]).slice(0,6).map(g=>`<button class="sug" data-tile="${sp}-${g[0]}-${g[1]}"><i class="td" style="background:${tc(sp,g[0])}"></i><span>Who has the edge in ${esc(tname(sp,g[0]))} @ ${esc(tname(sp,g[1]))}?</span><b>↗</b></button>`).join('');
+ const hot=PROPS[sp].map(pr=>{const a=pr.p.s[pr.k];let n=0;for(let i=a.length-1;i>=0&&a[i]>pr.line;i--)n++;return {pr,n,up:(mean(a.slice(-5))-mean(a))/Math.max(1,mean(a))}});
+ const seen=new Set();const streaks=hot.filter(x=>x.n>=4).sort((a,b)=>b.n-a.n||b.up-a.up).filter(x=>!seen.has(x.pr.p.key)&&seen.add(x.pr.p.key)).slice(0,6);
+ const seen2=new Set();const trend=hot.filter(x=>['pts','recyds','rushyds','passyds','pra','rushrec'].includes(x.pr.k)&&x.up>.15).sort((a,b)=>b.up-a.up).filter(x=>!seen2.has(x.pr.p.key)&&seen2.add(x.pr.p.key)).slice(0,6);
+ if(st.htab==='players')sugs=trend.map(({pr,up})=>`<button class="sug" data-id="${pr.p.key}" data-stat="${pr.k}"><i class="td" style="background:${tc(sp,pr.p.t)}"></i><span>${esc(pr.p.n)} is up ${Math.round(up*100)}% in ${STAT[sp][pr.k].toLowerCase()} over his last 5</span><b>↗</b></button>`).join('');
+ const favP=[...favs].map(k=>PL[k]).filter(Boolean).slice(0,6);
+ v.innerHTML=`<div class="homehero">
+  <span class="wpill"><i></i>Real ${sp} stats through ${sp==='NBA'?new Date(DATA.NBA.asof+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):DATA.NFL.asof} · ${S.games.filter(g=>!g[3]).length} games on the board</span>
+  <h1>Your <em>edge</em> starts here.</h1>
+  <form class="ask" id="askf"><input id="ask" autocomplete="off" placeholder="Try: ${esc(qs[0]||'Jalen Brunson over 24.5 points tonight?')}" aria-label="Ask about a player prop" value="${esc(st.askq||'')}"><button type="submit" aria-label="Ask">↑</button></form>
+  <div class="answer" id="answer">${st.askq?askAnswer(st.askq):''}</div>
+  <div class="htabs" id="htabs" role="group" aria-label="Suggestions"><button data-v="props" aria-pressed="${st.htab==='props'}">Props</button><button data-v="games" aria-pressed="${st.htab==='games'}">Games</button><button data-v="players" aria-pressed="${st.htab==='players'}">Players</button></div>
+ </div>
+ <div class="sugs">${sugs||'<div class="empty">Nothing to suggest with these books.</div>'}</div>
+ <div class="hcards">
+  <div class="hcard"><h3>Hot streaks <button data-goview="props">All props ›</button></h3><span class="lbl">Straight games over the line</span>${streaks.map(({pr,n})=>`<button class="hrow" data-id="${pr.p.key}" data-stat="${pr.k}"><span class="av" style="--tc:${tc(sp,pr.p.t)}">${esc(initials(pr.p.n))}</span><div>${esc(pr.p.n)}<small>Over ${pr.line} ${esc(STAT[sp][pr.k])}</small></div><b style="color:var(--hit)">${n} straight</b></button>`).join('')||'<p class="note">No long streaks right now.</p>'}</div>
+  <div class="hcard"><h3>Saved players <button data-goview="saved">See all ›</button></h3><span class="lbl">Tap ☆ on any player to keep them here</span>${favP.map(p=>`<button class="hrow" data-player="${p.key}"><span class="av" style="--tc:${tc(p.sp,p.t)}">${esc(initials(p.n))}</span><div>${esc(p.n)}<small>${p.t} · ${esc(p.p)}</small></div><b>›</b></button>`).join('')||'<p class="note">Nothing saved yet.</p>'}</div>
+ </div>`;
+}
+
+/* ---------- shared leg parser (ask box, slip checker) ---------- */
+function parseLeg(q){
+ const p=findPlayer(q);if(!p)return null;
+ const sp=p.sp;const n=norm(q);
+ let k=null;for(const [re,key] of KW[sp])if(re.test(n)&&p.s[key]){k=key;break}
+ const pp=PROPS[sp].filter(x=>x.p===p);
+ if(!k)k=(pp[0]||{k:Object.keys(p.s)[0]}).k;
+ const side=/\bunder\b|\bless\b|\bu\s?\d|\bno\b/.test(n)?'under':'over';
+ const pr=pp.find(x=>x.k===k)||mkProp(p,k,projLine(p.s[k],k));
+ const num=(n.replace(norm(p.n),'').match(/(\d+(\.\d+)?)/)||[])[1];
+ const line=k==='td'?.5:num!=null?+num:(best(pr,side)||{line:pr.line}).line;
+ return {p,k,side,line,pr};
+}
+function legInfo(L){
+ const pr=L.pr||(PROPS[PL[L.key].sp].find(x=>x.p===PL[L.key]&&x.k===L.k))||mkProp(PL[L.key],L.k,projLine(PL[L.key].s[L.k],L.k));
+ const mp=modelAt(pr,L.line,L.side);
+ const at=pr.bk.filter(o=>books.has(o.b)&&o.line===L.line);
+ const sb=at.filter(o=>o.t!=='dfs');const bo=sb.length?sb.reduce((m,o)=>o[L.side]>m[L.side]?o:m):null;
+ const dfs=at.find(o=>o.t==='dfs');
+ return {pr,mp,bo,dfs,price:bo?bo[L.side]:-115};
+}
+const legTxt=L=>{const p=PL[L.key];return `${p.n} ${L.k==='td'?(L.side==='over'?'anytime TD':'no TD'):(L.side==='over'?'over ':'under ')+L.line+' '+STAT[p.sp][L.k]}`};
+const dec=o=>o>0?1+o/100:1+100/-o;
+
+/* pick'em payout tables (typical PrizePicks-style; apps differ slightly) */
+const POWER={2:3,3:6,4:10,5:20,6:37.5};
+const FLEX={3:{3:3,2:1},4:{4:6,3:1.5},5:{5:10,4:2,3:.4},6:{6:25,5:2,4:.4}};
+function hitDist(ps){let d=[1];for(const p of ps){const n=Array(d.length+1).fill(0);d.forEach((v,i)=>{n[i]+=v*(1-p);n[i+1]+=v*p});d=n}return d}
+
+/* ---------- parlay builder ---------- */
+function deck(){
+ const sp=st.sport;const inSlip=new Set(st.slip.map(L=>L.key+'|'+L.k));
+ const c=[];for(const pr of PROPS[sp])for(const side of ['over','under']){if(pr.k==='td'&&side==='under')continue;const b=best(pr,side);if(!b)continue;const id=pr.p.key+'|'+pr.k;if(inSlip.has(id)||st.passed.includes(id+'|'+side))continue;c.push({pr,side,b,score:b.mp+b.edge*.5})}
+ c.sort((a,b)=>b.score-a.score);
+ const seen=new Set();return c.filter(x=>!seen.has(x.pr.p.key+x.pr.k)&&seen.add(x.pr.p.key+x.pr.k));
+}
+function miniChart(arr,line,side){const a=arr.slice(-10);const mx=Math.max(...a,line)*1.15||1;return `<div class="mchart">${a.map(v=>{const h=side==='over'?v>line:v<line;return `<i style="height:${Math.max(3,v/mx*100)}%;background:${h?'var(--hit)':'var(--miss)'}"><em>${v}</em></i>`}).join('')}<span style="bottom:${line/mx*100}%"></span></div>`}
+function renderParlay(v){
+ const sp=st.sport;const D=deck();const c=D[0];
+ let card='<div class="empty">You\'ve been through every play. Undo, switch sport or add books to see more.</div>';
+ if(c){
+  const p=c.pr.p,k=c.pr.k;const key=p.key+'|'+k;const line=st.cardLine[key]??c.b.line;const side=c.side;
+  const arr=p.s[k];const l10=arr.slice(-10);const h=hits(l10,line,side);const m=side==='over'?c.pr.matchup:100-c.pr.matchup;
+  const info=legInfo({key:p.key,k,side,line,pr:c.pr});const alts=[...new Set(c.pr.bk.filter(o=>books.has(o.b)).map(o=>o.line))].sort((a,b)=>a-b);
+  card=`<div class="swipe" id="swipe" style="--tc:${tc(sp,p.t)}" data-key="${p.key}" data-k="${k}" data-side="${side}" data-line="${line}">
+   <div class="shero" data-ab="${p.t}"><div><div class="sn">${esc(p.n)}</div><div class="sm"><span class="pos">${esc(p.p)}</span> ${p.t} ${p.nx?(p.nx[1]?'vs ':'@ ')+p.nx[0]+' · '+fmtT(p.nx[2]):''}</div></div><div class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</div></div>
+   <div class="sbody">
+    <div class="spick"><div><b>${k==='td'?'Anytime TD':(side==='over'?'Over ':'Under ')+line}</b><div class="lbl">${esc(STAT[sp][k])}</div></div><div class="price">${info.bo?fmtO(info.bo[side]):info.dfs?"Pick'em":'—'}<small>${info.bo?esc(bname(info.bo.b)):info.dfs?esc(bname(info.dfs.b)):'not at your books'}</small></div></div>
+    ${k==='td'?'':`<div class="alt"><button data-cline="-1" aria-label="Easier line">−</button><div><span class="lbl">ALT LINES</span><b>${alts.indexOf(line)+1||'·'} of ${alts.length}</b></div><button data-cline="1" aria-label="Harder line">+</button></div>`}
+    <div class="kv"><div><span class="lbl">HIT RATE L${l10.length}</span><b style="color:${hitCol(h/l10.length)}">${Math.round(h/l10.length*100)}%</b></div><div><span class="lbl">MATCHUP</span><b style="color:${mCol(m)}">${m}</b></div><div><span class="lbl">MODEL</span><b>${Math.round(info.mp*100)}%</b></div></div>
+    ${dots(l10,line,side)}
+    <div class="lbl" style="margin-top:4px">LAST ${l10.length} GAMES</div>${miniChart(arr,line,side)}
+    <button class="flip" data-id="${p.key}" data-stat="${k}" data-side="${side}">Flip for the full matchup ›</button>
+   </div></div>`;
+ }
+ v.innerHTML=`<div class="sect"><span class="dot"></span>Build a parlay · ${D.length} plays left · ${esc(bookLabel())}</div>
+ <div class="pwrap"><div class="pdeck">
+  ${c?`<div class="ptools"><button class="pill" data-quick="3">Quick 3-leg</button><button class="pill" data-quick="5">Quick 5-leg</button><button class="pill" id="undo" ${st.hist.length?'':'disabled'}>↶ Undo</button><button class="pill" id="toslip">Slip · ${st.slip.length}</button></div>`:`<div class="ptools"><button class="pill" id="undo" ${st.hist.length?'':'disabled'}>↶ Undo</button></div>`}
+  ${card}
+  ${c?`<div class="pbtns"><button class="pass" id="pass">✕ Pass</button><button class="addb" id="addleg">✓ Add to slip</button></div><p class="note" style="text-align:center">Swipe right to add, left to pass. Arrow keys work too.</p>`:''}
+ </div>
+ <div class="pslip" id="pslip">${slipHTML()}</div></div>`;
+ bindSwipe();
+}
+function slipHTML(){
+ if(!st.slip.length)return `<div class="hcard"><h3>Your slip</h3><p class="note">Add plays from the deck, or paste a slip in Check a slip. Up to 12 legs.</p></div>`;
+ const legs=st.slip.map(L=>({L,...legInfo(L)}));const ps=legs.map(x=>x.mp);const n=legs.length;
+ const allHit=ps.reduce((a,b)=>a*b,1);const stake=+st.stake||10;
+ let body='';
+ if(st.mode==='book'){
+  const D=legs.reduce((a,x)=>a*dec(x.price),1);const am=D>=2?Math.round((D-1)*100):-Math.round(100/(D-1));const ev=allHit*D*stake-stake;
+  body=`<div class="kv"><div><span class="lbl">PARLAY ODDS</span><b>${fmtO(am)}</b></div><div><span class="lbl">PAYS</span><b>$${(D*stake).toFixed(2)}</b></div><div><span class="lbl">ALL HIT</span><b>${(allHit*100).toFixed(1)}%</b></div></div>
+  <div class="evline ${ev>0?'pos':'neg'}">Expected return ${ev>0?'+':''}$${ev.toFixed(2)} on $${stake} <small>(model chance × payout, legs treated as independent)</small></div>`;
+ }else{
+  const tbl=st.mode==='power'?POWER:FLEX;const t=tbl[n];
+  if(!t)body=`<p class="note">${st.mode==='power'?'Power':'Flex'} plays need ${st.mode==='power'?'2 to 6':'3 to 6'} picks. You have ${n}.</p>`;
+  else{const d=hitDist(ps);const mult=typeof t==='number'?{[n]:t}:t;const er=Object.entries(mult).reduce((a,[h,x])=>a+d[+h]*x,0);const ev=er*stake-stake;
+   body=`<div class="kv"><div><span class="lbl">TOP PAYOUT</span><b>${typeof t==='number'?t:t[n]}x</b></div><div><span class="lbl">PAYS</span><b>$${((typeof t==='number'?t:t[n])*stake).toFixed(2)}</b></div><div><span class="lbl">ALL HIT</span><b>${(allHit*100).toFixed(1)}%</b></div></div>
+   ${typeof t==='number'?'':`<div class="note">${Object.entries(t).sort((a,b)=>b[0]-a[0]).map(([h,x])=>`${h}/${n} correct pays ${x}x (${(d[+h]*100).toFixed(1)}%)`).join(' · ')}</div>`}
+   <div class="evline ${ev>0?'pos':'neg'}">Expected return ${ev>0?'+':''}$${ev.toFixed(2)} on $${stake} <small>(typical pick'em payouts; apps differ a little)</small></div>`}
+ }
+ return `<div class="hcard slipc"><h3>Your slip · ${n} leg${n===1?'':'s'} <button id="clearslip">Clear</button></h3>
+  ${legs.map(({L,mp,bo,dfs},i)=>{const p=PL[L.key];return `<div class="leg"><span class="av" style="--tc:${tc(p.sp,p.t)}">${esc(initials(p.n))}</span><div><b>${esc(p.n)}</b><small>${esc(legTxt(L).slice(p.n.length+1))} · ${st.mode==='book'?(bo?fmtO(bo[L.side])+' '+bname(bo.b):'-115 est.'):(dfs?bname(dfs.b):"pick'em est.")}</small></div><span class="lp" style="color:${hitCol(mp)}">${Math.round(mp*100)}%</span><button class="x" data-rmleg="${i}" aria-label="Remove ${esc(p.n)}">✕</button></div>`}).join('')}
+  <div class="seg" id="pmode" role="group" aria-label="Payout type" style="margin:12px 0"><button data-v="book" aria-pressed="${st.mode==='book'}">Sportsbook</button><button data-v="power" aria-pressed="${st.mode==='power'}">Pick'em power</button><button data-v="flex" aria-pressed="${st.mode==='flex'}">Pick'em flex</button></div>
+  <label class="stake">Stake $<input id="stake" type="number" inputmode="decimal" min="1" value="${esc(stake)}"></label>
+  ${body}
+  <button class="go" id="copyslip" style="margin-top:12px">Copy slip</button> <span class="note" id="copied"></span>
+ </div>`;
+}
+function pushHist(){st.hist.push(JSON.stringify({slip:st.slip,passed:st.passed}));if(st.hist.length>40)st.hist.shift()}
+function cardAct(add){
+ const el=$('swipe');if(!el)return;const L={key:el.dataset.key,k:el.dataset.k,side:el.dataset.side,line:+el.dataset.line};
+ pushHist();
+ if(add){if(st.slip.length>=12){$('copied')&&($('copied').textContent='Slip is full (12 legs).');return}st.slip.push(L)}
+ else st.passed.push(L.key+'|'+L.k+'|'+L.side);
+ save();renderView();
+}
+function bindSwipe(){
+ const el=$('swipe');if(!el)return;let x0=null,dx=0;
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId);el.style.transition='none'});
+ el.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;el.style.boxShadow=dx>40?'0 0 0 2px var(--hit),0 0 40px #2bf0a055':dx<-40?'0 0 0 2px var(--miss),0 0 40px #ff4f8b55':''});
+ const end=()=>{if(x0==null)return;x0=null;el.style.transition='transform .2s';if(dx>100)cardAct(true);else if(dx<-100)cardAct(false);else{el.style.transform='';el.style.boxShadow=''}};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+function quick(n){
+ pushHist();const sp=st.sport;const used=new Set(st.slip.map(L=>L.key));const games=new Map();
+ for(const c of deck()){if(st.slip.length>=12||n<=0)break;if(used.has(c.pr.p.key))continue;const g=c.pr.p.nx?[c.pr.p.t,c.pr.p.nx[0]].sort().join():'';if((games.get(g)||0)>=2)continue;games.set(g,(games.get(g)||0)+1);used.add(c.pr.p.key);st.slip.push({key:c.pr.p.key,k:c.pr.k,side:c.side,line:c.b.line});n--}
+ save();renderView();
+}
+
+/* ---------- check a slip ---------- */
+function renderSlipCheck(v){
+ const segs=(st.slipText||'').split(/\n|;|\/|•|\|/).map(x=>x.trim()).filter(x=>x.length>3);
+ const legs=segs.map(s=>({s,L:parseLeg(s)}));
+ const ok=legs.filter(x=>x.L);
+ v.innerHTML=`<div class="sect"><span class="dot"></span>Check a slip</div>
+ <div class="pwrap"><div class="hcard">
+  <h3>Paste your slip</h3><span class="lbl">One pick per line, from DraftKings, FanDuel, PrizePicks, Underdog, a tweet, anything. Example: “Jalen Brunson over 24.5 points”.</span>
+  <textarea id="slipText" rows="7" placeholder="LeBron James Over 6.5 Assists&#10;Josh Allen Over 1.5 Pass TDs&#10;Jahmyr Gibbs anytime TD">${esc(st.slipText||'')}</textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="go" id="checkslip">Check it</button>${ok.length?`<button class="pill" id="loadslip">Load ${ok.length} into Parlay Builder</button>`:''}</div>
+  <p class="note">Photo scanning is coming next. For now, copy the text from your app or a screenshot (most phones can copy text out of a photo) and paste it here.</p>
+ </div>
+ <div>${legs.map(({s,L})=>{if(!L)return `<div class="leg miss"><div><b>Couldn't read</b><small>${esc(s)}</small></div></div>`;const i=legInfo({key:L.p.key,k:L.k,side:L.side,line:L.line,pr:L.pr});const arr=L.p.s[L.k].slice(-10);const e=i.mp-impl(i.price);const vd=e>.04?['Strong','var(--hit)']:e>.015?['Lean','var(--warn)']:e>-.02?['Coin flip','var(--dim)']:['Fade','var(--miss)'];
+  return `<button class="leg" data-id="${L.p.key}" data-stat="${L.k}" data-side="${L.side}" data-line="${L.line}"><span class="av" style="--tc:${tc(L.p.sp,L.p.t)}">${esc(initials(L.p.n))}</span><div><b>${esc(legTxt({key:L.p.key,k:L.k,side:L.side,line:L.line}))}</b><small>Hit ${hits(arr,L.line,L.side)} of last ${arr.length} · model ${Math.round(i.mp*100)}% · ${i.bo?fmtO(i.bo[L.side])+' '+bname(i.bo.b):'no price at your books'}</small>${dots(arr,L.line,L.side)}</div><span class="lp" style="color:${vd[1]}">${vd[0]}</span></button>`}).join('')}
+ ${ok.length>1?`<div class="hcard" style="margin-top:10px"><h3>Whole slip</h3><b style="font:800 24px Sora,sans-serif">${(ok.map(x=>legInfo({key:x.L.p.key,k:x.L.k,side:x.L.side,line:x.L.line,pr:x.L.pr}).mp).reduce((a,b)=>a*b,1)*100).toFixed(1)}%</b><span class="lbl">chance every leg hits, by the model, if legs are independent</span></div>`:''}
+ </div></div>`;
+}
+
+/* ---------- phone menu ---------- */
+function renderMenu(){
+ const items=[['home','Home'],['best','Best plays'],['props','Analyze props'],['games','Game analysis'],['parlay','Parlay builder'],['slip','Check a slip'],['teams','Teams & rosters'],['saved','Saved players']];
+ $('sheetIn').innerHTML=`<h2 id="sheetT">Menu</h2><div class="sub">Everything in Scantography.</div><div class="bks">${items.map(([k,n])=>`<button class="bk" data-menu="${k}" aria-pressed="${st.view===k}">${n}</button>`).join('')}</div><button class="done" id="menuBooks">Choose books · ${esc(bookLabel())}</button>`;
+}
+
+/* ---------- main views ---------- */
+function renderView(){
+ const v=$('view');const sp=st.sport;const q=st.q.trim().toLowerCase();
+ if(q){
+  const words=q.split(/\s+/);const m=(p,s)=>words.every(w=>(p.n+' '+p.t+' '+tname(s,p.t)).toLowerCase().includes(w));
+  const res=DATA[sp].players.filter(p=>m(p,sp)).sort((a,b)=>(!!b.s-!!a.s)||((b.m||0)-(a.m||0))||a.n.localeCompare(b.n)).slice(0,60);
+  const other=sp==='NBA'?'NFL':'NBA';const oc=DATA[other].players.filter(p=>m(p,other)).length;
+  v.innerHTML=`<div class="sect"><span class="dot"></span>${res.length} ${sp} player${res.length===1?'':'s'}${oc?` · <button class="tab" style="min-height:0;padding:0;color:var(--cy)" data-swap="${other}">${oc} in ${other}</button>`:''}</div><div class="plist">${res.map(playerRow).join('')||'<div class="empty">No one by that name.</div>'}</div>`;
+  return;
+ }
+ if(st.view==='home')return renderHome(v);
+ if(st.view==='parlay')return renderParlay(v);
+ if(st.view==='slip')return renderSlipCheck(v);
+ if(st.view==='games')return renderGames(v);
+ if(st.view==='best')return renderBest(v);
+ if(st.view==='teams'){
+  if(st.team){
+   const ps=DATA[sp].players.filter(p=>p.t===st.team);const o=POSORD[sp];
+   const groups={};ps.forEach(p=>{(groups[p.p]=groups[p.p]||[]).push(p)});
+   const keys=Object.keys(groups).sort((a,b)=>((o.indexOf(a)+99)%99)-((o.indexOf(b)+99)%99));
+   v.innerHTML=`<div class="sect"><button class="pill" data-teamback="1">‹ All teams</button><span style="font:800 18px Sora,sans-serif;color:var(--ink)">${esc(tname(sp,st.team))}</span></div>`+keys.map(k=>`<div class="posh">${esc(k)} · ${groups[k].length}</div><div class="plist">${groups[k].sort((a,b)=>(!!b.s-!!a.s)||(b.m||0)-(a.m||0)||a.n.localeCompare(b.n)).map(playerRow).join('')}</div>`).join('');
+  }else{
+   const ts=Object.keys(DATA[sp].teams).sort((a,b)=>tname(sp,a).localeCompare(tname(sp,b)));
+   v.innerHTML=`<div class="sect"><span class="dot"></span>All ${ts.length} ${sp} teams</div><div class="tgrid">${ts.map(t=>{const T=TEAM[sp][t];return `<button class="team" data-team="${t}" style="--tc:${tc(sp,t)}"><b>${t}</b><span>${esc(tname(sp,t))}${T?` · ${T.w}-${T.l}${T.ti?'-'+T.ti:''}`:''}</span></button>`}).join('')}</div>`;
+  }
+  return;
+ }
+ if(st.view==='saved'){
+  const ps=[...favs].map(k=>PL[k]).filter(Boolean);
+  v.innerHTML=`<div class="sect"><span class="dot"></span>Saved players</div><div class="plist">${ps.map(playerRow).join('')||'<div class="empty">Tap ☆ on any prop or player to save them here.</div>'}</div>`;
+  return;
+ }
+ const S=DATA[sp];const r=filtered();
+ const top=PROPS[sp].map(p=>[p,best(p,'over')]).filter(([p,b])=>b&&hits(p.p.s[p.k].slice(-10),b.line,'over')/Math.min(10,p.p.s[p.k].length)>=.6).sort((a,b)=>b[1].edge-a[1].edge).slice(0,8);
+ v.innerHTML=`
+ <div class="sect"><span class="dot"></span>Top angles · ${sp==='NBA'?'today':S.label}</div>
+ <div class="angles">${top.map(([p,b])=>{const a=p.p.s[p.k].slice(-10);return `<button class="ang" style="--tc:${tc(sp,p.p.t)}" data-ab="${p.p.t}" data-id="${p.p.key}" data-stat="${p.k}" data-side="over"><div class="k"><i></i>${b.edge>.04?'Strong':'Lean'} · ${Math.round(hits(a,b.line,'over')/a.length*100)}% L${a.length}</div><span class="e">+${(b.edge*100).toFixed(1)}%</span><h3>${p.k==='td'?'Yes':'Over '+b.line}</h3><div class="n">${esc(p.p.n)}</div><div class="m">${esc(STAT[sp][p.k])} · ${priceTxt(b)} ${esc(bname(b.o.b))}</div></button>`}).join('')||'<div class="empty">No angles with these books.</div>'}</div>
+ <div class="top" style="padding-top:4px"><div class="tabs" id="stats" role="group" aria-label="Stat">${TABS[sp].map(k=>`<button class="tab" data-v="${k}">${k==='all'?'All':STAT[sp][k]}</button>`).join('')}</div>
+ <div class="row" id="games" role="group" aria-label="Game"><button class="game" data-g="" aria-pressed="${!st.game}"><b>All games</b><span>${S.games.filter(g=>!g[3]).length} on the slate</span></button>${S.games.filter(g=>!g[3]).map(g=>`<button class="game" data-g="${g[0]}-${g[1]}" aria-pressed="${!!st.game&&st.game[0]===g[0]}"><b><i class="td" style="background:${tc(sp,g[0])}"></i>${g[0]} @ ${g[1]}<i class="td" style="background:${tc(sp,g[1])}"></i></b><span>${fmtT(g[2])}</span></button>`).join('')}</div></div>
+ <div class="sect"><span class="dot"></span>${r.length} props · ${esc(bookLabel())}</div>
+ <div class="ctr"><div class="seg" id="side" role="group" aria-label="Over or under"><button data-v="over">Over</button><button data-v="under">Under</button></div><div class="seg" id="sort" role="group" aria-label="Sort by"><button data-v="hit">Hit rate</button><button data-v="match">Matchup</button><button data-v="edge">Edge</button></div></div>
+ <div class="props" id="props">${r.slice(0,st.limit).map(propRow).join('')||`<div class="empty">No props from ${esc(bookLabel())} for this filter.</div>`}</div>
+ ${r.length>st.limit?`<button class="more" id="more">Show ${Math.min(60,r.length-st.limit)} more</button>`:''}
+ <p class="note" style="padding:12px 16px">Each prop shows the best line and price among the books you picked. Game logs and matchups are real 2026 data; lines and prices are samples until live odds are connected.</p>`;
+ press($('stats'),st.stat);press($('side'),st.side);press($('sort'),st.sort);
+}
+
+/* ---------- player page ---------- */
+function renderDetail(){
+ const d=$('detail');
+ const pl=st.sel&&PL[st.sel[0]];
+ if(!pl){d.classList.remove('open');$('scrim').classList.remove('open');d.innerHTML='';return}
+ $('scrim').classList.add('open');
+ const sp=pl.sp;const S=DATA[sp];
+ d.style.setProperty('--tc',tc(sp,pl.t));
+ const nx=pl.nx;
+ const head=`<div class="hero" data-ab="${pl.t}">
+  <div class="hnav"><button class="iconbtn back" id="back" aria-label="Back">‹</button><button class="iconbtn star ${favs.has(pl.key)?'on':''}" data-star="${pl.key}" aria-label="Save player">${favs.has(pl.key)?'★':'☆'}</button></div>
+  <div><h2>${esc(pl.n)}</h2><div class="sub">${esc(tname(sp,pl.t))} · ${esc(pl.p)}${pl.st&&pl.st!=='ACT'?' · '+({RES:'Injured reserve',DEV:'Practice squad',INA:'Inactive'}[pl.st]||pl.st):''}</div></div>
+  ${nx?`<div class="nextm"><div class="av" style="width:36px;height:36px;font-size:11px;--tc:${tc(sp,nx[0])}">${nx[0]}</div><div><small>NEXT GAME</small>${nx[1]?'vs':'@'} ${esc(tname(sp,nx[0]))} · ${fmtT(nx[2])}</div></div>`:''}
+ </div>`;
+ if(!pl.s){d.innerHTML=head+`<div class="wrap"><div class="card"><h3>No stats yet</h3><p style="margin:0;color:var(--dim)">${esc(pl.n)} hasn't recorded ${sp==='NFL'?'offensive or defensive stats':'minutes'} this season, so there's nothing to chart yet.</p></div></div>`;d.classList.add('open');return}
+ const stats=Object.keys(pl.s);const k=stats.includes(st.sel[1])?st.sel[1]:(PROPS[sp].find(p=>p.p===pl)||{k:stats[0]}).k;
+ let pr=PROPS[sp].find(p=>p.p===pl&&p.k===k);
+ if(!pr)pr=mkProp(pl,k,projLine(pl.s[k],k));
+ const side=st.side;const bb=best(pr,side);
+ const key=pl.key+'|'+k;const line=st.adj[key]??(bb?bb.line:pr.line);
+ const logs=pl.s[k];const N=Math.min(st.win,logs.length);const last=logs.slice(-N);
+ const labels=(sp==='NFL'?pl.w.map(w=>'W'+w):pl.d);
+ const opps=pl.o.slice(-N),lab=labels.slice(-N);
+ const max=Math.max(...last,line)*1.18||1;
+ const h2h=nx?logs.filter((v,i)=>pl.o[i]===nx[0]):[];
+ const pct=a=>a.length?Math.round(hits(a,line,side)/a.length*100):null;
+ const chipDefs=[['SZN',logs],['H2H',h2h],['L5',logs.slice(-5),5],['L10',logs.slice(-10),10],['L20',logs.slice(-20),20]];
+ const Nt=Object.keys(S.teams).length;const rank=pr.rank;
+ const shown=sp==='NBA'?['pts','reb','ast','3pm']:stats.filter(s=>s!=='td').slice(0,4);
+ const avgs=shown.map(s=>{const a10=mean(pl.s[s].slice(-10)),se=mean(pl.s[s]);const ch=se?(a10-se)/se*100:0;return `<div><small>${esc(STAT[sp][s].toUpperCase())}</small><b>${a10<10?a10.toFixed(1):Math.round(a10)}</b><i class="${ch>=0?'up':'dn'}">${ch>=0?'+':''}${ch.toFixed(1)}%</i></div>`}).join('');
+ const step=pr.line>=40?1:.5;const isTD=k==='td';
+ /* offers at the line you're looking at: same line or the closest */
+ const mp=modelAt(pr,line,side);
+ const atLine=pr.bk.filter(o=>books.has(o.b)&&o.line===line);
+ const bl=atLine.length?atLine.reduce((m,o)=>o[side]>m[side]?o:m):null;
+ const edge=bl?mp-impl(bl[side]):null;
+ d.innerHTML=head+`<div class="wrap">
+  <div class="card"><h3>Last 10 vs season average${sp==='NBA'?` · ${pl.m} min a game`:''}</h3><div class="avgs">${avgs}</div></div>
+  <div class="card">
+   <div class="row" id="pstat" style="margin-bottom:14px">${stats.map(s=>`<button class="pill" data-v="${s}" aria-pressed="${s===k}">${esc(STAT[sp][s])}</button>`).join('')}</div>
+   <div class="stathead">
+    <div><div class="lbl">AVG · LAST ${N}</div><div class="big">${mean(last).toFixed(1)} <small>${esc(STAT[sp][k])}</small></div></div>
+    <div class="seg" id="pside" role="group" aria-label="Over or under"><button data-v="over" aria-pressed="${side==='over'}">${isTD?'Yes':'Over'}</button><button data-v="under" aria-pressed="${side==='under'}">${isTD?'No':'Under'}</button></div>
+    ${isTD?'':`<div class="stepper"><button id="minus" aria-label="Lower the line" data-step="${step}">−</button><div><span class="lbl">LINE${st.adj[key]!=null?' · EDITED':''}</span><b>${line}</b></div><button id="plus" aria-label="Raise the line" data-step="${step}">+</button></div>`}
+   </div>
+   <div class="chart" aria-label="Last ${N} games">
+    ${last.map((v,i)=>{const hit=side==='over'?v>line:v<line;return `<div class="col"><span class="v" style="color:${hit?'var(--hit)':'var(--miss)'}">${v}</span><div class="b" style="height:${Math.max(1.5,v/max*100)}%;background:linear-gradient(180deg,${hit?'#5dffc0,var(--hit)':'#ff7aa8,var(--miss)'});box-shadow:0 0 12px ${hit?'#2bf0a044':'#ff4f8b44'};animation-delay:${i*25}ms"></div><span class="o">${opps[i]}<br>${lab[i]}</span></div>`}).join('')}
+    <div class="lineM" style="bottom:${30+line/max*190}px"><span>${line}</span></div>
+   </div>
+   <div class="chips">${chipDefs.map(([n,a,w])=>{const p=pct(a);return `<button class="chip" ${w?`data-w="${w}"`:'disabled'} aria-pressed="${w===st.win}"><small>${n}${n==='H2H'&&a.length?' ('+a.length+')':''}</small><b style="color:${p==null?'var(--faint)':p>=60?'var(--hit)':p>=45?'var(--warn)':'var(--miss)'}">${p==null?'—':p+'%'}</b></button>`}).join('')}</div>
+  </div>
+  <button class="go addslip" data-addslip="${esc(JSON.stringify({key:pl.key,k,side,line}))}">+ Add ${isTD?(side==='over'?'anytime TD':'no TD'):(side==='over'?'over ':'under ')+line} to parlay slip</button>
+  <div class="card"><h3>Matchup${nx?' vs '+esc(tname(sp,nx[0])):''}</h3>
+   <div class="kv">
+    <div><span class="lbl">${nx?nx[0]:'OPP'} VS ${pl.g}s</span><b>${rank}<small style="font-size:12px;color:var(--dim)"> of ${Nt}</small></b><span class="lbl">${rank>Nt*.66?'Soft':rank>Nt*.33?'Average':'Tough'} on ${esc(STAT[sp][k])}</span></div>
+    <div><span class="lbl">MATCHUP SCORE</span><b style="color:${mCol(pr.matchup)}">${pr.matchup}</b><div class="meter"><i style="width:${pr.matchup}%;background:${mCol(pr.matchup)}"></i></div></div>
+    <div><span class="lbl">VS ${nx?nx[0]:'OPP'} THIS SEASON</span><b>${h2h.length?mean(h2h).toFixed(1):'—'}</b><span class="lbl">${h2h.length} game${h2h.length===1?'':'s'}</span></div>
+   </div>
+   <p class="note">Rank is how much ${nx?nx[0]:'the opponent'} gives up in ${esc(STAT[sp][k])} to ${pl.g}s this season. 1 is the stingiest, ${Nt} the most generous.</p>
+  </div>
+  <div class="card"><h3>Model read at ${isTD?(side==='over'?'Yes':'No'):side+' '+line}</h3>
+   ${bl?`<div class="edgebox" style="border-color:${edge>0?'var(--hit)':'var(--line)'};background:${edge>.03?'#0c3a2c':edge>0?'#11302a':'var(--bg2)'}">
+    <div><div class="lbl">${edge>.04?'STRONG':edge>0?'LEAN':'NO EDGE'}</div><div style="font-weight:600;margin-top:4px">Model ${Math.round(mp*100)}% vs ${Math.round(impl(bl[side])*100)}% implied at ${bname(bl.b)} (${bl.t==='dfs'?"pick'em":fmtO(bl[side])})</div></div>
+    <b style="color:${edge>0?'var(--hit)':'var(--miss)'}">${edge>0?'+':''}${(edge*100).toFixed(1)}%</b></div>`:`<div class="edgebox" style="border-color:var(--line);background:var(--bg2)"><div>Model gives ${Math.round(mp*100)}%. None of your books has this exact line${bb?`; the best one is ${pickLbl(k,side,bb.line)} at ${bname(bb.o.b)}`:''}.</div></div>`}
+   <p class="note">The model blends season hit rate, last 10 and the matchup rank. Prices are samples until live odds are connected.</p>
+  </div>
+  <div class="card"><h3>Every book · sample prices</h3>
+   <div class="scroll"><table><thead><tr><th>Book</th><th class="r">Line</th><th class="r">${isTD?'Yes':'Over'}</th><th class="r">${isTD?'No':'Under'}</th></tr></thead><tbody>
+   ${TYPES.map(([t,nm])=>{const rows=pr.bk.filter(o=>o.t===t);if(!rows.length)return '';return `<tr><th colspan="4" style="padding-top:12px;color:var(--dim)">${nm}</th></tr>`+rows.map(o=>{const isB=bb&&bb.o===o;return `<tr class="${books.has(o.b)?'':'off'}"><td>${bname(o.b)}${t==='dfs'?'<span class="dfs">Pick\'em</span>':t==='pm'?'<span class="tag">Market</span>':''}</td><td class="r">${isTD?'—':o.line}</td><td class="r ${side==='over'&&isB?'best':''}">${t==='dfs'?'More':fmtO(o.over)}</td><td class="r ${side==='under'&&isB?'best':''}">${t==='dfs'?'Less':fmtO(o.under)}</td></tr>`}).join('')}).join('')}
+   </tbody></table></div>
+   <p class="note">Faded rows are books you've turned off. Green is the best offer for your side among the books you picked.</p>
+  </div>
+  <div class="card"><h3>Game log</h3><div class="scroll"><table class="glog"><thead><tr><th>${sp==='NFL'?'Week':'Date'}</th><th>Opp</th>${shown.map(s=>`<th>${esc(STAT[sp][s])}</th>`).join('')}</tr></thead><tbody>
+   ${labels.map((l,i)=>i).reverse().slice(0,20).map(i=>`<tr><td>${labels[i]}</td><td>${pl.o[i]}</td>${shown.map(s=>`<td>${pl.s[s][i]}</td>`).join('')}</tr>`).join('')}
+  </tbody></table></div></div>
+ </div>`;
+ d.classList.add('open');
+}
+
+/* ---------- book picker ---------- */
+function renderSheet(){
+ const presets=[['all','All books'],['sb','Sportsbooks'],['pm','Prediction markets'],['dfs',"Pick'em apps"],['kp','Kalshi + Polymarket'],['pu','PrizePicks + Underdog']];
+ $('sheetIn').innerHTML=`<h2 id="sheetT">Choose your books</h2><div class="sub">Props, best plays and game lines only use the books you pick. ${books.size} of ${BOOKS.length} on.</div>
+ <div class="presets">${presets.map(([k,n])=>`<button class="pill" data-preset="${k}">${n}</button>`).join('')}</div>
+ ${TYPES.map(([t,nm])=>`<div class="bgroup"><h3>${nm}<button data-tgroup="${t}">${BOOKS.filter(b=>b[2]===t).every(b=>books.has(b[0]))?'Turn all off':'Turn all on'}</button></h3><div class="bks">${BOOKS.filter(b=>b[2]===t).map(b=>`<button class="bk" data-book="${b[0]}" aria-pressed="${books.has(b[0])}"><i>${books.has(b[0])?'✓':''}</i>${b[1]}</button>`).join('')}</div></div>`).join('')}
+ <p class="note">Pick'em apps (PrizePicks, Underdog, Sleeper, Betr) pay a fixed multiplier, so their picks are priced at the 5-pick flex break-even, about 54%. They don't offer game lines.</p>
+ <button class="done" id="sheetDone">Show ${books.size?'results':'nothing (pick at least one)'}</button>`;
+}
+function setBooks(ids){books=new Set(ids);bookVer++;renderSheet()}
+function closeSheet(){if(!books.size)books=new Set(BOOKS.map(b=>b[0]));bookVer++;$('sheet').classList.remove('open');st.limit=60;render();$('bookbtn').focus()}
+
+function render(){renderTop();renderView();renderDetail();save()}
+function openP(id,stat,side){st.sel=[id,stat||null];if(side)st.side=side;renderDetail();document.querySelectorAll('.prop').forEach(e=>e.setAttribute('aria-current',e.dataset.id===id&&e.dataset.stat===stat));try{history.replaceState(null,'','#'+id)}catch(e){}$('detail').scrollTop=0;if(side)renderView();save()}
+
+document.addEventListener('click',e=>{
+ if(e.target===$('sheet')){closeSheet();return}
+ if(e.target===$('scrim')){$('back')?.click();return}
+ const t=e.target.closest('button,[role=button]');if(!t||!DATA)return;
+ if(t.id==='bookbtn'||t.id==='bookbtn2'){renderSheet();$('sheet').classList.add('open');$('sheetIn').scrollTop=0;$('sheetDone').focus({preventScroll:true});return}
+ if(t.id==='sheetDone'){closeSheet();return}
+ if(t.dataset.preset){const p=t.dataset.preset;setBooks(p==='all'?BOOKS.map(b=>b[0]):p==='kp'?['KAL','PM']:p==='pu'?['PP','UD']:BOOKS.filter(b=>b[2]===p).map(b=>b[0]));return}
+ if(t.dataset.tgroup){const ids=BOOKS.filter(b=>b[2]===t.dataset.tgroup).map(b=>b[0]);const on=ids.every(i=>books.has(i));ids.forEach(i=>on?books.delete(i):books.add(i));setBooks([...books]);return}
+ if(t.dataset.book){const b=t.dataset.book;books.has(b)?books.delete(b):books.add(b);setBooks([...books]);return}
+ if(t.dataset.star){e.stopPropagation();const id=t.dataset.star;favs.has(id)?favs.delete(id):favs.add(id);save();renderView();if(st.sel)renderDetail();return}
+ const g=t.parentElement&&t.parentElement.id;
+ if(t.dataset.lchip){st.sport=t.dataset.lchip;st.stat='all';st.game=null;st.team=null;st.limit=60;render();return}
+ if(g==='sports'||g==='sports2'){st.sport=t.dataset.v;st.stat='all';st.game=null;st.team=null;st.limit=60;render();return}
+ if(t.dataset.v==='menu'&&g==='nav'){renderMenu();$('sheet').classList.add('open');return}
+ if(t.dataset.menu){$('sheet').classList.remove('open');st.view=t.dataset.menu;st.q='';$('q').value='';st.team=null;render();$('main').scrollTop=0;return}
+ if(t.id==='menuBooks'){renderSheet();$('sheetIn').scrollTop=0;return}
+ if(t.id==='toslip'){$('pslip').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(t.id==='pass'){cardAct(false);return}
+ if(t.id==='addleg'){cardAct(true);return}
+ if(t.id==='undo'){const h=st.hist.pop();if(h){const o=JSON.parse(h);st.slip=o.slip;st.passed=o.passed;save();renderView()}return}
+ if(t.dataset.quick){quick(+t.dataset.quick);return}
+ if(t.dataset.cline){const el=$('swipe');const key=el.dataset.key+'|'+el.dataset.k;const pr=PROPS[st.sport].find(x=>x.p.key===el.dataset.key&&x.k===el.dataset.k);const alts=[...new Set(pr.bk.filter(o=>books.has(o.b)).map(o=>o.line))].sort((a,b)=>a-b);let i=alts.indexOf(+el.dataset.line);i=Math.max(0,Math.min(alts.length-1,(i<0?0:i)+(+t.dataset.cline)));st.cardLine[key]=alts[i];renderView();return}
+ if(t.dataset.rmleg){pushHist();st.slip.splice(+t.dataset.rmleg,1);save();$('pslip')?($('pslip').innerHTML=slipHTML()):renderView();return}
+ if(t.id==='clearslip'){pushHist();st.slip=[];save();renderView();return}
+ if(g==='pmode'){st.mode=t.dataset.v;save();$('pslip').innerHTML=slipHTML();return}
+ if(t.id==='copyslip'){const txt=st.slip.map(legTxt).join('\n');navigator.clipboard?.writeText(txt).then(()=>{$('copied').textContent='Copied.'},()=>{$('copied').textContent='Copy blocked here. Select and copy: '+txt.replace(/\n/g,' / ')});return}
+ if(t.id==='checkslip'){st.slipText=$('slipText').value;renderView();return}
+ if(t.id==='loadslip'){pushHist();const segs=st.slipText.split(/\n|;|\/|•|\|/).map(x=>x.trim()).filter(x=>x.length>3);for(const sg of segs){const L=parseLeg(sg);if(L&&st.slip.length<12)st.slip.push({key:L.p.key,k:L.k,side:L.side,line:L.line})}st.view='parlay';save();render();return}
+ if(t.dataset.addslip){const L=JSON.parse(t.dataset.addslip);if(!st.slip.some(x=>x.key===L.key&&x.k===L.k)&&st.slip.length<12){pushHist();st.slip.push(L);save()}t.textContent='Added to your slip ✓';if(st.view==='parlay')$('pslip').innerHTML=slipHTML();return}
+ if(t.dataset.goview){st.view=t.dataset.goview;render();$('main').scrollTop=0;return}
+ if(t.dataset.tile){const [sp,a,h]=t.dataset.tile.split('-');st.sport=sp;st.view='games';st.open[sp+'-'+a+'-'+h]=true;st.q='';$('q').value='';render();setTimeout(()=>{const el=document.querySelector(`[data-gopen="${sp}-${a}-${h}"]`);el&&el.closest('.gcard').scrollIntoView({block:'start'})},0);return}
+ if(g==='htabs'){st.htab=t.dataset.v;renderView();return}
+ if(t.dataset.q){st.askq=t.dataset.q;renderView();return}
+ if(t.dataset.ansopen){const key=t.dataset.ansopen+'|'+t.dataset.stat;if(t.dataset.stat!=='td')st.adj[key]=+t.dataset.line;openP(t.dataset.ansopen,t.dataset.stat,t.dataset.side);return}
+ if(g==='nav'||g==='side'){st.view=t.dataset.v;if(!st.sel)try{history.replaceState(null,'','#'+st.view)}catch(e){}st.q='';$('q').value='';st.team=null;render();$('main').scrollTop=0;return}
+ if(g==='stats'){st.stat=t.dataset.v;st.limit=60;renderView();return}
+ if(g==='side'||g==='pside'){st.side=t.dataset.v;renderView();renderDetail();save();return}
+ if(g==='sort'){st.sort=t.dataset.v;renderView();save();return}
+ if('g' in t.dataset){st.game=t.dataset.g?t.dataset.g.split('-'):null;renderView();return}
+ if(t.dataset.gopen){st.open[t.dataset.gopen]=!st.open[t.dataset.gopen];renderView();return}
+ if(t.id==='more'){st.limit+=60;renderView();return}
+ if(t.dataset.swap){st.sport=t.dataset.swap;render();return}
+ if(t.dataset.team){st.team=t.dataset.team;renderView();$('main').scrollTop=0;return}
+ if(t.dataset.teamback){st.team=null;renderView();return}
+ if(t.dataset.player){openP(t.dataset.player,null);return}
+ if(t.dataset.id){if(t.dataset.line&&t.dataset.stat!=='td')st.adj[t.dataset.id+'|'+t.dataset.stat]=+t.dataset.line;openP(t.dataset.id,t.dataset.stat,t.dataset.side);return}
+ if(g==='pstat'){st.sel=[st.sel[0],t.dataset.v];renderDetail();return}
+ if(t.id==='back'){st.sel=null;$('detail').classList.remove('open');$('scrim').classList.remove('open');try{history.replaceState(null,'',' ')}catch(e){}return}
+ if(t.id==='minus'||t.id==='plus'){const pl=PL[st.sel[0]];const k=document.querySelector('#pstat [aria-pressed=true]').dataset.v;st.sel[1]=k;const key=pl.key+'|'+k;const s=+t.dataset.step;const cur=+document.querySelector('.stepper b').textContent;st.adj[key]=Math.max(.5,cur+(t.id==='plus'?s:-s));renderDetail();return}
+ if(t.dataset.w){st.win=+t.dataset.w;renderDetail();return}
+});
+document.addEventListener('keydown',e=>{
+ if(st.view==='parlay'&&!st.sel&&!$('sheet').classList.contains('open')&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')){if(e.key==='ArrowRight'){cardAct(true);return}if(e.key==='ArrowLeft'){cardAct(false);return}}
+ if(e.key==='Escape'&&$('sheet').classList.contains('open')){closeSheet();return}
+ if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('prop')){e.preventDefault();openP(e.target.dataset.id,e.target.dataset.stat)}
+ if(e.key==='Escape'&&st.sel)$('back')?.click()});
+document.addEventListener('submit',e=>{if(e.target.id==='askf'){e.preventDefault();st.askq=$('ask').value.trim();if(st.askq)$('answer').innerHTML=askAnswer(st.askq);save()}});
+document.addEventListener('input',e=>{if(e.target.id==='stake'){st.stake=Math.max(1,+e.target.value||1);save();const sel=e.target.selectionStart;const pos=$('pslip');pos.innerHTML=slipHTML();const n=$('stake');n.focus();try{n.setSelectionRange(sel,sel)}catch(_){}}});
+let qt;$('q').addEventListener('input',e=>{st.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{if(DATA)renderView()},120)});
+addEventListener('claude:export',e=>{if(DATA)e.detail.setRows('#props',filtered().map(p=>{const b=best(p,st.side);return {Player:p.p.n,Team:p.p.t,Prop:`${st.side} ${b.line} ${STAT[p.p.sp][p.k]}`,'Best book':bname(b.o.b),Price:priceTxt(b),'Hit L10':Math.round(hits(p.p.s[p.k].slice(-10),b.line,st.side)/Math.min(10,p.p.s[p.k].length)*100)+'%',Matchup:p.matchup}}))});
+
+async function load(){
+ const res=await fetch('data.json');const total=+res.headers.get('Content-Length')||0;
+ const rd=res.body.getReader();const parts=[];let got=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('prog').style.width=(total?Math.min(100,got/total*100):Math.min(95,got/9.5e3))+'%';$('progt').textContent=Math.round(got/1024)+' KB'}
+ DATA=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+ try{const r=await fetch('odds.json',{cache:'no-cache'});if(r.ok)LIVE=await r.json()}catch(e){}
+ build();
+}
+function start(data){
+ if(data&&data.sport){const {books:b,...rest}=data;Object.assign(st,rest);if(Array.isArray(b)&&b.length)books=new Set(b)}
+ load().then(()=>{
+  const h=location.hash.slice(1);if(h&&PL[h]){st.sport=PL[h].sp;st.sel=[h,null]}else{const m=h.match(/^(?:(nba|nfl)-)?(home|props|games|best|parlay|slip|teams|saved)$/);if(m){if(m[1])st.sport=m[1].toUpperCase();st.view=m[2]}}
+  $('q').value=st.q||'';render();
+ }).catch(()=>{$('view').innerHTML=`<div class="empty">Couldn't load the player data. Reopen the page to try again.</div>`});
+}
+if('serviceWorker' in navigator&&!window.claude){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

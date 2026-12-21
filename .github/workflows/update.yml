@@ -1,0 +1,55 @@
+name: Update stats and odds
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 6 AM Eastern: fresh stats and the day's slate
+    - cron: "0 21 * * *"   # 4 PM Eastern: stats again plus live odds before games
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build player and team data
+        run: python scripts/build_data.py site/data.json
+      - name: Pull live odds
+        # The morning run skips odds so the free plan's monthly credits last.
+        if: github.event.schedule != '0 11 * * *'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_PAID: ${{ vars.ODDS_PAID }}
+          RUNS_PER_DAY: "1"
+          PREV_ODDS_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/odds.json
+        run: python scripts/fetch_odds.py site/odds.json site/data.json
+      - name: Keep the last odds if this run didn't pull any
+        run: |
+          if [ ! -f site/odds.json ]; then
+            curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/odds.json" -o site/odds.json || echo '{}' > site/odds.json
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

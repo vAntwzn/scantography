@@ -1,0 +1,14 @@
+{
+  "name": "Scantography",
+  "short_name": "Scantography",
+  "description": "NFL and NBA props, game lines and parlays across sportsbooks, prediction markets and pick'em apps.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050f18",
+  "theme_color": "#050f18",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
