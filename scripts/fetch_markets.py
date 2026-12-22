@@ -55,7 +55,7 @@ def nickname_map(data, sp):
 
 
 def polymarket_game(ev, a, h, find):
-    book, props = {}, {}
+    book, props, ids = {}, {}, {}
     best = {}      # how far from even money the chosen line is
     for m in ev.get('markets', []):
         kind = m.get('sportsMarketType')
@@ -69,24 +69,28 @@ def polymarket_game(ev, a, h, find):
             t0 = find(outs[0])
             if {t0, find(outs[1])} == {a, h}:
                 book['ml'] = [first, second] if t0 == a else [second, first]
+                ids['ml'] = m['id']
         elif kind == 'spreads' and m.get('line') is not None:
             t0 = find(outs[0])
             if t0 in (a, h) and off < best.get('sp', MAX_OFF):
                 best['sp'] = off
+                ids['sp'] = m['id']
                 book['sp'] = [m['line'], second, first] if t0 == h else [-m['line'], first, second]
         elif kind == 'totals' and m.get('line') is not None and outs[0] == 'Over':
             if off < best.get('tot', MAX_OFF):
                 best['tot'] = off
+                ids['tot'] = m['id']
                 book['tot'] = [m['line'], first, second]
         elif kind in PM_PROPS and m.get('line') is not None and ':' in m['question']:
             key = (norm(m['question'].split(':')[0]), PM_PROPS[kind])
             if off < best.get(key, MAX_OFF):
                 best[key] = off
+                ids[key] = m['id']
                 props[key] = [m['line'], first, second]
-    return book, props
+    return book, props, list(ids.values())
 
 
-def polymarket(sp, find, now, add_book, add_prop):
+def polymarket(sp, find, now, add_book, add_prop, watch):
     listing = get(GAMMA + '/markets', limit=100, closed='false', sports_market_types='moneyline', tag_id=PM_TAG[sp],
                   order='gameStartTime', ascending='true')
     todo = []
@@ -109,7 +113,9 @@ def polymarket(sp, find, now, add_book, add_prop):
     with ThreadPoolExecutor(3) as ex:
         for (slug, a, h, t), evs in ex.map(one, todo):
             for ev in evs:
-                book, props = polymarket_game(ev, a, h, find)
+                book, props, ids = polymarket_game(ev, a, h, find)
+                if ids:
+                    watch.append({'a': a, 'h': h, 't': t.astimezone(datetime.timezone.utc).strftime(ISO), 'ids': ids})
                 if book:
                     add_book(sp, a, h, t, 'PM', book)
                     games += 1
@@ -181,8 +187,9 @@ def main():
             ent['b'][code] = v
 
     ok = False
+    watch = {'NBA': [], 'NFL': []}      # the app re-reads these markets itself between runs
     for sp in ('NBA', 'NFL'):
-        for name, run in (('Polymarket', lambda: polymarket(sp, nickname_map(data, sp), now, add_book, add_prop)),
+        for name, run in (('Polymarket', lambda: polymarket(sp, nickname_map(data, sp), now, add_book, add_prop, watch[sp])),
                           ('Kalshi', lambda: kalshi(sp, data, now, add_book))):
             try:
                 run()
@@ -191,6 +198,7 @@ def main():
                 print(name, sp, 'failed:', e)
     out['games'] = {sp: [g for (s, *_), g in sorted(games.items(), key=lambda kv: kv[1]['t']) if s == sp] for sp in ('NBA', 'NFL')}
     out['props'] = props
+    out['pm'] = watch
     if ok:
         out['markets'] = stamp
     json.dump(out, open(OUT, 'w'), separators=(',', ':'))

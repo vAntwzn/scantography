@@ -22,3 +22,5 @@ prediction markets and pick'em apps.
 - Secret `ODDS_API_KEY`: your key from the-odds-api.com. Without it, sportsbook prices other than DraftKings game lines are samples.
 - Variable `ODDS_PAID` = `1` once you're on a paid plan: pulls every prop market and adds Caesars and Fanatics.
 - Variable `ODDS_RUNS_PER_DAY`: how many times a day to pull sportsbook odds. Defaults to 1, or 144 when `ODDS_PAID` is `1`.
+- The app re-reads the Polymarket markets listed in `odds.json` (`pm`) about every 5 minutes, so those prices don't wait for the next scheduled run.
+- Each deploy stamps a version from the page's contents into `version.txt`; open apps compare it and switch to the new version.

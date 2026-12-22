@@ -43,6 +43,11 @@ jobs:
       - name: Pull prediction market prices
         continue-on-error: true
         run: python scripts/fetch_markets.py site/odds.json site/data.json
+      - name: Stamp the version so open apps know to update
+        run: |
+          V=$(cat site/index.html site/sim.js | sha1sum | cut -c1-12)
+          sed -i "s/<meta name=\"build\" content=\"dev\">/<meta name=\"build\" content=\"$V\">/" site/index.html
+          echo "$V" > site/version.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
