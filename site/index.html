@@ -349,6 +349,36 @@ td.r,th.r{text-align:right}
 .bp .kv b{font-size:17px}
 tr.off td{opacity:.38}
 .dfs{font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px;background:#3a2a5e;color:#c9b6ff;margin-left:6px}
+/* game sims */
+.simw{max-width:1180px;margin:0 auto;padding:0 12px 24px;display:grid;gap:12px}
+.simlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:0 12px}
+.simc{border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--ca) 38%,#0b1d2a),#0b1d2a 45% 55%,color-mix(in srgb,var(--ch) 38%,#0b1d2a));padding:14px;text-align:left;display:grid;gap:12px;color:var(--ink)}
+.simc:hover{border-color:#2b5a75}
+.simc .vs{display:flex;justify-content:space-between;align-items:center;font:800 20px Sora,sans-serif}
+.simc .vs small{font:700 12px Inter,sans-serif;color:var(--dim);text-align:center}
+.simc .cta{justify-self:center;padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,var(--cy),var(--cy2));color:#03141f;font-weight:800;font-size:14px}
+.wpb{display:flex;height:8px;border-radius:9px;overflow:hidden;gap:2px}.wpb i{display:block;height:100%}
+.wpl{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--dim)}
+.simh{display:flex;align-items:center;gap:12px;padding:12px;max-width:1180px;margin:0 auto}
+.simh h2{margin:0;font:800 20px Sora,sans-serif}.simh .lbl{display:block}
+.simg{display:grid;gap:12px}
+@media (min-width:1000px){.simg{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.simg>div{display:grid;gap:12px;min-width:0}.simg>div>*{min-width:0}#simbody .scroll{overflow-x:auto;margin:0}
+.board3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font:800 34px Sora,sans-serif}
+.board3>div:last-child{text-align:right}.board3 small{display:block;font:800 13px Inter,sans-serif;color:var(--dim)}
+.board3 .mid{text-align:center;font:800 15px Inter,sans-serif;border:1px solid var(--line);border-radius:12px;padding:6px 14px;background:var(--bg2)}
+.stage{perspective:900px;margin:6px 0 2px;overflow:hidden}
+.stage svg{display:block;width:100%;transform:rotateX(26deg);transform-origin:50% 60%}
+.mv{transition:transform .45s ease-out}.now{min-height:44px;font-weight:700;font-size:15px;line-height:1.4}
+.scrub{position:relative;height:74px}.scrub svg{position:absolute;inset:0;width:100%;height:100%}
+.scrub input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.scrub:focus-within{outline:2px solid var(--cy);outline-offset:2px;border-radius:8px}
+.simctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.simctl .pill{padding:0 14px}
+.pbp{max-height:420px;overflow:auto;display:grid}.pbp button{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;text-align:left;padding:10px 4px;border-top:1px solid var(--line);font-size:14px;color:var(--ink);align-items:center}
+.pbp small{color:var(--faint);font-weight:700;font-size:11px}.pbp .cur{background:#38d3ff14}
+.pbp em{font-style:normal;font:800 10px Inter,sans-serif;padding:3px 7px;border-radius:6px;background:var(--bg2);color:var(--dim)}.pbp em.g{background:var(--hit);color:#03141f}.pbp em.b{background:var(--miss);color:#fff}
+.simt{width:100%;border-collapse:collapse;font-size:13px}.simt th,.simt td{padding:8px 6px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.simt th{color:var(--faint);font-size:11px;border:0}.simt th:first-child,.simt td:first-child{text-align:left}
+.simt button{color:var(--ink);font-weight:700;text-align:left}
 </style>
 </head>
 <body>
@@ -362,6 +392,7 @@ tr.off td{opacity:.38}
    <button class="sitem" data-v="best"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Best plays</button>
    <button class="sitem" data-v="props"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analyze props</button>
    <button class="sitem" data-v="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 5v14M3 12h18"/></svg>Game analysis</button>
+   <button class="sitem" data-v="sims"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Game sims</button>
    <button class="sitem" data-v="parlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Parlay builder</button>
    <button class="sitem" data-v="slip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 12h8"/></svg>Check a slip</button>
    <button class="sitem" data-v="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Teams & rosters</button>
@@ -396,6 +427,7 @@ tr.off td{opacity:.38}
  <section class="detail" id="detail" aria-label="Player profile"></section>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="in" id="sheetIn"></div></div>
+<script src="sim.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -619,6 +651,7 @@ function renderGames(v){
     <span class="t"><i class="td" style="background:${tc(sp,h)}"></i>${h}</span>${cell(B.hs,B.hs?fmtL(B.hs.line):'',B.hs?fmtO(B.hs.price)+' '+B.hs.o.b:'',top)}${cell(B.hml,B.hml?fmtO(B.hml.price):'',B.hml?B.hml.o.b:'',top)}${cell(B.u,B.u?'U '+B.u.line:'',B.u?fmtO(B.u.price)+' '+B.u.o.b:'',top)}
    </div>
    <div class="gedge ${tag}"><div><div class="lbl">${tag==='s'?'STRONG':tag==='l'?'LEAN':'NO MODEL EDGE'}${tag?' · model edge':''}</div><div style="font-weight:800;font-size:16px">${tag?esc(top.label)+' <span style="color:var(--dim);font-size:13px">'+fmtO(top.price)+' '+bname(top.o.b)+'</span>':'Nothing the model likes'}</div></div>${tag?`<b style="color:${tag==='s'?'var(--hit)':'var(--warn)'}">+${(top.edge*100).toFixed(1)}%</b>`:''}</div>
+   <button class="gfoot" data-sim="${id}"><span>▶ Run 10,000 sims</span><span>›</span></button>
    <button class="gfoot" data-gopen="${id}"><span>See why · full matchup</span><span>${isOpen?'▴':'▾'}</span></button>
    ${isOpen?`<div class="why">
     <div class="kv"><div><span class="lbl">PROJECTED</span><b>${a} ${M.pa.toFixed(0)} – ${M.ph.toFixed(0)} ${h}</b></div><div><span class="lbl">MODEL SPREAD</span><b>${h} ${fmtL(Math.round(-M.margin*2)/2)}</b></div><div><span class="lbl">MODEL TOTAL</span><b>${M.tot.toFixed(1)}</b></div></div>
@@ -720,6 +753,7 @@ function renderHome(v){
  </div>
  <div class="sugs">${sugs||`<div class="empty">${S.games.some(g=>!g[3])?'Nothing to suggest with these books.':'Every game on this slate has started. The next one loads shortly.'}</div>`}</div>
  <div class="hcards">
+  <div class="hcard"><h3>Game sims <button data-goview="sims">All games ›</button></h3><span class="lbl">Play a game out 10,000 times, then watch one</span>${[...onNow(sp).filter(simLiveOk).map(e=>[e.a,e.h,e.detail]),...S.games.filter(g=>!g[3]).map(g=>[g[0],g[1],fmtT(g[2])])].slice(0,4).map(([a,h,w])=>`<button class="hrow" data-sim="${sp}-${a}-${h}"><span class="av" style="--tc:${tc(sp,a)}">▶</span><div>${a} @ ${h}<small>${esc(w)}</small></div><b>›</b></button>`).join('')||'<p class="note">No games to simulate right now.</p>'}</div>
   <div class="hcard"><h3>Hot streaks <button data-goview="props">All props ›</button></h3><span class="lbl">Straight games over the line</span>${streaks.map(({pr,n})=>`<button class="hrow" data-id="${pr.p.key}" data-stat="${pr.k}"><span class="av" style="--tc:${tc(sp,pr.p.t)}">${esc(initials(pr.p.n))}</span><div>${esc(pr.p.n)}<small>Over ${pr.line} ${esc(STAT[sp][pr.k])}</small></div><b style="color:var(--hit)">${n} straight</b></button>`).join('')||'<p class="note">No long streaks right now.</p>'}</div>
   <div class="hcard"><h3>Saved players <button data-goview="saved">See all ›</button></h3><span class="lbl">Tap ☆ on any player to keep them here</span>${favP.map(p=>`<button class="hrow" data-player="${p.key}"><span class="av" style="--tc:${tc(p.sp,p.t)}">${esc(initials(p.n))}</span><div>${esc(p.n)}<small>${p.t} · ${esc(p.p)}</small></div><b>›</b></button>`).join('')||'<p class="note">Nothing saved yet.</p>'}</div>
  </div>`;
@@ -855,7 +889,7 @@ function renderSlipCheck(v){
 
 /* ---------- phone menu ---------- */
 function renderMenu(){
- const items=[['home','Home'],['best','Best plays'],['props','Analyze props'],['games','Game analysis'],['parlay','Parlay builder'],['slip','Check a slip'],['teams','Teams & rosters'],['saved','Saved players']];
+ const items=[['home','Home'],['best','Best plays'],['props','Analyze props'],['games','Game analysis'],['sims','Game sims'],['parlay','Parlay builder'],['slip','Check a slip'],['teams','Teams & rosters'],['saved','Saved players']];
  $('sheetIn').innerHTML=`<h2 id="sheetT">Menu</h2><div class="sub">Everything in Scantography.</div><div class="bks">${items.map(([k,n])=>`<button class="bk" data-menu="${k}" aria-pressed="${st.view===k}">${n}</button>`).join('')}</div><button class="done" id="menuBooks">Choose books · ${esc(bookLabel())}</button>`;
 }
 
@@ -872,6 +906,7 @@ function renderView(){
  if(st.view==='home')return renderHome(v);
  if(st.view==='parlay')return renderParlay(v);
  if(st.view==='slip')return renderSlipCheck(v);
+ if(st.view==='sims')return renderSims(v);
  if(st.view==='games')return renderGames(v);
  if(st.view==='best')return renderBest(v);
  if(st.view==='teams'){
@@ -1011,11 +1046,12 @@ document.addEventListener('click',e=>{
  if(t.dataset.tgroup){const ids=BOOKS.filter(b=>b[2]===t.dataset.tgroup).map(b=>b[0]);const on=ids.every(i=>books.has(i));ids.forEach(i=>on?books.delete(i):books.add(i));setBooks([...books]);return}
  if(t.dataset.book){const b=t.dataset.book;books.has(b)?books.delete(b):books.add(b);setBooks([...books]);return}
  if(t.dataset.star){e.stopPropagation();const id=t.dataset.star;favs.has(id)?favs.delete(id):favs.add(id);save();renderView();if(st.sel)renderDetail();return}
+ if(simClick(t))return;
  const g=t.parentElement&&t.parentElement.id;
  if(t.dataset.lchip){st.sport=t.dataset.lchip;st.stat='all';st.game=null;st.team=null;st.limit=60;render();return}
  if(g==='sports'||g==='sports2'){st.sport=t.dataset.v;st.stat='all';st.game=null;st.team=null;st.limit=60;render();return}
  if(t.dataset.v==='menu'&&g==='nav'){renderMenu();$('sheet').classList.add('open');return}
- if(t.dataset.menu){$('sheet').classList.remove('open');st.view=t.dataset.menu;st.q='';$('q').value='';st.team=null;render();$('main').scrollTop=0;return}
+ if(t.dataset.menu){$('sheet').classList.remove('open');st.view=t.dataset.menu;st.sim=null;st.q='';$('q').value='';st.team=null;render();$('main').scrollTop=0;return}
  if(t.id==='menuBooks'){renderSheet();$('sheetIn').scrollTop=0;return}
  if(t.id==='toslip'){$('pslip').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(t.id==='pass'){cardAct(false);return}
@@ -1030,12 +1066,12 @@ document.addEventListener('click',e=>{
  if(t.id==='checkslip'){st.slipText=$('slipText').value;renderView();return}
  if(t.id==='loadslip'){pushHist();const segs=st.slipText.split(/\n|;|\/|•|\|/).map(x=>x.trim()).filter(x=>x.length>3);for(const sg of segs){const L=parseLeg(sg);if(L&&st.slip.length<12)st.slip.push({key:L.p.key,k:L.k,side:L.side,line:L.line})}st.view='parlay';save();render();return}
  if(t.dataset.addslip){const L=JSON.parse(t.dataset.addslip);if(!st.slip.some(x=>x.key===L.key&&x.k===L.k)&&st.slip.length<12){pushHist();st.slip.push(L);save()}t.textContent='Added to your slip ✓';if(st.view==='parlay')$('pslip').innerHTML=slipHTML();return}
- if(t.dataset.goview){st.view=t.dataset.goview;render();$('main').scrollTop=0;return}
+ if(t.dataset.goview){st.view=t.dataset.goview;st.sim=null;render();$('main').scrollTop=0;return}
  if(t.dataset.tile){const [sp,a,h]=t.dataset.tile.split('-');st.sport=sp;st.view='games';st.open[sp+'-'+a+'-'+h]=true;st.q='';$('q').value='';render();setTimeout(()=>{const el=document.querySelector(`[data-gopen="${sp}-${a}-${h}"]`);el&&el.closest('.gcard').scrollIntoView({block:'start'})},0);return}
  if(g==='htabs'){st.htab=t.dataset.v;renderView();return}
  if(t.dataset.q){st.askq=t.dataset.q;renderView();return}
  if(t.dataset.ansopen){const key=t.dataset.ansopen+'|'+t.dataset.stat;if(t.dataset.stat!=='td')st.adj[key]=+t.dataset.line;openP(t.dataset.ansopen,t.dataset.stat,t.dataset.side);return}
- if(g==='nav'||g==='sidenav'){st.view=t.dataset.v;if(!st.sel)try{history.replaceState(null,'','#'+st.view)}catch(e){}st.q='';$('q').value='';st.team=null;render();$('main').scrollTop=0;return}
+ if(g==='nav'||g==='sidenav'){st.view=t.dataset.v;st.sim=null;if(!st.sel)try{history.replaceState(null,'','#'+st.view)}catch(e){}st.q='';$('q').value='';st.team=null;render();$('main').scrollTop=0;return}
  if(g==='stats'){st.stat=t.dataset.v;st.limit=60;renderView();return}
  if(g==='side'||g==='pside'){st.side=t.dataset.v;renderView();renderDetail();save();return}
  if(g==='sort'){st.sort=t.dataset.v;renderView();save();return}
@@ -1080,7 +1116,8 @@ const eLine=x=>{x=x&&x.close&&x.close.line;const n=x==null?NaN:/^pk$/i.test(x)?0
 function readEvent(sp,e){
  const c=e.competitions[0],s=(c.status||e.status),side=w=>c.competitors.find(x=>x.homeAway===w),ab=x=>EABB[sp][x.team.abbreviation]||x.team.abbreviation;
  const A=side('away'),H=side('home');const o=(c.odds||[]).find(x=>x&&x.provider&&/draft/i.test(x.provider.name||''));
- const g={id:e.id,a:ab(A),h:ab(H),t:new Date(e.date).toISOString().slice(0,19)+'Z',day:etDay(e.date),wk:e.week&&e.week.number,type:e.season&&e.season.type,state:s.type.state,final:!!s.type.completed,detail:s.type.shortDetail||'',as:+A.score||0,hs:+H.score||0};
+ const g={id:e.id,a:ab(A),h:ab(H),t:new Date(e.date).toISOString().slice(0,19)+'Z',day:etDay(e.date),wk:e.week&&e.week.number,type:e.season&&e.season.type,state:s.type.state,final:!!s.type.completed,detail:s.type.shortDetail||'',as:+A.score||0,hs:+H.score||0,per:+s.period||0,clk:+s.clock||0};
+ const Z=c.situation;if(sp==='NFL'&&g.state==='in'&&Z&&Z.possession){const po=[A,H].findIndex(x=>String(x.team.id)===String(Z.possession));const m=/^([A-Z]+) (\d+)$/.exec(Z.possessionText||'');if(po>=0){g.sit={poss:po};const y=m?((EABB.NFL[m[1]]||m[1])===[g.a,g.h][po]?100-m[2]:+m[2]):/^50$/.test(Z.possessionText||'')?50:null;if(y&&Z.down>0)Object.assign(g.sit,{yl:y,down:Z.down,togo:Z.distance||10})}}
  if(g.state==='pre'&&new Date(g.t)<=Date.now()&&/SCHEDULED/.test(s.type.name||'')){g.state='in';g.detail='Starting now'}
  if(o&&g.state==='pre'){
   const b={},M=o.moneyline||{},P=o.pointSpread||{},T=o.total||{};
@@ -1190,11 +1227,11 @@ async function refresh(){
 /* redraw without stealing the keyboard, closing a sheet or losing your place */
 function paint(){
  if(!pending||!DATA)return;
- if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')||$('sheet').classList.contains('open'))return;
+ if((/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&document.activeElement.id!=='simt')||$('sheet').classList.contains('open'))return;
  pending=false;
  const keep=['main','detail','strip','games','stats','pstat'].map(id=>[id,$(id)?.scrollTop,$(id)?.scrollLeft]);
  const wins=scrollY;
- renderTop();if(!['parlay','slip'].includes(st.view)||st.q)renderView();if(st.sel)renderDetail();
+ renderTop();if(!['parlay','slip','sims'].includes(st.view)||st.q)renderView();simFresh();if(st.sel)renderDetail();
  for(const [id,y,x] of keep){const el=$(id);if(el){el.scrollTop=y||0;el.scrollLeft=x||0}}
  if(scrollY!==wins)scrollTo(0,wins);
 }
@@ -1214,13 +1251,252 @@ function liveRows(sp){
    top=ps.sort((a,b)=>sc(b)-sc(a)).slice(0,3).map(p=>`<button class="hrow" data-player="${p.key}"><span class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</span><div>${esc(p.n)}<small>${esc(nowTxt(p))}</small></div><b>›</b></button>`).join('');
   }
   const w=e.as>e.hs;
-  return `<div class="gcard"><div class="ghead"><div class="gtime">${e.state==='in'?'<span class="livet">LIVE</span>':''}<span style="display:block;margin-top:4px">${esc(e.detail)}</span></div><div class="gteams"><div><span>${esc(tname(sp,e.a))}</span><b style="${e.final&&!w?'color:var(--dim)':''}">${e.as}</b></div><div><span>${esc(tname(sp,e.h))}</span><b style="${e.final&&w?'color:var(--dim)':''}">${e.hs}</b></div></div></div>${top?`<div style="padding:0 14px 10px">${top}</div>`:'<div style="height:8px"></div>'}</div>`};
+  return `<div class="gcard"><div class="ghead"><div class="gtime">${e.state==='in'?'<span class="livet">LIVE</span>':''}<span style="display:block;margin-top:4px">${esc(e.detail)}</span></div><div class="gteams"><div><span>${esc(tname(sp,e.a))}</span><b style="${e.final&&!w?'color:var(--dim)':''}">${e.as}</b></div><div><span>${esc(tname(sp,e.h))}</span><b style="${e.final&&w?'color:var(--dim)':''}">${e.hs}</b></div></div></div>${top?`<div style="padding:0 14px 10px">${top}</div>`:'<div style="height:8px"></div>'}${simLiveOk(e)?`<button class="gfoot" data-sim="${sp}-${e.a}-${e.h}"><span>▶ Simulate the rest of the game</span><span>›</span></button>`:''}</div>`};
  return (L.length?`<div class="sect"><span class="dot"></span>In progress · ${L.length}</div><div class="glist">${L.map(row).join('')}</div>`:'')+(F.length?`<div class="sect"><span class="dot"></span>Final · ${F.length}</div><div class="glist">${F.map(row).join('')}</div>`:'');
 }
 function nowTxt(p){
  const b=p.now.b;if(p.sp==='NBA')return `${b.pts} pts · ${b.reb} reb · ${b.ast} ast · ${b['3pm']} threes`;
  return [b.att?`${b.comp}/${b.att}, ${b.passyds} pass yds, ${b.passtd} TD`:'',b.carries?`${b.carries} car, ${b.rushyds} yds`:'',b.tgt||b.rec?`${b.rec} rec, ${b.recyds} yds`:'',b.td?`${b.td} TD`:'',b.tkl?`${b.tkl} tackles`:'',b.sacks?`${b.sacks} sacks`:''].filter(Boolean).join(' · ')||'No stats yet';
 }
+
+/* ---------- game sims: 10,000 runs of a game, then watch any one of them ---------- */
+const NSIM=10000,SIMS={};let simW=null,simJob=0,simTimer=null;
+const cur=()=>st.sim&&SIMS[st.sim];
+const mixC=(c,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-k)+255*k).toString(16).padStart(2,'0')).join('');
+const lum=c=>.299*parseInt(c.slice(1,3),16)+.587*parseInt(c.slice(3,5),16)+.114*parseInt(c.slice(5,7),16);
+const dist3=(a,b)=>[1,3,5].reduce((s,i)=>s+Math.abs(parseInt(a.slice(i,i+2),16)-parseInt(b.slice(i,i+2),16)),0);
+/* team colors, lightened until they show on a dark page and never two alike */
+function simCols(sp,a,h){const f=t=>{let c=tc(sp,t);if(!/^#[0-9a-f]{6}$/i.test(c))c='#3c7fa0';for(let i=0;i<8&&lum(c)<85;i++)c=mixC(c,.18);return c};const A=f(a);let H=f(h);if(dist3(A,H)<110)H=lum(A)>150?'#1b8cff':'#ffcc4d';return [A,H]}
+const evFor=(sp,a,h)=>{const L=Object.values(EV[sp]).filter(e=>e.a===a&&e.h===h&&!e.final);return L.find(e=>e.state==='in')||L.sort((x,y)=>x.t<y.t?-1:1)[0]};
+const median=a=>{a=a.slice().sort((x,y)=>x-y);return a[a.length>>1]};
+function realLine(sp,a,h){
+ const g=LIVE&&LIVE.games&&(LIVE.games[sp]||[]).find(x=>x.a===a&&x.h===h);if(!g)return null;
+ const b=Object.values(g.books),s=b.filter(x=>x.sp).map(x=>x.sp[0]),t=b.filter(x=>x.tot).map(x=>x.tot[0]);
+ return s.length&&t.length?{hs:median(s),tot:median(t)}:null;
+}
+const remOf=(sp,e)=>{const q=sp==='NBA'?720:900;return e.per>4?e.clk:Math.max(0,(4-e.per)*q+e.clk)};
+const simLiveOk=e=>e&&e.state==='in'&&e.per>=1;
+async function simInput(sp,a,h){
+ const e=evFor(sp,a,h),opt={line:realLine(sp,a,h),out:new Set()};let inj=[],box=e&&e.box&&e.box.p;
+ if(e){
+  try{
+   const j=await getJ(ESPN+EPATH[sp]+'/summary?event='+e.id);
+   for(const T of j.injuries||[]){const tm=EABB[sp][T.team.abbreviation]||T.team.abbreviation;for(const i of T.injuries||[]){if(!i.athlete)continue;inj.push([tm,i.athlete.displayName,i.status]);if(/^(out|injured|suspen|doubt)/i.test(i.status||'')){opt.out.add(String(i.athlete.id));opt.out.add(tm+'|'+nameKey(i.athlete.displayName))}}}
+   const pc=(j.pickcenter||[]).find(x=>x.spread!=null&&x.overUnder);if(pc&&!opt.line)opt.line={hs:+pc.spread,tot:+pc.overUnder};
+   if(e.state==='in'){const b=readBox(sp,j);if(Object.keys(b).length)box=b}
+  }catch(_){}
+  if(simLiveOk(e))opt.live={score:[e.as,e.hs],rem:remOf(sp,e),per:e.per,box:box||{},...(e.sit||{})};
+ }
+ return {g:SIM.build(DATA[sp],sp,a,h,opt),e,inj,line:opt.line};
+}
+const stampOf=e=>simLiveOk(e)?[e.as,e.hs,e.per,e.clk].join():'pre';
+function openSim(sp,a,h){
+ const k=sp+'-'+a+'-'+h;st.sport=sp;st.view='sims';st.sim=k;st.q='';$('q').value='';
+ if(st.sel){st.sel=null;$('detail').classList.remove('open');$('scrim').classList.remove('open')}
+ const s=SIMS[k];if(!s){SIMS[k]={sp,a,h,tab:'plays',speed:1,done:0};runSim(k)}else if(s.stamp!==stampOf(evFor(sp,a,h)))runSim(k);
+ render();$('main').scrollTop=0;
+}
+async function runSim(k){
+ const s=SIMS[k],job=++simJob;s.busy=true;s.done=0;s.err=null;
+ const inp=await simInput(s.sp,s.a,s.h);if(job!==simJob){s.busy=false;return}
+ if(!inp.g){s.busy=false;s.err='There isn\'t enough data on these teams to simulate this game yet.';simPaint(k);return}
+ const finish=r=>{
+  if(job!==simJob){s.busy=false;return}
+  s.busy=false;s.done=NSIM;s.g=inp.g;s.g.scale=r.scale;s.res=r;s.inj=inp.inj;s.line=inp.line;s.stamp=stampOf(inp.e);s.from=simLiveOk(inp.e)?inp.e.detail:null;s.fromScore=simLiveOk(inp.e)?[inp.e.as,inp.e.hs]:null;
+  /* a replay already on screen keeps playing; it belongs to the run it came from */
+  if(!s.rep){s.rep=SIM.replay(s.g,simFind(s,'typical'));s.repG=s.g;s.t=0}
+  simPaint(k);
+ };
+ const prog=d=>{if(job===simJob){s.done=d;const el=$('simn');if(el&&st.sim===k)el.textContent=`Sim ${d.toLocaleString()} of ${NSIM.toLocaleString()}`}};
+ simPaint(k);
+ const onPage=()=>{const it=SIM.runner(inp.g,NSIM,250);const go=()=>{if(job!==simJob){s.busy=false;return}const x=it.next();if(x.done)finish(x.value);else{prog(x.value.done);setTimeout(go)}};setTimeout(go,30)};
+ try{
+  if(simW)simW.terminate();simW=new Worker('sim.js');
+  simW.onmessage=m=>{if(m.data.id!==job)return;if(m.data.res)finish(m.data.res);else prog(m.data.done)};
+  simW.onerror=()=>{simW=null;if(job===simJob&&s.busy)onPage()};
+  simW.postMessage({id:job,g:inp.g,n:NSIM});
+ }catch(_){simW=null;onPage()}
+}
+function simPaint(k){if(st.view==='sims'&&st.sim===k&&!st.q)renderView()}
+/* pick a run worth watching */
+function simFind(s,kind){
+ const {a,h,n}=s.res;const ma=mean(a),mh=mean(h);if(kind==='any')return Math.floor(Math.random()*n);
+ const fav=mh>=ma;let bi=0,bv=1e9;const from=Math.floor(Math.random()*n);
+ for(let j=0;j<n;j++){const i=(from+j)%n;const m=h[i]-a[i];let v;
+  if(kind==='typical')v=Math.abs(a[i]-ma)+Math.abs(h[i]-mh);
+  else if(kind==='close')v=Math.abs(m)<1?1:Math.abs(m);
+  else{v=(fav?m:-m);if(m===0)v=99}
+  if(kind==='upset'){if(v<0)return i;if(v<bv){bv=v;bi=i}}else if(v<bv){bv=v;bi=i}}
+ return bi;
+}
+const last=n=>n.replace(/\s+(Jr|Sr|II|III|IV)\.?$/i,'').split(' ').slice(1).join(' ')||n;
+const simP=(g,t,i,short)=>i>=0?(short?last(g.teams[t].players[i].n):g.teams[t].players[i].n):'a reserve';
+const nth=n=>['1st','2nd','3rd','4th'][n-1]||(n-4>1?(n-4)+'OT':'OT');
+const mmss=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+const spotTxt=(g,e)=>{const n=Math.round(e.yl);if(n===50)return 'midfield';return (n>50?g.teams[e.o].t+' '+(100-n):g.teams[1-e.o].t+' '+n)};
+function simSay(g,e){
+ const d=1-e.team,P=(i,x)=>simP(g,e.team,i,x),Q=(i,x)=>simP(g,d,i,x);
+ if(e.type==='end')return `End of ${e.per===2?'the first half':e.per>4?'overtime':'the '+nth(e.per)+' quarter'}`;
+ if(g.sp==='NBA'){
+  const as=e.as>=0?` (${P(e.as,1)} assist)`:'';
+  return {tip:()=>`${g.teams[e.team].t} wins the opening tip`,three:()=>`${P(e.who)} hits a three${as}`,two:()=>`${P(e.who)} scores inside${as}`,ft:()=>`${P(e.who)} makes ${e.pts} of 2 free throws`,to:()=>`${P(e.who)} turns it over${e.st>=0?`, stolen by ${Q(e.st,1)}`:''}`,miss:()=>`${P(e.who)} misses, ${e.off?P(e.rb,1)+' gets the offensive board':Q(e.rb,1)+' rebounds'}`,block:()=>`${Q(e.bl)} blocks ${P(e.who,1)}`}[e.type]();
+ }
+ const y=n=>n===0?'no gain':n<0?`a loss of ${-n}`:`${n} yard${n===1?'':'s'}`,td=e.td?`, touchdown! ${e.xp}`:'';
+ return {kick:()=>`${g.teams[e.team].t} kicks off. ${g.teams[e.o].t} starts at ${spotTxt(g,e)}`,pass:()=>`${P(e.who)} pass to ${P(e.to,1)} for ${y(e.gain)}${td}`,inc:()=>`${P(e.who)} incomplete${e.to>=0?`, meant for ${P(e.to,1)}`:''}`,run:()=>`${P(e.who)} runs for ${y(e.gain)}${td}`,sack:()=>`${P(e.who)} is sacked${e.by>=0?` by ${Q(e.by,1)}`:''} for a loss of ${-e.gain}`,int:()=>`${P(e.who)} is intercepted`,fumble:()=>`${P(e.who)} fumbles, ${g.teams[d].t} recovers`,punt:()=>`${g.teams[e.team].t} punts ${e.d} yards`,fg:()=>`${e.d}-yard field goal is good`,fgmiss:()=>`${e.d}-yard field goal is no good`,safety:()=>`Safety! Two points for ${g.teams[e.team].t}`,downs:()=>`${g.teams[e.team].t} turns it over on downs`}[e.type]();
+}
+const simBadge=e=>e.td?['TD','g']:({three:['3','g'],two:['2','g'],ft:e.pts?[e.pts+' FT','g']:['0 FT','b'],to:['TO','b'],block:['BLK','b'],sack:['SACK','b'],int:['INT','b'],fumble:['FUM','b'],fg:['FG','g'],fgmiss:['MISS','b'],safety:['SAFETY','g'],downs:['DOWNS','b']})[e.type];
+const pct1=p=>p>=1||p<=0?Math.round(p*100)+'%':p>.99?'99%+':p<.01?'<1%':Math.round(p*100)+'%';
+const simBar=(s,p,ca,ch)=>`<div class="wpl"><span>${s.a} ${esc(pct1(1-p))}</span><span>${s.h} ${esc(pct1(p))}</span></div><div class="wpb"><i style="width:${(1-p)*100}%;background:${ca}"></i><i style="width:${p*100}%;background:${ch}"></i></div>`;
+function quickWin(sp,a,h,e){
+ const line=realLine(sp,a,h);const g=SIM.build(DATA[sp],sp,a,h,{line});if(!g)return null;
+ return simLiveOk(e)?SIM.winProb(g,[e.as,e.hs],e.per,e.clk,e.sit&&e.sit.poss!=null?{o:e.sit.poss,yl:e.sit.yl}:null):SIM.winProb(g,[0,0],1,sp==='NBA'?720:900,null);
+}
+function renderSims(v){
+ const sp=st.sport,s=cur();
+ if(s&&s.sp===sp)return renderSim(v,s);
+ const L=onNow(sp).filter(e=>simLiveOk(e)).map(e=>[e.a,e.h,e.detail,e]),U=DATA[sp].games.filter(g=>!g[3]).map(g=>[g[0],g[1],fmtT(g[2])+' ET',null]);
+ const card=([a,h,when,e])=>{const [ca,ch]=simCols(sp,a,h);const p=quickWin(sp,a,h,e);
+  return `<button class="simc" data-sim="${sp}-${a}-${h}" style="--ca:${ca};--ch:${ch}"><div class="vs"><span>${a}${e?' '+e.as:''}</span><small>${e?'<span class="livet">LIVE</span><br>':''}${esc(when)}</small><span>${e?e.hs+' ':''}${h}</span></div>${p==null?'':`<div>${simBar({a,h},p,ca,ch)}</div>`}<span class="cta">▶ ${e?'Simulate the rest':'Run '+NSIM.toLocaleString()+' sims'}</span></button>`};
+ v.innerHTML=`<div class="sect"><span class="dot"></span>Game sims · pick a game</div>${L.length?`<div class="simlist" style="margin-bottom:12px">${L.map(card).join('')}</div>`:''}<div class="simlist">${U.map(card).join('')}</div>${L.length+U.length?'':'<div class="empty">No games to simulate right now.</div>'}
+ <p class="note" style="padding:12px 16px">Each sim plays the game out ${sp==='NBA'?'possession by possession':'play by play'} with real rosters, season stats, listed injuries and the betting line when there is one. Games in progress start from the current score, clock and player stats.</p>`;
+}
+function renderSim(v,s){
+ const {sp,a,h}=s;const [ca,ch]=s.cols=simCols(sp,a,h);const e=evFor(sp,a,h);
+ const head=`<div class="simh"><button class="iconbtn" data-simback="1" aria-label="All games">‹</button><div style="flex:1;min-width:0"><h2>${a} @ ${h}</h2><span class="lbl" id="simn">${s.busy?`Sim ${s.done.toLocaleString()} of ${NSIM.toLocaleString()}`:s.res?`${NSIM.toLocaleString()} sims ${s.from?'from '+esc(s.from)+', '+s.a+' '+s.fromScore[0]+', '+s.h+' '+s.fromScore[1]:'from the opening '+(sp==='NBA'?'tip':'kickoff')}`:''}</span></div><button class="pill" data-simrun="1" ${s.busy?'disabled':''}>${simLiveOk(e)?'Run from now':'Run again'}</button></div>`;
+ if(s.err){v.innerHTML=head+`<div class="empty">${esc(s.err)}</div>`;return}
+ if(!s.res){v.innerHTML=head+`<div class="loading" style="padding:60px 16px;text-align:center"><div>Playing ${esc(tname(sp,a))} at ${esc(tname(sp,h))} ${NSIM.toLocaleString()} times…</div></div>`;return}
+ const R=s.res,n=R.n;let w=0;const mg=R.h.map((x,i)=>{const d=x-R.a[i];w+=d>0?1:d<0?0:.5;return d});const p=w/n;s.p=p;
+ v.innerHTML=head+`<div class="simw"><div class="simg"><div>
+  <div class="hcard"><div class="board3"><div><small>${a}</small><span id="sA"></span></div><div class="mid" id="sC"></div><div><small>${h}</small><span id="sH"></span></div></div>
+   <div class="stage" id="stage">${sp==='NBA'?courtSVG(ca,ch,a,h):fieldSVG(ca,ch,a,h)}</div>
+   <div class="now" id="simnow" aria-live="off"></div>
+   <div class="wpl"><span id="wpA"></span><span class="lbl" id="repn"></span><span id="wpH"></span></div>
+   <div class="scrub" id="scrub"></div>
+   <div class="simctl"><button class="pill" id="simplay">${s.playing?'❚❚ Pause':'▶ Play'}</button><button class="pill" id="simspd">${s.speed}x</button><button class="pill" data-simpick="any">Random sim</button><button class="pill" data-simpick="close">Close one</button><button class="pill" data-simpick="upset">Upset</button><button class="pill" data-simpick="typical">Typical</button></div>
+  </div>
+  <div class="hcard"><div class="tabs" id="simtab" role="group" aria-label="Sim details" style="margin-bottom:8px">${[['plays','Play-by-play'],['box','Box score'],['props','Props'],['inj','Injuries']].map(([k,t])=>`<button class="tab" data-v="${k}" aria-pressed="${s.tab===k}">${t}</button>`).join('')}</div><div id="simbody"></div></div>
+ </div><div>
+  <div class="hcard"><h3>Who wins</h3><div class="kv" style="margin:8px 0 12px"><div><span class="lbl">${a} AVERAGE</span><b>${mean(R.a).toFixed(1)}</b></div><div><span class="lbl">${h} AVERAGE</span><b>${mean(R.h).toFixed(1)}</b></div><div><span class="lbl">TOTAL</span><b>${(mean(R.a)+mean(R.h)).toFixed(1)}</b></div></div>${simBar(s,p,ca,ch)}</div>
+  <div class="hcard"><h3>Final margin</h3>${histSVG(mg,ca,ch,a,h)}</div>
+  ${simMarkets(s,mg)}
+  <p class="note">The sims start from ${s.g.src==='blend'?'this season\'s scoring for both teams, blended with the real betting line':'this season\'s scoring for both teams, with no betting line available'}. They can't see news, lineup changes that aren't on the injury list, or coaching decisions. When a sim disagrees with a price by a lot, look for a reason before trusting it.</p>
+ </div></div></div>`;
+ drawScrub(s);simStep(s);simBody(s);
+}
+function simMarkets(s,mg){
+ const {sp,a,h,res:R}=s;const n=R.n;
+ if(s.from)return `<div class="hcard"><h3>Chances from here</h3><table class="simt"><tr><th>Outcome</th><th>Sims</th></tr>${[[a+' wins',mg.filter(x=>x<0).length],[h+' wins',mg.filter(x=>x>0).length],['Decided by 5 or less',mg.filter(x=>Math.abs(x)<=5).length],...(s.line?[[`${h} ${fmtL(s.line.hs)} (pregame line)`,mg.filter(x=>x+s.line.hs>0).length],[`Over ${s.line.tot} (pregame line)`,R.a.filter((x,i)=>x+R.h[i]>s.line.tot).length]]:[])].map(([t,c])=>`<tr><td>${t}</td><td>${(c/n*100).toFixed(1)}%</td></tr>`).join('')}</table><p class="note">Live betting prices aren't in the feeds yet, so there's nothing to compare these with.</p></div>`;
+ const g=LIVE&&LIVE.games&&(LIVE.games[sp]||[]).find(x=>x.a===a&&x.h===h);const rows=[];
+ const tot=R.a.map((x,i)=>x+R.h[i]);const pr=(arr,f)=>{let w=0,l=0;for(const x of arr){const y=f(x);if(y>0)w++;else if(y<0)l++}return w/(w+l||1)};
+ const add=(lab,p,price,b)=>rows.push({lab,p,price,b,e:p-impl(price)});
+ if(g)for(const [b,x] of Object.entries(g.books)){if(!books.has(b)||!BK[b])continue;
+  if(x.ml){if(x.ml[0]!=null)add(a+' to win',pr(mg,m=>-m),x.ml[0],b);if(x.ml[1]!=null)add(h+' to win',pr(mg,m=>m),x.ml[1],b)}
+  if(x.sp){add(`${a} ${fmtL(-x.sp[0])}`,pr(mg,m=>-m-x.sp[0]),x.sp[1],b);add(`${h} ${fmtL(x.sp[0])}`,pr(mg,m=>m+x.sp[0]),x.sp[2],b)}
+  if(x.tot){add('Over '+x.tot[0],pr(tot,t=>t-x.tot[0]),x.tot[1],b);add('Under '+x.tot[0],pr(tot,t=>x.tot[0]-t),x.tot[2],b)}}
+ const best={};for(const r of rows){const k=r.lab.replace(/[\d.+-]+$/,'');if(!best[k]||r.e>best[k].e)best[k]=r}
+ const L=Object.values(best).sort((x,y)=>y.e-x.e);
+ return `<div class="hcard"><h3>Sims vs real prices</h3>${L.length?`<table class="simt"><tr><th>Bet</th><th>Sims</th><th>Best price</th><th>Edge</th></tr>${L.map(r=>`<tr><td>${esc(r.lab)}</td><td>${Math.round(r.p*100)}%</td><td>${fmtO(r.price)} ${r.b}</td><td style="color:${r.e>0?'var(--hit)':'var(--miss)'}">${r.e>0?'+':''}${(r.e*100).toFixed(1)}%</td></tr>`).join('')}</table>`:'<p class="note">None of your books has a real price on this game yet.</p>'}</div>`;
+}
+function histSVG(mg,ca,ch,a,h){
+ const W=5,b={};for(const m of mg){const k=Math.max(-8,Math.min(8,m<0?Math.floor(m/W):m>0?Math.ceil(m/W):0));if(k)b[k]=(b[k]||0)+1}
+ const ks=[];for(let k=-8;k<=8;k++)if(k)ks.push(k);const mx=Math.max(...ks.map(k=>b[k]||0),1);
+ return `<svg viewBox="0 0 320 120" style="width:100%;display:block" role="img" aria-label="How often each margin came up">${ks.map((k,i)=>{const H=(b[k]||0)/mx*88;return `<rect x="${i*20+1.5}" y="${96-H}" width="17" height="${Math.max(1,H)}" rx="3" fill="${k<0?ca:ch}"><title>${k<0?a:h} by ${Math.abs(k)===8?'36 or more':(Math.abs(k)-1)*W+1+' to '+Math.abs(k)*W}: ${((b[k]||0)/mg.length*100).toFixed(1)}%</title></rect>`}).join('')}<text x="2" y="114" fill="#93b4c4" font-size="10" font-weight="700">${a} by 36+</text><text x="160" y="114" fill="#93b4c4" font-size="10" font-weight="700" text-anchor="middle">close</text><text x="318" y="114" fill="#93b4c4" font-size="10" font-weight="700" text-anchor="end">${h} by 36+</text></svg>`;
+}
+function fieldSVG(ca,ch,a,h){
+ let s='';for(let y=0;y<=100;y+=5)s+=`<line x1="${100+y*8}" x2="${100+y*8}" y1="0" y2="400" stroke="#ffffff" stroke-opacity="${y%10?'.16':'.42'}" stroke-width="2"/>`;
+ for(let y=10;y<=90;y+=10)s+=`<text x="${100+y*8}" y="372" fill="#fff" fill-opacity=".5" font-size="26" font-weight="800" text-anchor="middle">${y>50?100-y:y}</text>`;
+ return `<svg viewBox="0 0 1000 400"><rect width="1000" height="400" rx="10" fill="#0d3b33"/><rect width="100" height="400" fill="${ca}"/><rect x="900" width="100" height="400" fill="${ch}"/><text transform="translate(62 200) rotate(-90)" text-anchor="middle" font-size="46" font-weight="800" fill="#fff" fill-opacity=".85">${a}</text><text transform="translate(938 200) rotate(90)" text-anchor="middle" font-size="46" font-weight="800" fill="#fff" fill-opacity=".85">${h}</text>${s}<rect id="fgain" y="150" height="100" fill="#38d3ff" fill-opacity=".28"/><line id="flos" y1="0" y2="400" stroke="#38d3ff" stroke-width="5"/><line id="ffd" y1="0" y2="400" stroke="#ffcc4d" stroke-width="5"/><g id="fball" class="mv"><ellipse rx="17" ry="11" fill="#a5562b" stroke="#fff" stroke-width="3"/></g></svg>`;
+}
+function courtSVG(ca,ch,a,h){
+ const half=(x,f,c)=>`<g transform="translate(${x} 0) scale(${f} 1)" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"><rect y="170" width="190" height="160" fill="${c}" fill-opacity=".55"/><circle cx="190" cy="250" r="60"/><path d="M0 30H140A237 237 0 0 1 140 470H0"/><circle cx="52" cy="250" r="11" stroke="#ffcc4d" stroke-opacity="1"/></g>`;
+ return `<svg viewBox="0 0 940 500"><rect width="940" height="500" rx="10" fill="#173247"/><line x1="470" x2="470" y2="500" stroke="#fff" stroke-opacity=".5" stroke-width="4"/><circle cx="470" cy="250" r="60" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>${half(0,1,ca)}${half(940,-1,ch)}<text x="330" y="262" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" fill-opacity=".22">${a}</text><text x="610" y="262" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" fill-opacity=".22">${h}</text><g id="shots"></g><g id="fball" class="mv"><circle r="14" fill="#f08a3c" stroke="#3a1c08" stroke-width="3"/></g></svg>`;
+}
+/* where on the court an event happened; made up, but the same every time you replay it */
+function spotOn(e,i){
+ const u=k=>hashN(i+'x'+k+e.who),t=e.team;let x,y;
+ if(e.type==='ft'){x=190;y=250}
+ else if(e.type==='three'||(e.type==='miss'||e.type==='block')&&u(1)<.45){const A=(u(2)-.5)*2.3,r=248+u(3)*24;x=52+r*Math.cos(A);y=250+r*Math.sin(A)*.93;if(x<20)x=20}
+ else if(e.type==='to'){x=200+u(2)*220;y=80+u(3)*340}
+ else{const A=(u(2)-.5)*2.8,r=14+Math.pow(u(3),1.6)*170;x=52+r*Math.cos(A);y=250+r*Math.sin(A)}
+ return [t===0?940-x:x,Math.max(16,Math.min(484,y))]; /* each team shoots at the other end */
+}
+function drawScrub(s){
+ const L=s.rep.log,n=L.length-1||1;const pt=L.map((e,i)=>[i/n*1000,(1-e.wp)*100]);
+ $('scrub').innerHTML=`<svg viewBox="0 0 1000 100" preserveAspectRatio="none"><line x1="0" x2="1000" y1="50" y2="50" stroke="#93b4c4" stroke-opacity=".4" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><polyline points="${pt.map(q=>q.map(z=>z.toFixed(1)).join()).join(' ')}" fill="none" stroke="#38d3ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/><line id="scur" y1="0" y2="100" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><input type="range" id="simt" min="0" max="${n}" value="${s.t}" aria-label="Move through the game">`;
+}
+function simStep(s){
+ if(!$('stage')||!s.rep)return;const L=s.rep.log,g=s.repG,e=L[s.t]||L[L.length-1];
+ const endAll=s.t>=L.length-1;$('sA').textContent=e.s[0];$('sH').textContent=e.s[1];$('sC').textContent=endAll?'Final'+(e.per>4?'/OT':''):nth(e.per)+' '+mmss(e.left);
+ $('wpA').textContent='▼ '+s.a+' '+pct1(1-e.wp);$('wpH').textContent='▲ '+s.h+' '+pct1(e.wp);$('repn').textContent='WIN CHANCE · SIM #'+(s.rep.i+1).toLocaleString();
+ const n=L.length-1||1,x=s.t/n*1000;$('scur').setAttribute('x1',x);$('scur').setAttribute('x2',x);$('simt').value=s.t;
+ const show=e.type==='end'&&!endAll?simSay(g,e):endAll?`Final: ${s.a} ${e.s[0]}, ${s.h} ${e.s[1]}`:simSay(g,e);
+ $('simnow').innerHTML=(e.down?`<span style="color:var(--warn)">${nth(e.down)} &amp; ${e.togo>=e.yl?'goal':e.togo} at ${spotTxt(g,e)}</span><br>`:'')+esc(show);
+ const ball=$('fball');
+ if(s.sp==='NBA'){
+  if(e.team>=0&&e.type!=='tip'){const [bx,by]=spotOn(e,s.t);ball.style.transform=`translate(${bx}px,${by}px)`}else ball.style.transform='translate(470px,250px)';
+  let d='';for(let i=Math.max(0,s.t-24);i<=s.t;i++){const z=L[i];if(!['three','two','miss','block'].includes(z.type))continue;const [q,r]=spotOn(z,i);const ok=z.type==='three'||z.type==='two';d+=ok?`<circle cx="${q}" cy="${r}" r="9" fill="${s.cols[z.team]}" stroke="#fff" stroke-width="2.5" opacity="${.25+.75*(1-(s.t-i)/25)}"/>`:`<path d="M${q-7} ${r-7}l14 14m0 -14l-14 14" stroke="#ff4f8b" stroke-width="4" opacity="${.2+.6*(1-(s.t-i)/25)}"/>`}
+  $('shots').innerHTML=d;
+ }else{
+  const X=(o,y)=>100+(o===0?100-y:y)*8; /* away drives right, home drives left */
+  const yl=e.yl??50,o=e.o??0,gn=e.gain||0;const from=X(o,yl);
+  const to=e.type==='punt'?X(o,Math.max(0,yl-e.d)):e.type==='fg'||e.type==='fgmiss'?X(o,0):X(o,Math.max(0,yl-gn));
+  const S=(id,x1,on=1)=>{const l=$(id);l.setAttribute('x1',x1);l.setAttribute('x2',x1);l.style.display=on?'':'none'};
+  S('flos',from,!!e.down);S('ffd',X(o,Math.max(0,yl-(e.togo||10))),!!e.down&&e.togo<yl);
+  const G=$('fgain');G.setAttribute('x',Math.min(from,to));G.setAttribute('width',e.down?Math.abs(to-from):0);G.setAttribute('fill',gn<0||['int','fumble','fgmiss'].includes(e.type)?'#ff4f8b':'#38d3ff');
+  ball.style.transform=`translate(${to}px,200px)`;
+ }
+}
+function simBody(s,light){
+ const B=$('simbody');if(!B||!s.rep)return;const g=s.repG,L=s.rep.log;
+ if(s.tab==='plays'){
+  const lo=Math.max(0,s.t-59);let out='';for(let i=s.t;i>=lo;i--){const e=L[i],b=simBadge(e);const tx=i===L.length-1?`Final: ${s.a} ${e.s[0]}, ${s.h} ${e.s[1]}`:simSay(g,e);out+=`<button data-simgo="${i}" class="${i===s.t?'cur':''}"><small>${nth(e.per)} ${mmss(e.left)}<br>${e.s[0]}-${e.s[1]}</small><span>${esc(tx)}</span>${b?`<em class="${b[1]}">${b[0]}</em>`:'<span></span>'}</button>`}
+  B.innerHTML=`<div class="pbp">${out}</div>`;return;
+ }
+ if(light&&s.tab!=='box')return;
+ const K=SIM.KEYS[s.sp];
+ if(s.tab==='box'){
+  const e=L[s.t],R=s.res;const cols=s.sp==='NBA'?['pts','reb','ast','3pm','stl','blk']:['passyds','rushyds','recyds','rec','td','tkl','sacks'];
+  B.innerHTML=`<p class="note" style="margin-top:0">This sim so far. The average across all sims is in the smaller type.</p>`+[0,1].map(t=>`<div class="scroll"><table class="simt"><tr><th>${g.teams[t].t}</th>${cols.map(k=>`<th>${esc(STAT[s.sp][k]||k).replace('Anytime ','')}</th>`).join('')}</tr>${g.teams[t].players.map((p,i)=>{const q=R.players[t].find(z=>z.key===p.key);if(!q)return '';if(s.sp==='NFL'&&!cols.some(k=>SIM.avg(q.d[k])>=.4))return '';return `<tr><td><button data-player="${p.key}">${esc(p.n)}</button></td>${cols.map(k=>`<td><b>${e.box[t][i][K.indexOf(k)]}</b><br><small style="color:var(--faint)">${SIM.avg(q.d[k]).toFixed(1)}</small></td>`).join('')}</tr>`}).join('')}</table></div>`).join('');return;
+ }
+ if(s.tab==='inj'){B.innerHTML=s.inj&&s.inj.length?`<table class="simt"><tr><th>Player</th><th>Team</th><th>Status</th></tr>${s.inj.map(([t,n,x])=>`<tr><td>${esc(n)}</td><td>${esc(t)}</td><td>${esc(x)}</td></tr>`).join('')}</table><p class="note">Anyone out, doubtful or on injured reserve is left out of the sims.</p>`:'<p class="note">No injuries listed for this game.</p>';return}
+ /* props */
+ const R=s.res,rows=[];const main=s.sp==='NBA'?['pts','reb','ast','3pm','pra']:['passyds','passtd','rushyds','recyds','rec','rushrec','td'];
+ for(const t of [0,1])for(const q of R.players[t]){
+  for(const k of [...main,...Object.keys(q.d).filter(k=>!main.includes(k))]){
+   const pr=!s.from&&PROPS[s.sp].find(x=>x.p.key===q.key&&x.k===k&&x.live);
+   if(pr){const line=pr.line,p=SIM.over(q.d[k],line);const of=pr.bk.filter(o=>books.has(o.b)&&o.line===line);for(const side of ['over','under']){const b=of.reduce((m,o)=>!m||o[side]>m[side]?o:m,null);if(!b)continue;const x=side==='over'?p:1-p;rows.push({q,k,line,side,p:x,b,e:x-impl(b[side])})}}
+  }}
+ const live=Object.values(rows.reduce((m,r)=>{const id=r.q.key+r.k;if(!m[id]||r.e>m[id].e)m[id]=r;return m},{})).sort((x,y)=>y.e-x.e);
+ const rng=d=>{const v=Object.entries(d).map(([x,c])=>[+x,c]).sort((x,y)=>x[0]-y[0]);const n=v.reduce((x,y)=>x+y[1],0);let c=0,lo=null,hi=null;for(const [x,k] of v){c+=k;if(lo==null&&c>=n*.1)lo=x;if(hi==null&&c>=n*.9)hi=x}return [lo,hi]};
+ const pj=[0,1].flatMap(t=>R.players[t].map((q,i)=>({q,i,t}))).flatMap(({q,i,t})=>(s.sp==='NBA'?['pts','reb','ast']:main).filter(k=>SIM.avg(q.d[k])>=({pts:5,reb:3,ast:2.5,passyds:60,passtd:.6,rushyds:12,recyds:12,rec:1.5,rushrec:25,td:.3})[k]).map(k=>({q,k,t,i})));
+ B.innerHTML=(live.length?`<h3 style="margin:4px 0">Real prices</h3><div class="scroll"><table class="simt"><tr><th>Prop</th><th>Sims</th><th>Price</th><th>Edge</th></tr>${live.map(r=>`<tr><td><button data-id="${r.q.key}" data-stat="${r.k}" data-side="${r.side}">${esc(r.q.n)}<br><small style="color:var(--dim)">${pickLbl(r.k,r.side,r.line)} ${esc(STAT[s.sp][r.k])}</small></button></td><td>${Math.round(r.p*100)}%</td><td>${r.b.t==='dfs'?"Pick'em":fmtO(r.b[r.side])} ${r.b.b}</td><td style="color:${r.e>0?'var(--hit)':'var(--miss)'}">${r.e>0?'+':''}${(r.e*100).toFixed(1)}%</td></tr>`).join('')}</table></div>`:'')+
+ `<h3 style="margin:14px 0 4px">Projected ${s.from?'final ':''}stats</h3><div class="scroll"><table class="simt"><tr><th>Player</th>${s.from?'<th>Now</th>':''}<th>Average</th><th>8 in 10 sims</th></tr>${pj.map(({q,k,t,i})=>{const [lo,hi]=rng(q.d[k]);const now=s.from?(()=>{const c=s.g.teams[t].players[i].cur;const ix=SIM.COMBO[s.sp][k]?SIM.COMBO[s.sp][k]:[k];return ix.reduce((x,y)=>x+(c?c[K.indexOf(y)]:0),0)})():'';return `<tr><td><button data-id="${q.key}" data-stat="${k}">${esc(q.n)}<br><small style="color:var(--dim)">${k==='td'?'TDs':esc(STAT[s.sp][k])}</small></button></td>${s.from?`<td>${now}</td>`:''}<td><b>${SIM.avg(q.d[k]).toFixed(1)}</b></td><td>${lo} to ${hi}</td></tr>`}).join('')}</table></div>`;
+}
+function simPlay(on){
+ const s=cur();clearTimeout(simTimer);if(!s||!s.rep)return;s.playing=on;if(on&&s.t>=s.rep.log.length-1)s.t=0;
+ const go=()=>{if(st.view!=='sims'||cur()!==s||!s.playing||!$('stage')){s.playing=false;return}
+  if(s.t<s.rep.log.length-1){s.t++;simStep(s);simBody(s,true)}
+  if(s.t>=s.rep.log.length-1){s.playing=false;if($('simplay'))$('simplay').textContent='▶ Play';return}
+  simTimer=setTimeout(go,1100/s.speed)};
+ if($('simplay'))$('simplay').textContent=on?'❚❚ Pause':'▶ Play';if(on)go();
+}
+function simLoad(kind){const s=cur();if(!s||!s.res)return;s.rep=SIM.replay(s.g,simFind(s,kind));s.repG=s.g;s.t=0;drawScrub(s);simStep(s);simBody(s);simPlay(true)}
+/* new score from the feed: rerun from the latest state, leave the replay alone */
+function simFresh(){const s=cur();if(st.view!=='sims'||st.q)return;if(!s){renderView();return}const e=evFor(s.sp,s.a,s.h);if(!s.busy&&s.res&&simLiveOk(e)&&s.stamp!==stampOf(e))runSim(st.sim)}
+function simClick(t){
+ const s=cur();
+ if(t.dataset.sim){const [sp,a,h]=t.dataset.sim.split('-');openSim(sp,a,h);return true}
+ if(t.dataset.simback){simPlay(false);st.sim=null;renderView();$('main').scrollTop=0;return true}
+ if(!s||st.view!=='sims')return false;
+ if(t.dataset.simrun){s.rep=null;s.playing=false;runSim(st.sim);return true}
+ if(t.dataset.simpick){simLoad(t.dataset.simpick);return true}
+ if(t.dataset.simgo){simPlay(false);s.t=+t.dataset.simgo;simStep(s);simBody(s);return true}
+ if(t.id==='simplay'){simPlay(!s.playing);return true}
+ if(t.id==='simspd'){s.speed={1:3,3:10,10:1}[s.speed];t.textContent=s.speed+'x';return true}
+ if(t.parentElement&&t.parentElement.id==='simtab'){s.tab=t.dataset.v;for(const b of t.parentElement.children)b.setAttribute('aria-pressed',b===t);simBody(s);return true}
+ return false;
+}
+document.addEventListener('input',e=>{const s=cur();if(e.target.id==='simt'&&s){clearTimeout(simTimer);s.playing=false;$('simplay').textContent='▶ Play';s.t=+e.target.value;simStep(s);simBody(s)}});
 
 async function load(){
  const res=await fetch('data.json',{cache:'no-cache'});dataTag=res.headers.get('ETag')||res.headers.get('Last-Modified');const total=+res.headers.get('Content-Length')||0;
@@ -1233,7 +1509,7 @@ async function load(){
 function start(data){
  if(data&&data.sport){const {books:b,...rest}=data;Object.assign(st,rest);if(Array.isArray(b)&&b.length)books=new Set(b)}
  load().then(()=>{
-  const h=location.hash.slice(1);if(h&&PL[h]){st.sport=PL[h].sp;st.sel=[h,null]}else{const m=h.match(/^(?:(nba|nfl)-)?(home|props|games|best|parlay|slip|teams|saved)$/);if(m){if(m[1])st.sport=m[1].toUpperCase();st.view=m[2]}}
+  const h=location.hash.slice(1);if(h&&PL[h]){st.sport=PL[h].sp;st.sel=[h,null]}else{const m=h.match(/^(?:(nba|nfl)-)?(home|props|games|sims|best|parlay|slip|teams|saved)$/);if(m){if(m[1])st.sport=m[1].toUpperCase();st.view=m[2]}}
   $('q').value=st.q||'';render();
   tick();setInterval(tick,3e4);document.addEventListener('visibilitychange',tick);
  }).catch(()=>{$('view').innerHTML=`<div class="empty">Couldn't load the player data. Reopen the page to try again.</div>`});

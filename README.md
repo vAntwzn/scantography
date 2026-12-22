@@ -7,6 +7,8 @@ prediction markets and pick'em apps.
 - `site/` is the app (plain HTML, no build step). It reads `data.json` (stats) and `odds.json` (prices).
   While it's open it also reads scores, box scores and DraftKings game lines from ESPN's public feed:
   every 2 minutes during games, every 5 otherwise. That feed is unofficial and could change.
+- `site/sim.js` is the game simulator: 10,000 possession-by-possession (NBA) or play-by-play (NFL) runs, in a Web Worker.
+  It starts from season scoring blended with the betting line, minus injured players, or from the live score and clock.
 - `scripts/build_data.py` builds `data.json` from public nflverse and sportsdataverse data. Those sources publish about once a day.
 - `scripts/fetch_markets.py` adds Polymarket and Kalshi prices to `odds.json`. No key needed.
 - `scripts/fetch_odds.py` adds sportsbook odds from The Odds API, only when a pull is due, paced to the plan's monthly credits.
