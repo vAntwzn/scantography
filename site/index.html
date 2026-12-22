@@ -1096,7 +1096,7 @@ function answer(text,photo){
  if(NOSTAT.test(t)&&H.length)return bub(`I only track full-game player stats, so I can't grade that market for ${esc(H[0].c[0].n)}. I can do points, rebounds, assists, yards, catches, touchdowns and so on.`);
  /* "how did he do against Boston": Boston is the team here, not a player */
  const vs=raw.match(/\b(?:against|vs\.?|versus)\s+(.+)$/i),vt=vs&&!bet&&!inj?teamsIn(vs[1]):null;
- if(vt){teamsIn(raw.slice(0,vs.index))?null:CHERE?PL[CHERE]:CTX&&CTX.p;if(p&&p.sp===vt.sp&&!namesIn(vs[1],false).length){if(!CTX||CTX.p!==p)CTX={p};return vsView(p,vt.t[0])}}
+ if(vt){const h=namesIn(raw.slice(0,vs.index),true)[0],p=h?h.c.find(c=>c.sp===vt.sp)||h.c[0]:teamsIn(raw.slice(0,vs.index))?null:CHERE?PL[CHERE]:CTX&&CTX.p;if(p&&p.sp===vt.sp&&!namesIn(vs[1],false).length){if(!CTX||CTX.p!==p)CTX={p};return vsView(p,vt.t[0])}}
  if(H.length>1&&!bet&&!inj){ /* compare players */
   const ps=H.slice(0,3).map(h=>h.c.find(c=>stat&&c.s[stat])||h.c[0]);if(!stat)return ps.map(playerView).join('');
   const L=ps.filter(p=>p.s[stat]).map(p=>{const pr=PROPS[p.sp].find(x=>x.p===p&&x.k===stat);return {p,k:stat,side:side||'over',line:pr?pr.line:projLine(p.s[stat],stat),q:pr&&pr.live?[]:['line']}}).filter(L=>L.line!=null),J=L.map(x=>({L:x,G:gradeProp(x)})).sort((a,b)=>b.G.e-a.G.e);
