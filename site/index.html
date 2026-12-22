@@ -79,8 +79,8 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.08}
 .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;font-family:Sora,sans-serif;color:#fff;background:var(--tc);box-shadow:0 0 0 2px #ffffff22,0 0 0 4px color-mix(in srgb,var(--tc) 40%,transparent);text-shadow:0 1px 3px #0008}
 .pl{font-family:Sora,sans-serif;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl small{font-family:Inter,sans-serif;font-weight:700;font-size:12px;color:var(--dim);margin-left:4px}
-.pn{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden}
-.av{position:relative;overflow:hidden}.av .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;background:var(--tc)}
+.pn{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;font-size:13px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden}
+.av{position:relative;overflow:hidden}.av .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;background:var(--tc);opacity:0}.av .ph.on{opacity:1}.pn .inj{flex:none}
 .inj{display:inline-block;font:800 9.5px Inter,sans-serif;letter-spacing:.02em;border-radius:5px;padding:2px 5px;vertical-align:middle;white-space:nowrap;color:#03141f;background:var(--warn)}.inj.o{background:#ff6b8f}.inj.d{background:#ff9f5a}.inj.ok{background:var(--hit)}
 .pos{font-size:10px;font-weight:800;background:#14485e;color:var(--cy);border-radius:5px;padding:1px 5px;flex:none}
 .pm{font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1256,7 +1256,9 @@ const NOPIC=new Set(),PIC={};
 /* a small version first, then the full-size file, then initials */
 const picURLs=(sp,id)=>{const f=`/i/headshots/${sp.toLowerCase()}/players/full/${encodeURIComponent(id)}.png`;return ['https://a.espncdn.com/combiner/i?img='+f+'&w=160&h=116','https://a.espncdn.com'+f]};
 const picOf=p=>{const id=espnId(p);return id&&picURLs(p.sp,id).find(u=>!NOPIC.has(u))||''};
-const face=p=>{const u=picOf(p);return esc(initials(p.n))+(u?`<img class="ph" src="${esc(u)}" alt="" loading="lazy" decoding="async">`:'')};
+const face=p=>{const u=picOf(p);return esc(initials(p.n))+(u?`<img class="ph${PICOK.has(u)?' on':''}" src="${esc(u)}" alt="" loading="lazy" decoding="async">`:'')};
+const PICOK=new Set();
+document.addEventListener('load',e=>{const t=e.target;if(t&&t.matches&&t.matches('img.ph')){PICOK.add(t.getAttribute('src'));t.classList.add('on')}},true);
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.matches&&t.matches('img.ph')){const u=t.getAttribute('src'),m=u.match(/headshots\/(\w+)\/players\/full\/(\w+)\.png/);if(navigator.onLine)NOPIC.add(u);const nx=m&&navigator.onLine&&picURLs(m[1],m[2]).find(x=>!NOPIC.has(x));if(nx)t.src=nx;else t.remove()}},true);
 /* game sims load a photo first and swap it in once it's ready */
 function simPic(p){
