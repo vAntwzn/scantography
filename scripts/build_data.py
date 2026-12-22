@@ -75,6 +75,7 @@ for pid,(w,r) in ros.items():
     g=grp(r['position']) or r['position']
     L=sorted(logs.get(pid,[]),key=lambda x:int(x['week']))
     rec={'i':pid,'n':r['full_name'],'t':t,'p':r['position'],'g':g if g in OFF else None,'st':r['status']}
+    if r.get('espn_id'): rec['e']=r['espn_id'].split('.')[0]   # for photos and injury status
     if L and g in OFF:
         rec['o']=[x['opponent_team'] for x in L];rec['w']=[int(x['week']) for x in L]
         rec['s']={k:[round(val(x,k),1) if k=='sacks' else int(val(x,k)) for x in L] for k in OFF[g]}
