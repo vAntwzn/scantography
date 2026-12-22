@@ -357,7 +357,7 @@ tr.off td{opacity:.38}
   <div class="brand"><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC2ElEQVR4nO3csW0UQQBAURshmYTcqd0BAZIboBrcChmuhgaQCOjAPZARkiLhb+8O67vZu/fi2b2R9mt88sze5dX1zQU85c2xJ8C8xEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEF6e+wJ8F9uv39eMuzx7mHg5laOHVtYxqqRfxPHXq193gN9iGOXxlaCtVeJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhItuxf9qrb4jOzcrzgtbfFZyaO5xxgW3xm4kiH2RafmThI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIs7zUdLYvDs1sipXjnF8cmtnx4zjzF4dmduQ4vDg0s+OvHExLHCRxkMRBEgdJHCRxkMRBEgdJHCRxkGbZsj8fOzqcYOU4qH0dThDH4ezucII4DmSPhxPEQRIHSRwkcZDEQbq8ur4ZuOzDt8fNp8Kr+vX+y8XK/61ZOUjiIImDNLjx9vPT7SYfP/wfwAPsS207t0nutoqVgyQOkjhI4iCJgyQO0vgZ0t8f75cMe/fj6/BHcFyDK8fCMlaNZDYjcax93vrYqdVxjD1pfeyRL6QkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQTrNn31ynGATJ7hyOE6wlVOLw3GCDZ1UHI4TbOuk4mBb4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJg7Q6jrGfhK6rHu8eBu5WV808t5nvVkZWjrXP4Pnxa2f8/PiZ5zbz3Z40+Gdl+TNYMnL5vJeMnHluM9/tX5dX1zcDl3EOfCEliYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SH8AU16Qv7sdjiIAAAAASUVORK5CYII="><h1>Scan<b>tography</b></h1></div>
   <div class="seg" id="sports2" role="group" aria-label="Sport"><button data-v="NBA">NBA</button><button data-v="NFL">NFL</button></div>
   <button class="bookbtn" id="bookbtn2" aria-haspopup="dialog"></button>
-  <div id="side" role="group" aria-label="Sections">
+  <div id="sidenav" role="group" aria-label="Sections">
    <button class="sitem" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
    <button class="sitem" data-v="best"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Best plays</button>
    <button class="sitem" data-v="props"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analyze props</button>
@@ -442,6 +442,8 @@ const press=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('ari
 function build(){
  for(const sp of ['NFL','NBA']){
   const S=DATA[sp];PROPS[sp]=[];
+  const nowET=new Date().toLocaleString('sv-SE',{timeZone:'America/New_York'}).slice(0,16).replace(' ','T');
+  for(const g of S.games)if(g[2]<=nowET)g[3]=true; /* started games come off the board even if the score feed is down */
   const slate=new Set(S.games.filter(g=>!g[3]).flatMap(g=>[g[0],g[1]]));
   const lastW={};if(sp==='NFL')for(const x of S.players)if(x.w)lastW[x.t]=Math.max(lastW[x.t]||0,...x.w);
   for(const p of S.players){
@@ -464,7 +466,7 @@ function build(){
   if(LIVE&&LIVE.props){
    const byName={};for(const p of S.players)if(p.s)byName[pnorm(p.n)]=p;
    for(const [key,v] of Object.entries(LIVE.props)){
-    const [lsp,who,k]=key.split('|');if(lsp!==sp)continue;const p=byName[who];if(!p||!p.s[k])continue;
+    const [lsp,who,k]=key.split('|');if(lsp!==sp||new Date(v.t)<=Date.now())continue;const p=byName[who];if(!p||!p.s[k])continue;
     let pr=PROPS[sp].find(x=>x.p===p&&x.k===k);
     const lines=Object.values(v.b).map(x=>x[0]).sort((x,y)=>x-y);const med=lines[Math.floor(lines.length/2)];
     if(!pr){pr=mkProp(p,k,med);PROPS[sp].push(pr)}
@@ -557,7 +559,7 @@ function renderTop(){
  $('board').innerHTML=`<span class="live"></span><span><b>${nb}</b> NBA games ${dayL('NBA')}</span><span>·</span><span><b>${nf}</b> NFL games left in ${DATA.NFL.label}</span>`;
  $('sports').innerHTML=['NBA','NFL'].map(s=>`<button class="pill" data-v="${s}">${s}</button>`).join('');press($('sports'),st.sport);
  $('bookbtn').innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h18M6 12h12M10 18h4"/></svg>${esc(bookLabel())}`;
- press($('nav'),st.view);press($('side'),st.view);press($('sports2'),st.sport);$('bookbtn2').innerHTML=$('bookbtn').innerHTML;
+ press($('nav'),st.view);press($('sidenav'),st.view);press($('sports2'),st.sport);$('bookbtn2').innerHTML=$('bookbtn').innerHTML;
  document.body.classList.toggle('home',st.view==='home'&&!st.q);
  renderStrip();
  const when=x=>new Date(x).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -1033,7 +1035,7 @@ document.addEventListener('click',e=>{
  if(g==='htabs'){st.htab=t.dataset.v;renderView();return}
  if(t.dataset.q){st.askq=t.dataset.q;renderView();return}
  if(t.dataset.ansopen){const key=t.dataset.ansopen+'|'+t.dataset.stat;if(t.dataset.stat!=='td')st.adj[key]=+t.dataset.line;openP(t.dataset.ansopen,t.dataset.stat,t.dataset.side);return}
- if(g==='nav'||g==='side'){st.view=t.dataset.v;if(!st.sel)try{history.replaceState(null,'','#'+st.view)}catch(e){}st.q='';$('q').value='';st.team=null;render();$('main').scrollTop=0;return}
+ if(g==='nav'||g==='sidenav'){st.view=t.dataset.v;if(!st.sel)try{history.replaceState(null,'','#'+st.view)}catch(e){}st.q='';$('q').value='';st.team=null;render();$('main').scrollTop=0;return}
  if(g==='stats'){st.stat=t.dataset.v;st.limit=60;renderView();return}
  if(g==='side'||g==='pside'){st.side=t.dataset.v;renderView();renderDetail();save();return}
  if(g==='sort'){st.sort=t.dataset.v;renderView();save();return}
