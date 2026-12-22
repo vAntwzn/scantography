@@ -10,6 +10,8 @@ prediction markets and pick'em apps.
 - Injury status and player photos come straight from ESPN's public feed in the browser; initials show when a photo is missing.
 - `site/sim.js` is the game simulator: 10,000 possession-by-possession (NBA) or play-by-play (NFL) runs, in a Web Worker.
   It starts from season scoring blended with the betting line, minus injured players, or from the live score and clock.
+- The Ask page is a rule-based helper inside `site/index.html`: it matches questions to players, teams, stats and lines and answers from the same data. No AI service is involved.
+  Slip photos are read on the device with Tesseract.js (`site/ocr/`, Apache-2.0, loaded only when a photo is picked).
 - `scripts/build_data.py` builds `data.json` from public nflverse and sportsdataverse data. Those sources publish about once a day.
 - `scripts/fetch_markets.py` adds Polymarket and Kalshi prices to `odds.json`. No key needed.
 - `scripts/fetch_odds.py` adds sportsbook odds from The Odds API, only when a pull is due, paced to the plan's monthly credits.
