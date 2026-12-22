@@ -383,6 +383,7 @@ tr.off td{opacity:.38}
 .msg .leg{margin-top:0}.leg .lp small{text-align:right;font:700 11px Inter,sans-serif;color:inherit}.leg .lp{text-align:right;flex:none}.leg .av{font-size:11px}
 .sleg .leg{border-radius:14px 14px 0 0}.sleg .leg:last-child{border-radius:14px}.fix{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:4px 10px;font-size:12px;color:var(--faint);background:#0b1d2a}.fix span{flex:1}.fix.warn{border-color:var(--warn);color:var(--warn);font-weight:700}.fix button{min-width:38px;min-height:38px;border-radius:10px;border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:13px;padding:0 10px}.fix b{min-width:36px;text-align:center;color:var(--ink);font-size:14px}
 .askbar{position:sticky;bottom:-24px;z-index:3;display:flex;align-items:flex-end;gap:8px;margin-top:16px;padding:7px;border-radius:20px;border:2px solid #2a6fd6;background:#06131d;box-shadow:0 -10px 30px #03101acc}.askbar:focus-within{border-color:var(--cy)}.askbar textarea{flex:1;min-width:0;resize:none;background:none;border:0;outline:none;color:var(--ink);font:500 16px/1.4 Inter,sans-serif;padding:11px 4px;max-height:140px}.askbar .send{width:44px;height:44px;flex:none;border-radius:14px;background:linear-gradient(135deg,var(--cy),var(--cy2));color:#03141f;font-size:20px;font-weight:800}.askbar .iconbtn{flex:none}
+#pchat{display:grid;gap:14px}#pchathi{display:grid;gap:12px}#pchathi[hidden]{display:none}#pchathi .note{margin:0}.pchatc{min-width:0}.pchatc .askbar{position:static;box-shadow:none;margin-top:14px}.pchatc .msg{scroll-margin-top:16px}
 @media (max-width:1099px){.askbar{bottom:-16px}.nav button{font-size:10.5px}.ask{padding-left:14px;gap:6px}.ask button{width:46px;height:46px}.ask input{min-width:0;font-size:16px}}
 .cam{transition-duration:.8s}
 #newver{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(135deg,var(--cy),var(--cy2));color:#03141f;font-weight:800;font-size:14px;padding:13px 20px;border-radius:999px;box-shadow:0 8px 30px #000a;white-space:nowrap}#newver[hidden]{display:none}
@@ -1078,11 +1079,11 @@ function bestView(t){
  if(par){return {slip:{legs:L.map(x=>({...x.L,odds:x.G.price})),meta:{},built:true}}}
  return bub(`${safe?'The most likely to hit':'The best value'} I see in the ${sp} at real prices. None of these is a sure thing:`)+L.map(({L:x,G})=>`<button class="leg" data-askq="${esc(x.p?legName(x)+' '+(G.price>0?'+':'')+G.price:x.kind==='tot'?`${x.side} ${x.line} ${x.g[0]} ${x.g[1]}`:x.kind==='ml'?`${tname(sp,x.t)} moneyline`:`${tname(sp,x.t)} ${fmtL(x.line)}`)}"><span class="av" style="--tc:${tc(sp,x.p?x.p.t:x.t)}">${x.p?face(x.p):x.kind==='tot'?'O/U':x.t}</span><div><b>${esc(x.p?legName(x):G.lab)}</b>${x.p?injB(x.p):''}<small>${fmtO(G.price)} ${esc(G.src)}</small></div><span class="lp" style="color:${G.v[1]}">${Math.round(G.mp*100)}%<small>${G.v[0]}</small></span></button>`).join('');
 }
-const GLOSS=[[/\b(ev|expected value)\b/,'Expected value is what a bet wins or loses on average if you made it many times. Positive is good, but any single bet can still lose.'],[/\bedge\b/,'Edge is the model\'s chance minus the chance the price needs to break even. If the model says 58% and the price needs 52%, that\'s a 6% edge.'],[/\bvig|juice\b/,'The vig is the book\'s cut. At -110 on both sides you need to win 52.4% of the time just to break even.'],[/accura|how (?:good|reliable)|trust|how do you (?:know|decide)|how does (?:this|it) work/,'I look at how often the player beat that line this season and in the last 10, plus a small bump for the matchup, then compare that with the price. I checked it against this season\'s NBA and NFL games: when it said about 60%, those came in roughly 60% of the time. The matchup matters less than most people think. I can\'t see late news, and beating real sportsbook prices is much harder than being right on average.'],[/\bare you (?:an? )?(?:ai|bot|human|chatgpt)|who are you/,'I\'m a built-in helper, not a full AI like ChatGPT. I answer from the app\'s own stats, prices and injury list, so I\'m good with bets, players and games and not much else.']];
+const GLOSS=[[/\b(ev|expected value)\b/,'Expected value is what a bet wins or loses on average if you made it many times. Positive is good, but any single bet can still lose.'],[/\bedge\b/,'Edge is the model\'s chance minus the chance the price needs to break even. If the model says 58% and the price needs 52%, that\'s a 6% edge.'],[/\bvig|juice\b/,'The vig is the book\'s cut. At -110 on both sides you need to win 52.4% of the time just to break even.'],[/accura|how (?:good|reliable) (?:are|is) (?:you|this|the app)|trust|how do you (?:know|decide)|how does (?:this|it) work/,'I look at how often the player beat that line this season and in the last 10, plus a small bump for the matchup, then compare that with the price. I checked it against this season\'s NBA and NFL games: when it said about 60%, those came in roughly 60% of the time. The matchup matters less than most people think. I can\'t see late news, and beating real sportsbook prices is much harder than being right on average.'],[/\bare you (?:an? )?(?:ai|bot|human|chatgpt)|who are you/,'I\'m a built-in helper, not a full AI like ChatGPT. I answer from the app\'s own stats, prices and injury list, so I\'m good with bets, players and games and not much else.']];
 function answer(text,photo){
  const raw=text.trim(),t=statNorm(raw),low=raw.toLowerCase();
  if(/addict|can'?t stop (?:betting|gambling)|lost (?:everything|my rent|all my)|win (?:it|my money) back|chasing (?:my )?loss|gambling problem/.test(low))return bub('It might be a good time to step away for a bit. If betting has stopped being fun, free and private help is there any time at <b>1-800-GAMBLER</b> (call or text, US).');
- const lastSlip=[...CHAT].reverse().find(m=>m.slip),od=low.match(/^(?:the )?(?:total )?(?:odds|parlay odds|price)?\s*(?:are|is|at|of)?\s*([+-]\d{3,5})$/);
+ const lastSlip=chatOf(CHERE).reverse().find(m=>m.slip),od=low.match(/^(?:the )?(?:total )?(?:odds|parlay odds|price)?\s*(?:are|is|at|of)?\s*([+-]\d{3,5})$/);
  if(od&&CTX&&CTX.slip&&lastSlip){lastSlip.slip.meta={odds:+od[1]};return {slip:{...lastSlip.slip,legs:lastSlip.slip.legs.map(x=>({...x}))}}}
  /* a pasted slip, or several legs in one message */
  const S=readSlip(raw.replace(/,\s+(?=[A-Z])/g,'\n')),good=S.legs.filter(L=>L.p?(L.line!=null||L.k==='td'):L.kind);
@@ -1093,6 +1094,9 @@ function answer(text,photo){
  const H=namesIn(raw,true),T=teamsIn(raw),bet=numIn(raw),stat=statIn(t,(H[0]?H[0].c[0]:CTX&&CTX.p||{sp:st.sport}).sp),side=sideIn(t),inj=/injur|hurt|\bout\b|playing|\bplay (?:tonight|today)|\bactive\b|status|questionable|doubtful|healthy/.test(low);
  const why=/^\s*why\b/.test(low);
  if(NOSTAT.test(t)&&H.length)return bub(`I only track full-game player stats, so I can't grade that market for ${esc(H[0].c[0].n)}. I can do points, rebounds, assists, yards, catches, touchdowns and so on.`);
+ /* "how did he do against Boston": Boston is the team here, not a player */
+ const vs=raw.match(/\b(?:against|vs\.?|versus)\s+(.+)$/i),vt=vs&&!bet&&!inj?teamsIn(vs[1]):null;
+ if(vt){teamsIn(raw.slice(0,vs.index))?null:CHERE?PL[CHERE]:CTX&&CTX.p;if(p&&p.sp===vt.sp&&!namesIn(vs[1],false).length){if(!CTX||CTX.p!==p)CTX={p};return vsView(p,vt.t[0])}}
  if(H.length>1&&!bet&&!inj){ /* compare players */
   const ps=H.slice(0,3).map(h=>h.c.find(c=>stat&&c.s[stat])||h.c[0]);if(!stat)return ps.map(playerView).join('');
   const L=ps.filter(p=>p.s[stat]).map(p=>{const pr=PROPS[p.sp].find(x=>x.p===p&&x.k===stat);return {p,k:stat,side:side||'over',line:pr?pr.line:projLine(p.s[stat],stat),q:pr&&pr.live?[]:['line']}}).filter(L=>L.line!=null),J=L.map(x=>({L:x,G:gradeProp(x)})).sort((a,b)=>b.G.e-a.G.e);
@@ -1107,12 +1111,13 @@ function answer(text,photo){
   const note=g.length?`You didn't say the ${g.map(x=>x==='side'?'side':x).join(' or ')}, so I looked at <b>${esc(legName(L))}</b>.`:'';
   return (note?bub(note):'')+propCard(L)+two+chipsQ([`What about the ${L.side==='over'?'under':'over'}?`,...(L.k!=='td'?[`What about ${L.side} ${L.side==='over'?Math.max(.5,L.line-1):L.line+1}?`]:[])]);
  }
+ if(CHERE){const a=pageAnswer(PL[CHERE],{low,raw,T,bet,stat,side,inj});if(a)return a}
  if(T&&!(/best|top/.test(low)&&!bet)){
   if(inj)return injView(null,T);const B=teamBet(raw);if(!B||B.none)return bub(`I don't see an upcoming ${T.sp} game for ${T.t.map(x=>esc(tname(T.sp,x))).join(' or ')} on this slate.`);
   CTX={team:B};return teamCard(B);
  }
  if(inj&&!(CTX&&CTX.p&&/\b(?:he|they|she|playing|play)\b/.test(low)))return injView(null,null);
- if(/best|top\b|safe|lock|recommend|give me|build|good (?:bets?|plays?|picks?|parlay)|what should i|who should i|any (?:good )?(?:bets|plays|picks)|parlay/.test(low))return bestView(low);
+ if(!(CTX&&CTX.p&&(bet||side||stat)&&!/\bbest\b|\btop\b|parlay|\blegs?\b/.test(low))&&/best|top\b|safe|lock|recommend|give me|build|good (?:bets?|plays?|picks?|parlay)|what should i|who should i|any (?:good )?(?:bets|plays|picks)|parlay/.test(low))return bestView(low);
  /* follow-ups about the last thing we talked about */
  if(CTX&&CTX.p){
   if(inj)return injView(CTX.p);const o=oddsIn(raw);
@@ -1120,23 +1125,55 @@ function answer(text,photo){
   if(side||bet||stat||o!=null){const L={p:CTX.p,k:stat&&CTX.p.s[stat]?stat:CTX.k,side:side||CTX.side,line:bet?bet.line:stat&&stat!==CTX.k?null:CTX.line,odds:o};if(stat&&!CTX.p.s[stat])return bub(`I don't have ${esc((STAT[CTX.p.sp][stat]||stat).toLowerCase())} for ${esc(CTX.p.n)}.`);fixLeg(L);CTX={...L};return propCard(L)}
  }
  if(CTX&&CTX.team){const g=CTX.team.g,C=CTX.team;if(C.kind&&!T&&(side||bet)&&(C.kind==='tot'||bet&&!side)){const sg=raw.match(/(?:^|\s)([+-]\d{1,2}(?:\.5)?)(?![\d.])/),B={...C,odds:oddsIn(raw),side:side||C.side,line:sg?+sg[1]:bet?(C.kind==='sp'?Math.sign(C.line||1)*bet.line:bet.line):C.line};if(C.kind==='ml')B.kind='sp';CTX={team:B};return teamCard(B)}const B=teamBet(raw+' '+g[0]+' '+g[1]);if(B&&(B.kind||oddsIn(raw)!=null)){if(!B.kind)Object.assign(B,CTX.team,{odds:oddsIn(raw)});if(B.kind!=='tot'&&CTX.team.t)B.t=CTX.team.t;CTX={team:B};return teamCard(B)}}
+ if(CHERE)return bub(`I'm not sure what you mean. Try a line, like “over ${onScreen?onScreen.line:20.5}”, a stat, “how does the matchup look?” or “is he playing?”`);
  return bub('I\'m not sure what you mean. I can grade a player prop, a spread, moneyline or total, compare two players, check injuries, or read a slip. Try one of these:')+chipsQ(askEx());
 }
-function ask(text,shown){
+/* two places to chat: the Ask page (''), and under the game log on a player's page (that player's key). Each keeps its own thread. */
+const CTXS={};let CHERE='';const here=()=>st.sel&&PL[st.sel[0]]?st.sel[0]:'';
+const chatOf=w=>CHAT.filter(m=>(m.w||'')===w);
+/* the prop on screen, so "is this a good bet?" needs no names */
+let onScreen=null;
+function enter(w){CHERE=w;const C=CTXS[w]||{};CTX=C.ctx||null;if(w&&onScreen&&onScreen.key===w){const sig=[onScreen.k,onScreen.side,onScreen.line].join();if(C.sig!==sig||!CTX)CTX={p:PL[w],k:onScreen.k,side:onScreen.side,line:onScreen.line};CTXS[w]={sig}}else CTXS[w]=C}
+const leave=()=>{CTXS[CHERE].ctx=CTX;CHERE=''};
+function ask(text,shown,w=here()){
  text=(text||'').trim().slice(0,3000);if(!text)return;
- CHAT.push({id:chatN++,me:true,html:`<div class="bub me">${esc(shown||text).replace(/\n/g,'<br>')}</div>`});reply(()=>answer(text));
+ CHAT.push({id:chatN++,w,me:true,html:`<div class="bub me">${esc(shown||text).replace(/\n/g,'<br>')}</div>`});reply(()=>answer(text),w);
 }
-function reply(f){let r;try{r=f()}catch(e){console.error(e);r=bub('Something went wrong reading that. Try wording it another way.')}const m={id:chatN++};if(r&&r.slip){m.slip=r.slip;CTX={slip:true}}else m.html=r;CHAT.push(m);if(CHAT.length>60)CHAT.splice(0,CHAT.length-60);showChat(true)}
+function reply(f,w=''){let r;enter(w);try{r=f()}catch(e){console.error(e);r=bub('Something went wrong reading that. Try wording it another way.')}const m={id:chatN++,w};if(r&&r.slip){m.slip=r.slip;CTX={slip:true}}else m.html=r;leave();CHAT.push(m);if(CHAT.length>60)CHAT.splice(0,CHAT.length-60);showChat(true,w)}
 const msgHTML=m=>`<div class="msg ${m.me?'mine':''}" data-m="${m.id}">${m.slip?slipCard(m):m.html}</div>`;
-function showChat(jump){
- if(st.view!=='ask'){st.view='ask';st.q='';$('q').value='';st.sim=null;try{history.replaceState(null,'','#ask')}catch(_){}render()}
- const c=$('chat');if(!c)return;c.innerHTML=CHAT.map(msgHTML).join('');$('askhi').hidden=CHAT.length>0;
+function showChat(jump,w=''){
+ let c;if(w){if(here()!==w)return;c=$('pchat');if(!c)return;$('pchathi').hidden=chatOf(w).length>0}
+ else{if(jump&&here())return;if(st.view!=='ask'){st.view='ask';st.q='';$('q').value='';st.sim=null;try{history.replaceState(null,'','#ask')}catch(_){}render()}c=$('chat');if(!c)return;$('askhi').hidden=chatOf('').length>0}
+ c.innerHTML=chatOf(w).map(msgHTML).join('');
  if(jump){const L=c.querySelectorAll('.msg.mine'),e=L[L.length-1]||c.lastElementChild;if(e)e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+}
+const askBar=(f,t,ph)=>`<form class="askbar" id="${f}"><button type="button" class="iconbtn" data-slipup="1" aria-label="Upload a slip photo">📷</button><textarea id="${t}" rows="1" placeholder="${esc(ph)}" aria-label="${esc(ph)}"></textarea><button class="send" type="submit" aria-label="Send">↑</button></form>`;
+function playerChat(p,k,side,line){
+ onScreen={key:p.key,k,side,line};const n=p.n.split(' ').slice(1).join(' ')||p.n,has=chatOf(p.key).length;
+ const q=[k==='td'?`Is ${side==='over'?'anytime TD':'no TD'} a good bet?`:`Is ${side} ${line} ${STAT[p.sp][k].toLowerCase()} a good bet?`,`Best bet for ${n}?`,...(p.nx?[`How did ${n} do against ${tname(p.sp,p.nx[0])}?`]:[]),`Is ${n} playing?`];
+ return `<div class="card pchatc"><h3>Ask about ${esc(p.n)}</h3><div id="pchathi" ${has?'hidden':''}><p class="note">Ask about a line, the matchup, form or injuries. No need to type the name.</p>${chipsQ(q)}</div><div id="pchat" aria-live="polite">${chatOf(p.key).map(msgHTML).join('')}</div>${askBar('paskbar','paskin','Ask about '+n)}</div>`;
+}
+/* what a player did against one team this season */
+function vsView(p,t){
+ const main=Object.keys(p.s).filter(k=>p.sp==='NBA'?['pts','reb','ast','3pm'].includes(k):true).slice(0,4),I=p.o.map((o,i)=>o===t?i:-1).filter(i=>i>=0),lab=p.sp==='NFL'?p.w.map(w=>'W'+w):p.d;
+ if(!I.length)return bub(`${esc(p.n)} hasn't played ${esc(tname(p.sp,t))} yet this season.`);
+ return bub(`${esc(p.n)} against ${esc(tname(p.sp,t))} this season, ${I.length} game${I.length>1?'s':''}:`)+`<div class="ans chatans" style="--tc:${tc(p.sp,p.t)}"><table class="simt"><tr><th></th>${main.map(k=>`<th>${esc(STAT[p.sp][k])}</th>`).join('')}</tr>${I.map(i=>`<tr><td>${lab[i]}</td>${main.map(k=>`<td>${p.s[k][i]}</td>`).join('')}</tr>`).join('')}<tr><td>Season avg</td>${main.map(k=>`<td>${mean(p.s[k]).toFixed(1)}</td>`).join('')}</tr></table><p>${I.length<3?'That is a small sample, so I wouldn\'t lean on it much.':''}</p></div>`;
+}
+/* questions typed on a player's page that never say who they're about */
+function pageAnswer(p,o){
+ const {low,raw,T,bet,stat,side,inj}=o;
+ if(T&&!bet&&oddsIn(raw)==null&&!/\bml\b|money ?line|spread|to win|\bwins?\b/.test(low)){const t=teamsIn(raw).t.find(t=>DATA[p.sp].teams[t]&&t!==p.t);if(T.sp===p.sp&&t)return vsView(p,t)}
+ if(T||bet||oddsIn(raw)!=null||/^\s*why\b/.test(low)||/parlay|\blegs?\b/.test(low))return null;
+ if(inj)return injView(p);
+ if(!CTX||!CTX.p||!CTX.k)CTX={p,k:onScreen.k,side:onScreen.side,line:onScreen.line};const seen=CTX;
+ if(/\bbest\b|what should|which (?:prop|bet|stat)|any good|matchup|average|stats|how(?:'s| is| has| have).*(?:doing|playing|been|look)/.test(low)&&!stat&&!side){CTX={p,k:onScreen.k,side:onScreen.side,line:onScreen.line};return playerView(p)}
+ if(!stat&&!side&&seen&&/good|this|\bit\b|should|worth|like|line|trend|form|hit|bet|chance|likely|think|thoughts/.test(low)){const L={p:seen.p,k:seen.k,side:seen.side,line:seen.line,odds:seen.odds};fixLeg(L);CTX={...L};return propCard(L)}
+ return null;
 }
 function renderAsk(v){
  v.innerHTML=`<div class="askw"><div id="askhi"><h2>Is it a good bet?</h2><p>Ask about any NBA or NFL bet, or upload a screenshot of your slip. You'll get the trend, matchup, injuries and price behind the answer.</p><button class="go" data-slipup="1">📷 Upload a slip</button>${chipsQ(askEx())}<p class="note">This is a built-in helper that answers from the app's own data. Slip photos are read on your device and never uploaded. No answer is a guarantee, so only bet what you can afford to lose.</p></div>
  <div id="chat" aria-live="polite"></div>
- <form class="askbar" id="askbar"><button type="button" class="iconbtn" data-slipup="1" aria-label="Upload a slip photo">📷</button><textarea id="askin" rows="1" placeholder="Ask, or paste a slip" aria-label="Ask about a bet"></textarea><button class="send" type="submit" aria-label="Send">↑</button></form></div>`;
+ ${askBar('askbar','askin','Ask, or paste a slip')}</div>`;
  showChat(false);
 }
 /* ---------- reading a photo, on the device ---------- */
@@ -1173,19 +1210,19 @@ async function ocr(canvas){
  const R=[];for(const w of A.sort((a,b)=>a.m-b.m)){const q=R[R.length-1];if(q&&Math.abs(q[0].m-w.m)<Math.min(q[0].y1-q[0].y0,w.y1-w.y0)*.45)q.push(w);else R.push([w])}
  const t2=R.map(q=>q.sort((a,b)=>a.x0-b.x0).map(w=>w.t).join(' ')).join('\n');return score(t2)>s1?t2:t;
 }
-async function slipPhoto(file){
- if(!file)return;if(!/^image\//.test(file.type)){CHAT.push({id:chatN++,html:bub('That isn\'t a photo. Pick a screenshot or picture of your slip.')});showChat(true);return}
- const me={id:chatN++,me:true,html:'<div class="bub me">📷 My slip</div>'},wait={id:chatN++,html:bub('<span id="ocrp">Opening your photo…</span>')};CHAT.push(me,wait);showChat(true);
- const done=f=>{CHAT.splice(CHAT.indexOf(wait),1);reply(f)};
+async function slipPhoto(file,w=here()){
+ if(!file)return;if(!/^image\//.test(file.type)){CHAT.push({id:chatN++,w,html:bub('That isn\'t a photo. Pick a screenshot or picture of your slip.')});showChat(true,w);return}
+ const me={id:chatN++,w,me:true,html:'<div class="bub me">📷 My slip</div>'},wait={id:chatN++,w,html:bub('<span id="ocrp">Opening your photo…</span>')};CHAT.push(me,wait);showChat(true,w);
+ const done=f=>{CHAT.splice(CHAT.indexOf(wait),1);reply(f,w)};
  try{
-  const {c,thumb}=await prepPhoto(file);me.html=`<div class="bub me"><img src="${thumb}" alt="Your slip"></div>`;showChat(true);
+  const {c,thumb}=await prepPhoto(file);me.html=`<div class="bub me"><img src="${thumb}" alt="Your slip"></div>`;showChat(true,w);
   ocrSay=m=>{const e=$('ocrp');if(e)e.textContent=m.status==='recognizing text'?`Reading your slip… ${Math.round(m.progress*100)}%`:'Getting the reader ready. The first time takes a little longer…'};
   const txt=await ocr(c);window.__ocr=txt;done(()=>txt.trim().length<4?bub("I couldn't see any text in that photo. Try a straight, sharp screenshot, or type the legs."):answer(txt,true));
  }catch(e){console.error(e);ocrW=null;done(()=>bub("I couldn't read that photo on this device. You can type or paste the legs instead, one per line."))}
 }
 function slipEdit(s){
  const [id,i,op]=s.split('|'),m=CHAT.find(x=>x.id===+id);if(!m||!m.slip)return;const L=m.slip.legs[+i];
- if(op==='load'){pushHist();for(const L of m.slip.legs)if(L.p&&L.k&&L.line!=null&&st.slip.length<12&&!st.slip.some(x=>x.key===L.p.key&&x.k===L.k))st.slip.push({key:L.p.key,k:L.k,side:L.side,line:L.line});if(m.slip.dfs)st.mode='power';st.view='parlay';render();$('main').scrollTop=0;return}
+ if(op==='load'){pushHist();for(const L of m.slip.legs)if(L.p&&L.k&&L.line!=null&&st.slip.length<12&&!st.slip.some(x=>x.key===L.p.key&&x.k===L.k))st.slip.push({key:L.p.key,k:L.k,side:L.side,line:L.line});if(m.slip.dfs)st.mode='power';st.sel=null;try{history.replaceState(null,'','#parlay')}catch(_){}st.view='parlay';render();$('main').scrollTop=0;return}
  if(op==='rm'){m.slip.legs.splice(+i,1);if(m.slip.meta)m.slip.meta={}}
  else{if(op==='flip'){L.side=L.side==='over'?'under':'over';L.q=(L.q||[]).filter(x=>x!=='side')}else{L.line=Math.max(.5,L.line+(op==='up'?1:-1)*(L.line%1?1:.5));L.q=(L.q||[]).filter(x=>x!=='line')}}
  const e=document.querySelector(`.msg[data-m="${id}"]`);if(e)e.innerHTML=slipCard(m);
@@ -1249,7 +1286,7 @@ function renderView(){
 
 /* ---------- player page ---------- */
 function renderDetail(){
- const d=$('detail');
+ const d=$('detail'),ob=$('paskin'),draft=ob&&onScreen?{key:onScreen.key,v:ob.value,h:ob.style.height,f:document.activeElement===ob,a:ob.selectionStart,b:ob.selectionEnd}:null;
  const pl=st.sel&&PL[st.sel[0]];
  if(!pl){d.classList.remove('open');$('scrim').classList.remove('open');d.innerHTML='';return}
  $('scrim').classList.add('open');
@@ -1325,7 +1362,9 @@ function renderDetail(){
   <div class="card"><h3>Game log</h3><div class="scroll"><table class="glog"><thead><tr><th>${sp==='NFL'?'Week':'Date'}</th><th>Opp</th>${shown.map(s=>`<th>${esc(STAT[sp][s])}</th>`).join('')}</tr></thead><tbody>
    ${labels.map((l,i)=>i).reverse().slice(0,20).map(i=>`<tr><td>${labels[i]}</td><td>${pl.o[i]}</td>${shown.map(s=>`<td>${pl.s[s][i]}</td>`).join('')}</tr>`).join('')}
   </tbody></table></div></div>
+  ${playerChat(pl,k,side,line)}
  </div>`;
+ const nb=$('paskin');if(nb&&draft&&draft.key===pl.key){nb.value=draft.v;if(draft.v)nb.style.height=draft.h;if(draft.f){nb.focus({preventScroll:true});nb.setSelectionRange(draft.a,draft.b)}}
  d.classList.add('open');
 }
 
@@ -1403,11 +1442,11 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('sheet').classList.contains('open')){closeSheet();return}
  if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('prop')){e.preventDefault();openP(e.target.dataset.id,e.target.dataset.stat)}
  if(e.key==='Escape'&&st.sel)$('back')?.click()});
-document.addEventListener('submit',e=>{const b=e.target.id==='askf'?$('ask'):e.target.id==='askbar'?$('askin'):null;if(!b)return;e.preventDefault();const q=b.value.trim();if(!q)return;b.value='';b.style.height='';b.blur();ask(q)});
-document.addEventListener('keydown',e=>{if(e.target.id==='askin'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();$('askbar').requestSubmit()}});
-document.addEventListener('input',e=>{if(e.target.id==='askin'){e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'}});
+document.addEventListener('submit',e=>{const b=e.target.id==='askf'?$('ask'):e.target.id==='askbar'?$('askin'):e.target.id==='paskbar'?$('paskin'):null;if(!b)return;e.preventDefault();const q=b.value.trim();if(!q)return;b.value='';b.style.height='';b.blur();ask(q)});
+document.addEventListener('keydown',e=>{if(/^p?askin$/.test(e.target.id)&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();e.target.form.requestSubmit()}});
+document.addEventListener('input',e=>{if(/^p?askin$/.test(e.target.id)){e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'}});
 document.addEventListener('change',e=>{if(e.target.id==='slipfile'){const f=e.target.files[0];e.target.value='';slipPhoto(f)}});
-document.addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(f=>/^image\//.test(f.type));if(f&&['ask','home'].includes(st.view)){e.preventDefault();slipPhoto(f)}});
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(f=>/^image\//.test(f.type));if(f&&(here()||['ask','home'].includes(st.view))){e.preventDefault();slipPhoto(f)}});
 document.addEventListener('input',e=>{if(e.target.id==='stake'){st.stake=Math.max(1,+e.target.value||1);save();const sel=e.target.selectionStart;const pos=$('pslip');pos.innerHTML=slipHTML();const n=$('stake');n.focus();try{n.setSelectionRange(sel,sel)}catch(_){}}});
 let qt;$('q').addEventListener('input',e=>{st.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{if(DATA)renderView()},120)});
 addEventListener('claude:export',e=>{if(DATA)e.detail.setRows('#props',filtered().map(p=>{const b=best(p,st.side);return {Player:p.p.n,Team:p.p.t,Prop:`${st.side} ${b.line} ${STAT[p.p.sp][p.k]}`,'Best book':bname(b.o.b),Price:priceTxt(b),'Hit L10':Math.round(hits(p.p.s[p.k].slice(-10),b.line,st.side)/Math.min(10,p.p.s[p.k].length)*100)+'%',Matchup:p.matchup}}))});
