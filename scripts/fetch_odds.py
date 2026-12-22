@@ -3,14 +3,18 @@
 Game lines (moneyline, spread, total) come first; player props are filled in
 with whatever credits are left, paced so the monthly quota lasts until the
 month resets. Needs the ODDS_API_KEY environment variable.
+
+The workflow calls this every few minutes. It only spends credits when a pull is
+due: once a day on the free plan, or ODDS_RUNS_PER_DAY times a day.
 """
 import calendar, datetime, json, os, re, sys, unicodedata, urllib.parse, urllib.request
 
 KEY = os.environ.get('ODDS_API_KEY', '').strip()
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'site/odds.json'
 DATA = sys.argv[2] if len(sys.argv) > 2 else 'site/data.json'
-PREV_URL = os.environ.get('PREV_ODDS_URL', '')          # last published odds.json, to keep props between runs
-RUNS_PER_DAY = int(os.environ.get('RUNS_PER_DAY', '2'))
+PAID = os.environ.get('ODDS_PAID') == '1'
+RUNS_PER_DAY = int(os.environ.get('ODDS_RUNS_PER_DAY') or (144 if PAID else 1))
+DAILY_AT = 21                                           # UTC hour of the one daily pull, 4 PM Eastern in winter
 RESERVE = int(os.environ.get('ODDS_RESERVE', '10'))     # credits never spent
 API = 'https://api.the-odds-api.com/v4'
 
@@ -72,19 +76,33 @@ def team_map(data, sp):
     return find
 
 
+def due(last, now):
+    """True when it's time to spend credits again. `last` is the previous pull's timestamp, if any."""
+    if not last:
+        return True
+    last = datetime.datetime.strptime(last, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
+    if RUNS_PER_DAY > 1:
+        return now - last >= datetime.timedelta(minutes=1440 / RUNS_PER_DAY - 2)
+    slot = now.replace(hour=DAILY_AT, minute=0, second=0, microsecond=0)
+    if slot > now:
+        slot -= datetime.timedelta(days=1)
+    return last < slot
+
+
 def main():
     if not KEY:
         print('No ODDS_API_KEY set; skipping live odds.')
         return
-    paid = os.environ.get('ODDS_PAID') == '1'
+    paid = PAID
     data = json.load(open(DATA))
-    prev = {}
-    if PREV_URL:
-        try:
-            prev = json.load(urllib.request.urlopen(PREV_URL, timeout=20))
-        except Exception as e:
-            print('no previous odds:', e)
+    try:
+        prev = json.load(open(OUT))      # the workflow puts the last published odds.json here
+    except (OSError, ValueError):
+        prev = {}
     now = datetime.datetime.now(datetime.timezone.utc)
+    if not due(prev.get('updated'), now):
+        print('Sportsbook odds are current; next pull is not due yet.')
+        return
     out = {'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'games': {}, 'props': {}, 'books': {}}
     # keep props from earlier runs for games that haven't started
     for k, v in (prev.get('props') or {}).items():
@@ -143,15 +161,13 @@ def main():
     days_left = calendar.monthrange(now.year, now.month)[1] - now.day + 1
     line_cost = 6 * (2 if paid and len(line_books) > 10 else 1)
     runs_left = RUNS_PER_DAY * days_left
-    if paid:
-        budget = min(max(0, rem - RESERVE), float(os.environ.get('ODDS_RUN_CAP', '400')))
-    else:
-        # keep enough for game lines on every run left this month, share the rest evenly
-        budget = max(0, (rem - RESERVE - line_cost * (runs_left - 1)) / runs_left)
+    # keep enough for game lines on every run left this month, share the rest evenly
+    budget = max(0, (rem - RESERVE - line_cost * (runs_left - 1)) / runs_left)
     print(f'credits remaining {rem:.0f}; props budget this run {budget:.0f}')
     spent_before = state['spent']
-    # soonest games first, alternating sports
-    order = sorted(events.items(), key=lambda kv: kv[1][1])
+    # games whose props are oldest go first, then the soonest to start
+    pulled = {k: v for k, v in (prev.get('pulled') or {}).items() if k in events}
+    order = sorted(events.items(), key=lambda kv: (pulled.get(kv[0], ''), kv[1][1]))
     for eid, (sp, t, a, h) in order:
         mkeys = list(PROP_MARKETS[sp]) if paid else FREE_PROP_MARKETS[sp]
         if state['spent'] - spent_before + len(mkeys) > budget:
@@ -162,6 +178,7 @@ def main():
         except Exception as e:
             print('props failed', a, h, e)
             continue
+        pulled[eid] = out['updated']
         n = 0
         for bk in ev.get('bookmakers', []):
             code = prop_books.get(bk['key'])
@@ -194,6 +211,10 @@ def main():
                     ent['b'][code] = [d['line'], d.get('over'), d.get('under')]
                     n += 1
         print(f'props {sp} {a}@{h}: {n} lines')
+    if not any(out['games'].values()) and state['remaining'] is None:
+        print('The Odds API did not answer; keeping the last odds.')
+        return
+    out['pulled'] = pulled
     out['credits'] = {'remaining': state['remaining'], 'spent_this_run': state['spent']}
     json.dump(out, open(OUT, 'w'), separators=(',', ':'))
     print('wrote', OUT, 'credits left', state['remaining'])

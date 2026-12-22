@@ -1,5 +1,7 @@
 import csv, json, collections, statistics, datetime, sys
 import os, urllib.request
+from zoneinfo import ZoneInfo
+ET=ZoneInfo('America/New_York')
 D=os.environ.get('DATA_DIR','/tmp/scan-data/')+'/'
 os.makedirs(D,exist_ok=True)
 SRC={'roster_2026.csv':'https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_{Y}.csv',
@@ -7,7 +9,8 @@ SRC={'roster_2026.csv':'https://github.com/nflverse/nflverse-data/releases/downl
  'games.csv':'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
  'nba_box.csv':'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_{N}.csv',
  'nba_sched.csv':'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_{N}.csv'}
-_now=datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(hours=5)
+_now=datetime.datetime.now(ET)
+NOW_ET=_now.strftime('%Y-%m-%dT%H:%M')   # a game that has tipped off is off the board, even if its result isn't posted yet
 NFL_Y=_now.year if _now.month>=8 else _now.year-1   # NFL season year
 NBA_Y=_now.year+1 if _now.month>=8 else _now.year   # NBA season is named by the year it ends
 if not os.environ.get('SKIP_DOWNLOAD'):
@@ -21,14 +24,14 @@ NFLC={'ARI':('Cardinals','#97233F'),'ATL':('Falcons','#A71930'),'BAL':('Ravens',
 games=[g for g in csv.DictReader(open(D+'games.csv')) if g['season']==str(NFL_Y) and g['game_type']=='REG']
 def et(g):
     return g['gameday']+'T'+g['gametime']
-upcoming=[g for g in games if g['result']=='' and g['away_score']=='']
+upcoming=[g for g in games if g['result']=='' and g['away_score']=='' and et(g)>NOW_ET]
 upcoming.sort(key=et)
 nextg={}
 for g in upcoming:
     for t,o,h in ((g['away_team'],g['home_team'],0),(g['home_team'],g['away_team'],1)):
         nextg.setdefault(t,(o,h,et(g),int(g['week'])))
 slate_week=int(upcoming[0]['week']) if upcoming else 18
-nfl_games=[[g['away_team'],g['home_team'],et(g),g['result']!=''] for g in sorted(games,key=et) if int(g['week'])==slate_week]
+nfl_games=[[g['away_team'],g['home_team'],et(g),g['result']!='' or et(g)<=NOW_ET] for g in sorted(games,key=et) if int(g['week'])==slate_week]
 ros={}
 for r in csv.DictReader(open(D+'roster_2026.csv')):
     w=int(r['week'] or 0)
@@ -113,10 +116,10 @@ for aid,r in last.items():
     nplayers.append(rec)
 sched=list(csv.DictReader(open(D+'nba_sched.csv')))
 def toet(s):
-    d=datetime.datetime.strptime(s[:16],'%Y-%m-%dT%H:%M')-datetime.timedelta(hours=5)
+    d=datetime.datetime.strptime(s[:16],'%Y-%m-%dT%H:%M').replace(tzinfo=datetime.timezone.utc).astimezone(ET)
     return d.strftime('%Y-%m-%dT%H:%M')
 fix={'UTAH':'UTAH'}
-sch=[[x['away_abbreviation'],x['home_abbreviation'],toet(x['start_date']),x['status_type_completed']=='true'] for x in sched if x['type_id'] in ('1','')]
+sch=[[x['away_abbreviation'],x['home_abbreviation'],toet(x['start_date']),x['status_type_completed']=='true' or toet(x['start_date'])<=NOW_ET] for x in sched if x['type_id'] in ('1','')]
 sch.sort(key=lambda x:x[2])
 today=_now.strftime('%Y-%m-%d')
 nnext={}

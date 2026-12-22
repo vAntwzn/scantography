@@ -317,7 +317,7 @@ td.r,th.r{text-align:right}
 .gcard{margin:0 12px 12px;border-radius:var(--r);background:linear-gradient(180deg,#0f2738,#0b1d2a);border:1px solid var(--line);overflow:hidden}
 .ghead{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:14px 14px 6px;align-items:center}
 .gtime b{font:800 20px Sora,sans-serif;display:block}
-.gtime span{font-size:10px;color:var(--faint);font-weight:800}
+.gtime span{font-size:10px;color:var(--faint);font-weight:800}.gtime .livet,.tile .livet{color:#03141f;font-size:9px}
 .gteams div{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
 .gteams small{color:var(--dim);font-weight:600}
 .lines{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:6px;padding:6px 14px 10px;align-items:center}
@@ -543,7 +543,7 @@ function propRow(p){
 }
 function playerRow(p){
  const sp=p.sp;const k=p.s?Object.keys(p.s)[0]:null;
- const sv=p.s?`${mean(p.s[k]).toFixed(1)} ${STAT[sp][k]}`:(p.st&&p.st!=='ACT'?({RES:'Injured reserve',DEV:'Practice squad',INA:'Inactive'}[p.st]||''):'No games yet');
+ const sv=p.now?'LIVE · '+(sp==='NBA'?p.now.b.pts+' pts':nowTxt(p).split(' · ')[0]):p.s?`${mean(p.s[k]).toFixed(1)} ${STAT[sp][k]}`:(p.st&&p.st!=='ACT'?({RES:'Injured reserve',DEV:'Practice squad',INA:'Inactive'}[p.st]||''):'No games yet');
  return `<button class="prow" data-player="${p.key}"><div class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</div><div class="nm">${esc(p.n)}<small>${p.t} · ${esc(p.p)}${favs.has(p.key)?' · ★':''}</small></div><div class="sv">${esc(sv)}</div></button>`;
 }
 function bookLabel(){
@@ -554,13 +554,14 @@ function bookLabel(){
 }
 function renderTop(){
  const nb=DATA.NBA.games.filter(g=>!g[3]).length,nf=DATA.NFL.games.filter(g=>!g[3]).length;
- $('board').innerHTML=`<span class="live"></span><span><b>${nb}</b> NBA games today</span><span>·</span><span><b>${nf}</b> NFL games left in ${DATA.NFL.label}</span>`;
+ $('board').innerHTML=`<span class="live"></span><span><b>${nb}</b> NBA games ${dayL('NBA')}</span><span>·</span><span><b>${nf}</b> NFL games left in ${DATA.NFL.label}</span>`;
  $('sports').innerHTML=['NBA','NFL'].map(s=>`<button class="pill" data-v="${s}">${s}</button>`).join('');press($('sports'),st.sport);
  $('bookbtn').innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h18M6 12h12M10 18h4"/></svg>${esc(bookLabel())}`;
  press($('nav'),st.view);press($('side'),st.view);press($('sports2'),st.sport);$('bookbtn2').innerHTML=$('bookbtn').innerHTML;
  document.body.classList.toggle('home',st.view==='home'&&!st.q);
  renderStrip();
- $('foot').textContent=`NBA stats through ${DATA.NBA.asof.slice(5).replace('-','/')}, NFL through ${DATA.NFL.asof}. ${LIVE&&LIVE.updated?'Odds updated '+new Date(LIVE.updated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'. Unmarked prices are samples.':'Prices are samples until live odds are connected.'}`;
+ const when=x=>new Date(x).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+ $('foot').textContent=`${checked?'Scores checked '+clock(checked)+'. ':''}NBA stats through ${DATA.NBA.asof.slice(5).replace('-','/')}, NFL through ${DATA.NFL.asof}. ${LIVE&&LIVE.markets?'Prediction markets updated '+when(LIVE.markets)+'. ':''}${LIVE&&LIVE.updated?'Sportsbooks updated '+when(LIVE.updated)+'. ':''}Prices not marked LIVE are samples.`;
 }
 
 /* ---------- games board ---------- */
@@ -603,7 +604,7 @@ function renderGames(v){
  const sp=st.sport;const S=DATA[sp];const gs=S.games.filter(g=>!g[3]);
  const hasLines=BOOKS.some(b=>b[2]!=='dfs'&&books.has(b[0]));
  if(!hasLines){v.innerHTML=`<div class="empty">Pick'em apps don't offer spreads, moneylines or totals. Add a sportsbook or prediction market in <b>${esc(bookLabel())}</b> to see game lines.</div>`;return}
- v.innerHTML=`<div class="sect"><span class="dot"></span>${gs.length} games · ${sp==='NBA'?'today':S.label} · best line across ${esc(bookLabel())}</div><div class="glist">`+gs.map(g=>{
+ v.innerHTML=`<div class="sect"><span class="dot"></span>${gs.length} games · ${dayL(sp)} · best line across ${esc(bookLabel())}</div><div class="glist">`+(gs.length?'':'<div class="empty">No games left to start on this slate.</div>')+gs.map(g=>{
   const M=gameModel(sp,g);if(!M)return '';const {a,h,A,H,bestBy:B,top}=M;const id=sp+'-'+a+'-'+h;const isOpen=!!st.open[id];
   const rec=T=>`${T.w}-${T.l}${T.ti?'-'+T.ti:''}`;
   const tag=top&&top.edge>.05?'s':top&&top.edge>.025?'l':'';
@@ -621,9 +622,10 @@ function renderGames(v){
     <div class="kv"><div><span class="lbl">PROJECTED</span><b>${a} ${M.pa.toFixed(0)} – ${M.ph.toFixed(0)} ${h}</b></div><div><span class="lbl">MODEL SPREAD</span><b>${h} ${fmtL(Math.round(-M.margin*2)/2)}</b></div><div><span class="lbl">MODEL TOTAL</span><b>${M.tot.toFixed(1)}</b></div></div>
     <div class="kv"><div><span class="lbl">${a} OFFENSE</span><b>${A.pf.toFixed(1)}</b><span class="lbl">${ord(A.offR)} of ${Object.keys(TEAM[sp]).length}</span></div><div><span class="lbl">${a} DEFENSE</span><b>${A.pa.toFixed(1)}</b><span class="lbl">${ord(A.defR)} allowed</span></div><div><span class="lbl">${a} LAST 5</span>${form(A)}</div></div>
     <div class="kv"><div><span class="lbl">${h} OFFENSE</span><b>${H.pf.toFixed(1)}</b><span class="lbl">${ord(H.offR)} of ${Object.keys(TEAM[sp]).length}</span></div><div><span class="lbl">${h} DEFENSE</span><b>${H.pa.toFixed(1)}</b><span class="lbl">${ord(H.defR)} allowed</span></div><div><span class="lbl">${h} LAST 5</span>${form(H)}</div></div>
-    <div>The model projects each team's score from its points scored and the opponent's points allowed this season, plus home-court edge. It then compares its win and cover chances with the best price among ${M.nBooks} of your books. Records and scoring are real; ${M.live?'game lines are live from the odds feed':'game lines are samples until the odds feed covers this game'}.</div>
+    <div>The model projects each team's score from its points scored and the opponent's points allowed this season, plus home-court edge. It then compares its win and cover chances with the best price among ${M.nBooks} of your books. Records and scoring are real; ${M.live?'game lines are real, from DraftKings and the prediction and sportsbook feeds that cover this game':'game lines are samples until the odds feed covers this game'}.</div>
    </div>`:''}
   </div>`}).join('')+'</div>';
+ const lr=liveRows(sp);if(lr)v.innerHTML=onNow(sp).length?lr+v.innerHTML:v.innerHTML+lr;
 }
 
 /* ---------- best plays ---------- */
@@ -644,22 +646,23 @@ function bestList(sp,n){const cand=[];
  return list}
 function renderBest(v){
  const sp=st.sport;const list=bestList(sp,15);
- v.innerHTML=`<div class="sect"><span class="dot"></span>Best plays · ${sp==='NBA'?'today':DATA[sp].label} · ${esc(bookLabel())}</div><div class="bplist">`+(list.map(({pr,side,b,h})=>{
+ v.innerHTML=`<div class="sect"><span class="dot"></span>Best plays · ${dayL(sp)} · ${esc(bookLabel())}</div><div class="bplist">`+(list.map(({pr,side,b,h})=>{
   const p=pr.p,nx=p.nx;const m=side==='over'?pr.matchup:100-pr.matchup;
   return `<button class="bp" style="--tc:${tc(sp,p.t)}" data-id="${p.key}" data-stat="${pr.k}" data-side="${side}">
    <div class="top1"><span>${p.t} ${nx?(nx[1]?'vs ':'@ ')+nx[0]+' · '+fmtT(nx[2]):''}</span><span style="color:${b.edge>.04?'var(--hit)':'var(--warn)'}">${b.edge>.04?'Strong':'Lean'}</span></div>
-   <div class="who"><div class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</div><div style="flex:1"><h3>${esc(p.n)}</h3><div class="pk">${pickLbl(pr.k,side,b.line).replace(/^O /,'Over ').replace(/^U /,'Under ')} ${esc(STAT[sp][pr.k])}</div></div><div class="price">${priceTxt(b)}<small>${esc(bname(b.o.b))}</small></div></div>
+   <div class="who"><div class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</div><div style="flex:1"><h3>${esc(p.n)}</h3><div class="pk">${pickLbl(pr.k,side,b.line).replace(/^O /,'Over ').replace(/^U /,'Under ')} ${esc(STAT[sp][pr.k])}</div></div><div class="price">${priceTxt(b)}<small>${b.o.live?'<span class="livet">LIVE</span> ':''}${esc(bname(b.o.b))}</small></div></div>
    <ul>${reasons(pr,b,side).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
    <div class="kv"><div><span class="lbl">MATCHUP</span><b style="color:${mCol(m)}">${m}</b></div><div><span class="lbl">EDGE</span><b style="color:var(--hit)">+${(b.edge*100).toFixed(1)}%</b></div><div><span class="lbl">MODEL</span><b>${Math.round(b.mp*100)}%</b></div></div>
    ${dots(pr.p.s[pr.k].slice(-10),b.line,side)}
-  </button>`}).join('')||`<div class="empty">Nothing clears the bar with ${esc(bookLabel())} right now. Try adding more books.</div>`)+`</div><p class="note" style="padding:4px 16px">Reasons use real game logs and matchups. Edges use sample prices until live odds are connected.</p>`;
+  </button>`}).join('')||`<div class="empty">Nothing clears the bar with ${esc(bookLabel())} right now. Try adding more books.</div>`)+`</div><p class="note" style="padding:4px 16px">Reasons use real game logs and matchups. Edges are only real where the price is marked LIVE; the rest use sample prices.</p>`;
 }
 
-/* ---------- laptop scoreboard strip ---------- */
+/* ---------- scoreboard strip ---------- */
+const liveTile=(sp,e)=>`<button class="tile" data-tile="${sp}-${e.a}-${e.h}"><small>${e.state==='in'?'<span class="livet">LIVE</span> ':''}${esc(e.detail)}</small>${[[e.a,e.as],[e.h,e.hs]].map(([t,n])=>`<div><span><i class="td" style="background:${tc(sp,t)}"></i>${t}</span><span>${n}</span></div>`).join('')}</button>`;
 function renderStrip(){
  const sp=st.sport;const S=DATA[sp];const nb=DATA.NBA.games.filter(g=>!g[3]).length,nf=DATA.NFL.games.filter(g=>!g[3]).length;
- $('strip').innerHTML=`<button class="lchip" data-lchip="NBA" aria-pressed="${sp==='NBA'}">NBA <span>${nb} games today</span></button><button class="lchip" data-lchip="NFL" aria-pressed="${sp==='NFL'}">NFL <span>${nf} games · ${DATA.NFL.label}</span></button>`+
-  S.games.filter(g=>!g[3]).map(g=>`<button class="tile" data-tile="${sp}-${g[0]}-${g[1]}"><small>${fmtT(g[2]).toUpperCase()} ET</small><div><span><i class="td" style="background:${tc(sp,g[0])}"></i>${g[0]}</span><span>${TEAM[sp][g[0]]?TEAM[sp][g[0]].w+'-'+TEAM[sp][g[0]].l:''}</span></div><div><span><i class="td" style="background:${tc(sp,g[1])}"></i>${g[1]}</span><span>${TEAM[sp][g[1]]?TEAM[sp][g[1]].w+'-'+TEAM[sp][g[1]].l:''}</span></div></button>`).join('');
+ $('strip').innerHTML=`<button class="lchip" data-lchip="NBA" aria-pressed="${sp==='NBA'}">NBA <span>${nb} games ${dayL('NBA')}</span></button><button class="lchip" data-lchip="NFL" aria-pressed="${sp==='NFL'}">NFL <span>${nf} games · ${DATA.NFL.label}</span></button>`+
+  onNow(sp).map(e=>liveTile(sp,e)).join('')+S.games.filter(g=>!g[3]).map(g=>`<button class="tile" data-tile="${sp}-${g[0]}-${g[1]}"><small>${fmtT(g[2]).toUpperCase()} ET</small><div><span><i class="td" style="background:${tc(sp,g[0])}"></i>${g[0]}</span><span>${TEAM[sp][g[0]]?TEAM[sp][g[0]].w+'-'+TEAM[sp][g[0]].l:''}</span></div><div><span><i class="td" style="background:${tc(sp,g[1])}"></i>${g[1]}</span><span>${TEAM[sp][g[1]]?TEAM[sp][g[1]].w+'-'+TEAM[sp][g[1]].l:''}</span></div></button>`).join('')+doneNow(sp).map(e=>liveTile(sp,e)).join('');
 }
 
 /* ---------- ask box: reads "player over/under number stat" ---------- */
@@ -692,10 +695,10 @@ function askAnswer(q){
  const lst=[`${side==='over'?'Went over':'Stayed under'} ${line} in ${hits(l10,line,side)} of his last ${l10.length} and ${hits(arr,line,side)} of ${arr.length} this season.`,`Averaging ${mean(l5).toFixed(1)} over his last 5 and ${mean(arr).toFixed(1)} on the season.`];
  if(nx){lst.push(`Next: ${nx[1]?'vs':'@'} ${tname(sp,nx[0])}, ${fmtT(nx[2])}. They rank ${ord(pr.rank)} of ${N} in ${STAT[sp][k].toLowerCase()} allowed to ${p.g}s.`);const h2=arr.filter((x,i)=>p.o[i]===nx[0]);if(h2.length)lst.push(`Earlier vs ${nx[0]} this season: ${h2.join(', ')}.`)}
  else lst.push('No game on the board for his team yet.');
- lst.push(bo?`Best price at this line: ${bo.t==='dfs'?"pick'em":fmtO(bo[side])} at ${bname(bo.b)} (sample). Model gives ${Math.round(mp*100)}%.`:`None of your books has exactly ${line}; model gives ${Math.round(mp*100)}% against a standard -110.`);
+ lst.push(bo?`Best price at this line: ${bo.t==='dfs'?"pick'em":fmtO(bo[side])} at ${bname(bo.b)}${bo.live?'':' (sample)'}. Model gives ${Math.round(mp*100)}%.`:`None of your books has exactly ${line}; model gives ${Math.round(mp*100)}% against a standard -110.`);
  return `<div class="ans" style="--tc:${tc(sp,p.t)}"><div class="hd"><div class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</div><div><h3>${esc(p.n)}</h3><div class="pk">${k==='td'?(side==='over'?'Anytime TD':'No TD'):(side==='over'?'Over ':'Under ')+line+' '+esc(STAT[sp][k])}</div></div><div class="verdict" style="color:${v[1]};background:${v[2]};border:1px solid ${v[1]}">${v[0]}<small>${edge>0?'+':''}${(edge*100).toFixed(1)}% edge</small></div></div>${dots(l10,line,side)}<ul>${lst.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="go" data-ansopen="${p.key}" data-stat="${k}" data-side="${side}" data-line="${line}">Open full breakdown</button></div>`;
 }
-function suggestQ(){return bestList(st.sport,6).map(({pr,side,b})=>`${pr.p.n} ${pr.k==='td'?'anytime TD':(side==='over'?'over ':'under ')+b.line+' '+STAT[st.sport][pr.k].toLowerCase()} tonight?`)}
+function suggestQ(){return bestList(st.sport,6).map(({pr,side,b})=>`${pr.p.n} ${pr.k==='td'?'anytime TD':(side==='over'?'over ':'under ')+b.line+' '+STAT[st.sport][pr.k].toLowerCase()}${DATA[st.sport].label==='Today'?' tonight':''}?`)}
 function renderHome(v){
  const sp=st.sport;const S=DATA[sp];const qs=suggestQ();
  let sugs='';
@@ -707,13 +710,13 @@ function renderHome(v){
  if(st.htab==='players')sugs=trend.map(({pr,up})=>`<button class="sug" data-id="${pr.p.key}" data-stat="${pr.k}"><i class="td" style="background:${tc(sp,pr.p.t)}"></i><span>${esc(pr.p.n)} is up ${Math.round(up*100)}% in ${STAT[sp][pr.k].toLowerCase()} over his last 5</span><b>↗</b></button>`).join('');
  const favP=[...favs].map(k=>PL[k]).filter(Boolean).slice(0,6);
  v.innerHTML=`<div class="homehero">
-  <span class="wpill"><i></i>Real ${sp} stats through ${sp==='NBA'?new Date(DATA.NBA.asof+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):DATA.NFL.asof} · ${S.games.filter(g=>!g[3]).length} games on the board</span>
+  <span class="wpill"><i></i>Real ${sp} stats through ${sp==='NBA'?new Date(DATA.NBA.asof+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):DATA.NFL.asof} · ${S.games.filter(g=>!g[3]).length} games ${dayL(sp)}${onNow(sp).length?` · ${onNow(sp).length} live now`:''}${checked?' · updated '+clock(checked):''}</span>
   <h1>Your <em>edge</em> starts here.</h1>
   <form class="ask" id="askf"><input id="ask" autocomplete="off" placeholder="Try: ${esc(qs[0]||'Jalen Brunson over 24.5 points tonight?')}" aria-label="Ask about a player prop" value="${esc(st.askq||'')}"><button type="submit" aria-label="Ask">↑</button></form>
   <div class="answer" id="answer">${st.askq?askAnswer(st.askq):''}</div>
   <div class="htabs" id="htabs" role="group" aria-label="Suggestions"><button data-v="props" aria-pressed="${st.htab==='props'}">Props</button><button data-v="games" aria-pressed="${st.htab==='games'}">Games</button><button data-v="players" aria-pressed="${st.htab==='players'}">Players</button></div>
  </div>
- <div class="sugs">${sugs||'<div class="empty">Nothing to suggest with these books.</div>'}</div>
+ <div class="sugs">${sugs||`<div class="empty">${S.games.some(g=>!g[3])?'Nothing to suggest with these books.':'Every game on this slate has started. The next one loads shortly.'}</div>`}</div>
  <div class="hcards">
   <div class="hcard"><h3>Hot streaks <button data-goview="props">All props ›</button></h3><span class="lbl">Straight games over the line</span>${streaks.map(({pr,n})=>`<button class="hrow" data-id="${pr.p.key}" data-stat="${pr.k}"><span class="av" style="--tc:${tc(sp,pr.p.t)}">${esc(initials(pr.p.n))}</span><div>${esc(pr.p.n)}<small>Over ${pr.line} ${esc(STAT[sp][pr.k])}</small></div><b style="color:var(--hit)">${n} straight</b></button>`).join('')||'<p class="note">No long streaks right now.</p>'}</div>
   <div class="hcard"><h3>Saved players <button data-goview="saved">See all ›</button></h3><span class="lbl">Tap ☆ on any player to keep them here</span>${favP.map(p=>`<button class="hrow" data-player="${p.key}"><span class="av" style="--tc:${tc(p.sp,p.t)}">${esc(initials(p.n))}</span><div>${esc(p.n)}<small>${p.t} · ${esc(p.p)}</small></div><b>›</b></button>`).join('')||'<p class="note">Nothing saved yet.</p>'}</div>
@@ -767,7 +770,7 @@ function renderParlay(v){
   card=`<div class="swipe" id="swipe" style="--tc:${tc(sp,p.t)}" data-key="${p.key}" data-k="${k}" data-side="${side}" data-line="${line}">
    <div class="shero" data-ab="${p.t}"><div><div class="sn">${esc(p.n)}</div><div class="sm"><span class="pos">${esc(p.p)}</span> ${p.t} ${p.nx?(p.nx[1]?'vs ':'@ ')+p.nx[0]+' · '+fmtT(p.nx[2]):''}</div></div><div class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</div></div>
    <div class="sbody">
-    <div class="spick"><div><b>${k==='td'?'Anytime TD':(side==='over'?'Over ':'Under ')+line}</b><div class="lbl">${esc(STAT[sp][k])}</div></div><div class="price">${info.bo?fmtO(info.bo[side]):info.dfs?"Pick'em":'—'}<small>${info.bo?esc(bname(info.bo.b)):info.dfs?esc(bname(info.dfs.b)):'not at your books'}</small></div></div>
+    <div class="spick"><div><b>${k==='td'?'Anytime TD':(side==='over'?'Over ':'Under ')+line}</b><div class="lbl">${esc(STAT[sp][k])}</div></div><div class="price">${info.bo?fmtO(info.bo[side]):info.dfs?"Pick'em":'—'}<small>${info.bo?(info.bo.live?'<span class="livet">LIVE</span> ':'')+esc(bname(info.bo.b)):info.dfs?esc(bname(info.dfs.b)):'not at your books'}</small></div></div>
     ${k==='td'?'':`<div class="alt"><button data-cline="-1" aria-label="Easier line">−</button><div><span class="lbl">ALT LINES</span><b>${alts.indexOf(line)+1||'·'} of ${alts.length}</b></div><button data-cline="1" aria-label="Harder line">+</button></div>`}
     <div class="kv"><div><span class="lbl">HIT RATE L${l10.length}</span><b style="color:${hitCol(h/l10.length)}">${Math.round(h/l10.length*100)}%</b></div><div><span class="lbl">MATCHUP</span><b style="color:${mCol(m)}">${m}</b></div><div><span class="lbl">MODEL</span><b>${Math.round(info.mp*100)}%</b></div></div>
     ${dots(l10,line,side)}
@@ -889,15 +892,15 @@ function renderView(){
  const S=DATA[sp];const r=filtered();
  const top=PROPS[sp].map(p=>[p,best(p,'over')]).filter(([p,b])=>b&&hits(p.p.s[p.k].slice(-10),b.line,'over')/Math.min(10,p.p.s[p.k].length)>=.6).sort((a,b)=>b[1].edge-a[1].edge).slice(0,8);
  v.innerHTML=`
- <div class="sect"><span class="dot"></span>Top angles · ${sp==='NBA'?'today':S.label}</div>
- <div class="angles">${top.map(([p,b])=>{const a=p.p.s[p.k].slice(-10);return `<button class="ang" style="--tc:${tc(sp,p.p.t)}" data-ab="${p.p.t}" data-id="${p.p.key}" data-stat="${p.k}" data-side="over"><div class="k"><i></i>${b.edge>.04?'Strong':'Lean'} · ${Math.round(hits(a,b.line,'over')/a.length*100)}% L${a.length}</div><span class="e">+${(b.edge*100).toFixed(1)}%</span><h3>${p.k==='td'?'Yes':'Over '+b.line}</h3><div class="n">${esc(p.p.n)}</div><div class="m">${esc(STAT[sp][p.k])} · ${priceTxt(b)} ${esc(bname(b.o.b))}</div></button>`}).join('')||'<div class="empty">No angles with these books.</div>'}</div>
+ <div class="sect"><span class="dot"></span>Top angles · ${dayL(sp)}</div>
+ <div class="angles">${top.map(([p,b])=>{const a=p.p.s[p.k].slice(-10);return `<button class="ang" style="--tc:${tc(sp,p.p.t)}" data-ab="${p.p.t}" data-id="${p.p.key}" data-stat="${p.k}" data-side="over"><div class="k"><i></i>${b.edge>.04?'Strong':'Lean'} · ${Math.round(hits(a,b.line,'over')/a.length*100)}% L${a.length}</div><span class="e">+${(b.edge*100).toFixed(1)}%</span><h3>${p.k==='td'?'Yes':'Over '+b.line}</h3><div class="n">${esc(p.p.n)}</div><div class="m">${esc(STAT[sp][p.k])} · ${priceTxt(b)} ${esc(bname(b.o.b))}${b.o.live?' <span class="livet">LIVE</span>':''}</div></button>`}).join('')||'<div class="empty">No angles with these books.</div>'}</div>
  <div class="top" style="padding-top:4px"><div class="tabs" id="stats" role="group" aria-label="Stat">${TABS[sp].map(k=>`<button class="tab" data-v="${k}">${k==='all'?'All':STAT[sp][k]}</button>`).join('')}</div>
  <div class="row" id="games" role="group" aria-label="Game"><button class="game" data-g="" aria-pressed="${!st.game}"><b>All games</b><span>${S.games.filter(g=>!g[3]).length} on the slate</span></button>${S.games.filter(g=>!g[3]).map(g=>`<button class="game" data-g="${g[0]}-${g[1]}" aria-pressed="${!!st.game&&st.game[0]===g[0]}"><b><i class="td" style="background:${tc(sp,g[0])}"></i>${g[0]} @ ${g[1]}<i class="td" style="background:${tc(sp,g[1])}"></i></b><span>${fmtT(g[2])}</span></button>`).join('')}</div></div>
  <div class="sect"><span class="dot"></span>${r.length} props · ${esc(bookLabel())}</div>
  <div class="ctr"><div class="seg" id="side" role="group" aria-label="Over or under"><button data-v="over">Over</button><button data-v="under">Under</button></div><div class="seg" id="sort" role="group" aria-label="Sort by"><button data-v="hit">Hit rate</button><button data-v="match">Matchup</button><button data-v="edge">Edge</button></div></div>
  <div class="props" id="props">${r.slice(0,st.limit).map(propRow).join('')||`<div class="empty">No props from ${esc(bookLabel())} for this filter.</div>`}</div>
  ${r.length>st.limit?`<button class="more" id="more">Show ${Math.min(60,r.length-st.limit)} more</button>`:''}
- <p class="note" style="padding:12px 16px">Each prop shows the best line and price among the books you picked. Game logs and matchups are real 2026 data; lines and prices are samples until live odds are connected.</p>`;
+ <p class="note" style="padding:12px 16px">Each prop shows the best line and price among the books you picked. Game logs and matchups are real 2026 data; prices marked LIVE are real and the rest are samples.</p>`;
  press($('stats'),st.stat);press($('side'),st.side);press($('sort'),st.sort);
 }
 
@@ -915,6 +918,7 @@ function renderDetail(){
   <div><h2>${esc(pl.n)}</h2><div class="sub">${esc(tname(sp,pl.t))} · ${esc(pl.p)}${pl.st&&pl.st!=='ACT'?' · '+({RES:'Injured reserve',DEV:'Practice squad',INA:'Inactive'}[pl.st]||pl.st):''}</div></div>
   ${nx?`<div class="nextm"><div class="av" style="width:36px;height:36px;font-size:11px;--tc:${tc(sp,nx[0])}">${nx[0]}</div><div><small>NEXT GAME</small>${nx[1]?'vs':'@'} ${esc(tname(sp,nx[0]))} · ${fmtT(nx[2])}</div></div>`:''}
  </div>`;
+ const nowCard=pl.now?`<div class="card"><h3><span class="livet">LIVE</span> ${esc(pl.now.e.detail)}</h3><div style="font-weight:800;font-size:16px">${esc(nowTxt(pl))}</div><p class="note">${pl.now.e.a} ${pl.now.e.as}, ${pl.now.e.h} ${pl.now.e.hs}. This game joins the log below when it's final.</p></div>`:'';
  if(!pl.s){d.innerHTML=head+`<div class="wrap"><div class="card"><h3>No stats yet</h3><p style="margin:0;color:var(--dim)">${esc(pl.n)} hasn't recorded ${sp==='NFL'?'offensive or defensive stats':'minutes'} this season, so there's nothing to chart yet.</p></div></div>`;d.classList.add('open');return}
  const stats=Object.keys(pl.s);const k=stats.includes(st.sel[1])?st.sel[1]:(PROPS[sp].find(p=>p.p===pl)||{k:stats[0]}).k;
  let pr=PROPS[sp].find(p=>p.p===pl&&p.k===k);
@@ -937,7 +941,7 @@ function renderDetail(){
  const atLine=pr.bk.filter(o=>books.has(o.b)&&o.line===line);
  const bl=atLine.length?atLine.reduce((m,o)=>o[side]>m[side]?o:m):null;
  const edge=bl?mp-impl(bl[side]):null;
- d.innerHTML=head+`<div class="wrap">
+ d.innerHTML=head+`<div class="wrap">${nowCard}
   <div class="card"><h3>Last 10 vs season average${sp==='NBA'?` · ${pl.m} min a game`:''}</h3><div class="avgs">${avgs}</div></div>
   <div class="card">
    <div class="row" id="pstat" style="margin-bottom:14px">${stats.map(s=>`<button class="pill" data-v="${s}" aria-pressed="${s===k}">${esc(STAT[sp][s])}</button>`).join('')}</div>
@@ -965,9 +969,9 @@ function renderDetail(){
    ${bl?`<div class="edgebox" style="border-color:${edge>0?'var(--hit)':'var(--line)'};background:${edge>.03?'#0c3a2c':edge>0?'#11302a':'var(--bg2)'}">
     <div><div class="lbl">${edge>.04?'STRONG':edge>0?'LEAN':'NO EDGE'}</div><div style="font-weight:600;margin-top:4px">Model ${Math.round(mp*100)}% vs ${Math.round(impl(bl[side])*100)}% implied at ${bname(bl.b)} (${bl.t==='dfs'?"pick'em":fmtO(bl[side])})</div></div>
     <b style="color:${edge>0?'var(--hit)':'var(--miss)'}">${edge>0?'+':''}${(edge*100).toFixed(1)}%</b></div>`:`<div class="edgebox" style="border-color:var(--line);background:var(--bg2)"><div>Model gives ${Math.round(mp*100)}%. None of your books has this exact line${bb?`; the best one is ${pickLbl(k,side,bb.line)} at ${bname(bb.o.b)}`:''}.</div></div>`}
-   <p class="note">The model blends season hit rate, last 10 and the matchup rank. Prices are samples until live odds are connected.</p>
+   <p class="note">The model blends season hit rate, last 10 and the matchup rank. Prices not marked LIVE are samples.</p>
   </div>
-  <div class="card"><h3>Every book · sample prices</h3>
+  <div class="card"><h3>Every book · ${pr.live?'live':'sample'} prices</h3>
    <div class="scroll"><table><thead><tr><th>Book</th><th class="r">Line</th><th class="r">${isTD?'Yes':'Over'}</th><th class="r">${isTD?'No':'Under'}</th></tr></thead><tbody>
    ${TYPES.map(([t,nm])=>{const rows=pr.bk.filter(o=>o.t===t);if(!rows.length)return '';return `<tr><th colspan="4" style="padding-top:12px;color:var(--dim)">${nm}</th></tr>`+rows.map(o=>{const isB=bb&&bb.o===o;return `<tr class="${books.has(o.b)?'':'off'}"><td>${bname(o.b)}${t==='dfs'?'<span class="dfs">Pick\'em</span>':t==='pm'?'<span class="tag">Market</span>':''}</td><td class="r">${isTD?'—':o.line}</td><td class="r ${side==='over'&&isB?'best':''}">${t==='dfs'?'More':fmtO(o.over)}</td><td class="r ${side==='under'&&isB?'best':''}">${t==='dfs'?'Less':fmtO(o.under)}</td></tr>`}).join('')}).join('')}
    </tbody></table></div>
@@ -1056,8 +1060,168 @@ document.addEventListener('input',e=>{if(e.target.id==='stake'){st.stake=Math.ma
 let qt;$('q').addEventListener('input',e=>{st.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{if(DATA)renderView()},120)});
 addEventListener('claude:export',e=>{if(DATA)e.detail.setRows('#props',filtered().map(p=>{const b=best(p,st.side);return {Player:p.p.n,Team:p.p.t,Prop:`${st.side} ${b.line} ${STAT[p.p.sp][p.k]}`,'Best book':bname(b.o.b),Price:priceTxt(b),'Hit L10':Math.round(hits(p.p.s[p.k].slice(-10),b.line,st.side)/Math.min(10,p.p.s[p.k].length)*100)+'%',Matchup:p.matchup}}))});
 
+/* ---------- live layer: scores, box scores and DraftKings lines straight from ESPN's public feed ---------- */
+const ESPN='https://site.api.espn.com/apis/site/v2/sports/';
+const EPATH={NBA:'basketball/nba',NFL:'football/nfl'};
+const EABB={NBA:{},NFL:{WSH:'WAS',LAR:'LA'}};
+const EV={NBA:{},NFL:{}};       /* ESPN event id -> game */
+const dayAt={};                 /* scoreboard date -> last fetch */
+let checked=null,dataTag=null,pending=false,busy=false;
+const etDay=d=>new Date(d).toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+const clock=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const onNow=sp=>Object.values(EV[sp]).filter(e=>e.state==='in').sort((a,b)=>a.t<b.t?-1:1);
+const doneNow=sp=>Object.values(EV[sp]).filter(e=>e.state==='post'&&Date.now()-new Date(e.t)<30*36e5).sort((a,b)=>a.t<b.t?1:-1);
+const dayL=sp=>DATA[sp].label==='Today'?'today':DATA[sp].label;
+const getJ=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
+const eOdds=x=>{x=x&&x.close&&x.close.odds;return x==null?null:/^even$/i.test(x)?100:Number.isFinite(+x)?+x:null};
+const eLine=x=>{x=x&&x.close&&x.close.line;const n=x==null?NaN:/^pk$/i.test(x)?0:parseFloat(String(x).replace(/^[ou]/i,''));return Number.isFinite(n)?n:null};
+function readEvent(sp,e){
+ const c=e.competitions[0],s=(c.status||e.status),side=w=>c.competitors.find(x=>x.homeAway===w),ab=x=>EABB[sp][x.team.abbreviation]||x.team.abbreviation;
+ const A=side('away'),H=side('home');const o=(c.odds||[]).find(x=>x&&x.provider&&/draft/i.test(x.provider.name||''));
+ const g={id:e.id,a:ab(A),h:ab(H),t:new Date(e.date).toISOString().slice(0,19)+'Z',day:etDay(e.date),wk:e.week&&e.week.number,type:e.season&&e.season.type,state:s.type.state,final:!!s.type.completed,detail:s.type.shortDetail||'',as:+A.score||0,hs:+H.score||0};
+ if(g.state==='pre'&&new Date(g.t)<=Date.now()&&/SCHEDULED/.test(s.type.name||'')){g.state='in';g.detail='Starting now'}
+ if(o&&g.state==='pre'){
+  const b={},M=o.moneyline||{},P=o.pointSpread||{},T=o.total||{};
+  const am=eOdds(M.away),hm=eOdds(M.home);if(am!=null&&hm!=null)b.ml=[am,hm];
+  const hl=eLine(P.home),ap=eOdds(P.away),hp=eOdds(P.home);if(hl!=null&&ap!=null&&hp!=null)b.sp=[hl,ap,hp];
+  const tl=eLine(T.over),op=eOdds(T.over),up=eOdds(T.under);if(tl!=null&&op!=null&&up!=null)b.tot=[tl,op,up];
+  if(Object.keys(b).length)g.dk=b;
+ }
+ return g;
+}
+async function pullScores(sp){
+ const now=Date.now(),today=etDay(now),yday=etDay(now-864e5);
+ const days=[...new Set([today,yday,...DATA[sp].games.filter(g=>!g[3]).map(g=>g[2].slice(0,10))])];
+ await Promise.all(days.map(async d=>{
+  const k=sp+d,live=onNow(sp).some(e=>e.day===d);
+  if(d!==today&&!live&&now-(dayAt[k]||0)<15*6e4)return;
+  const j=await getJ(ESPN+EPATH[sp]+'/scoreboard?limit=100&dates='+d.replace(/-/g,''));
+  for(const e of j.events||[]){try{const g=readEvent(sp,e);if(EV[sp][e.id]&&EV[sp][e.id].box)g.box=EV[sp][e.id].box;EV[sp][e.id]=g}catch(_){}}
+  dayAt[k]=now;
+ }));
+}
+const nameKey=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\b(jr|sr|ii|iii|iv)\b/g,' ').replace(/\s+/g,' ').trim();
+/* a box score as {player: stat line}, using the same stat keys as the game logs */
+function readBox(sp,j){
+ const out={};
+ for(const T of (j.boxscore&&j.boxscore.players)||[]){
+  const tm=EABB[sp][T.team.abbreviation]||T.team.abbreviation;const raw={};
+  for(const S of T.statistics||[])for(const A of S.athletes||[]){
+   if(A.didNotPlay||!A.stats||!A.stats.length)continue;
+   const id=sp==='NBA'?A.athlete.id:tm+'|'+nameKey(A.athlete.displayName||'');const r=raw[id]=raw[id]||{};
+   (S.keys||[]).forEach((k,i)=>{r[(S.name?S.name+'.':'')+k]=A.stats[i]});
+  }
+  for(const [id,r] of Object.entries(raw)){
+   const n=(k,i=0)=>parseFloat(String(r[k]??'0').split(/[-/]/)[i])||0;
+   if(sp==='NBA'){
+    const f=k=>{const x=Object.keys(r).find(y=>y===k||y.endsWith('.'+k));return x?n(x):0};
+    if(!f('minutes'))continue;
+    const p=f('points'),b=f('rebounds'),a=f('assists');
+    out[id]={pts:p,reb:b,ast:a,'3pm':f('threePointFieldGoalsMade-threePointFieldGoalsAttempted'),pra:p+b+a,pr:p+b,pa:p+a,ra:b+a,stl:f('steals'),blk:f('blocks'),min:f('minutes')};
+   }else out[id]={passyds:n('passing.passingYards'),passtd:n('passing.passingTouchdowns'),comp:n('passing.completions/passingAttempts'),att:n('passing.completions/passingAttempts',1),int:n('passing.interceptions'),rushyds:n('rushing.rushingYards'),carries:n('rushing.rushingAttempts'),rec:n('receiving.receptions'),recyds:n('receiving.receivingYards'),tgt:n('receiving.receivingTargets'),rushrec:n('rushing.rushingYards')+n('receiving.receivingYards'),td:n('rushing.rushingTouchdowns')+n('receiving.receivingTouchdowns'),tkl:n('defensive.totalTackles'),sacks:n('defensive.sacks')};
+  }
+ }
+ return out;
+}
+const boxId=p=>p.sp==='NBA'?p.i:p.t+'|'+nameKey(p.n);
+const inLogs=(sp,e)=>DATA[sp].players.some(p=>p.s&&(p.t===e.a||p.t===e.h)&&(sp==='NBA'?p.d.includes(e.day.slice(5)):p.w.includes(e.wk)&&p.o[p.w.indexOf(e.wk)]===(p.t===e.a?e.h:e.a)));
+async function pullBoxes(sp){
+ const want=Object.values(EV[sp]).filter(e=>e.type===2&&(e.final?!e.box||!e.box.final:e.state==='in'&&sp===st.sport)&&!(e.final&&inLogs(sp,e)));
+ for(let i=0;i<want.length;i+=4)await Promise.all(want.slice(i,i+4).map(async e=>{
+  const ck='scan.box.'+e.id;
+  try{
+   const c=e.final&&localStorage.getItem(ck);
+   if(c){e.box={final:true,p:JSON.parse(c)};return}
+  }catch(_){}
+  try{
+   const p=readBox(sp,await getJ(ESPN+EPATH[sp]+'/summary?event='+e.id));
+   if(!Object.keys(p).length)return;
+   e.box={final:e.final,p};
+   if(e.final)try{for(const k of Object.keys(localStorage))if(k.startsWith('scan.box.')&&!EV.NBA[k.slice(9)]&&!EV.NFL[k.slice(9)])localStorage.removeItem(k);localStorage.setItem(ck,JSON.stringify(p))}catch(_){}
+  }catch(_){}
+ }));
+}
+/* fold the feed into DATA and LIVE; safe to run again on the same data */
+function applyLive(){
+ LIVE=LIVE||{};LIVE.games=LIVE.games||{};
+ for(const sp of ['NBA','NFL']){
+  const S=DATA[sp];for(const p of S.players)p.now=null;
+  for(const g of S.games)if(!g[3]&&Object.values(EV[sp]).some(e=>e.a===g[0]&&e.h===g[1]&&e.day===g[2].slice(0,10)&&e.state!=='pre'))g[3]=true;
+  for(const e of Object.values(EV[sp])){
+   if(e.dk){
+    const L=LIVE.games[sp]=LIVE.games[sp]||[];let x=L.find(y=>y.a===e.a&&y.h===e.h&&y.t.slice(0,10)===e.t.slice(0,10));
+    if(!x)L.push(x={a:e.a,h:e.h,t:e.t,books:{}});x.books.DK=e.dk;
+   }
+   if(!e.box||e.type!==2)continue;
+   const add=e.final&&!inLogs(sp,e);
+   for(const p of S.players){
+    if(p.t!==e.a&&p.t!==e.h)continue;
+    p.sp=sp;const b=e.box.p[boxId(p)];if(!b)continue;
+    if(e.state==='in')p.now={e,b};
+    if(add&&p.s){
+     const stats=Object.keys(p.s);
+     if(sp==='NFL'&&!stats.some(k=>b[k]))continue;
+     p.o.push(p.t===e.a?e.h:e.a);if(sp==='NBA')p.d.push(e.day.slice(5));else p.w.push(e.wk);
+     for(const k of stats)p.s[k].push(b[k]);
+    }
+   }
+   if(add){
+    for(const [t,o,f,g,h] of [[e.a,e.h,e.as,e.hs,0],[e.h,e.a,e.hs,e.as,1]]){const T=S.tg[t]=S.tg[t]||[];if(!T.slice(-2).some(x=>x[0]===o&&x[1]===f&&x[2]===g))T.push([o,f,g,h])}
+    if(sp==='NBA'&&e.day>S.asof)S.asof=e.day;
+   }
+  }
+ }
+}
+async function refresh(){
+ if(busy||!DATA)return;busy=true;
+ try{
+  try{
+   const r=await fetch('data.json',{cache:'no-cache'});const tag=r.headers.get('ETag')||r.headers.get('Last-Modified');
+   if(r.ok&&(!tag||tag!==dataTag)){DATA=await r.json();dataTag=tag}
+  }catch(_){}
+  try{const r=await fetch('odds.json',{cache:'no-cache'});if(r.ok)LIVE=await r.json()}catch(_){}
+  const got=await Promise.allSettled(['NBA','NFL'].map(async sp=>{await pullScores(sp);await pullBoxes(sp)}));
+  if(got.some(x=>x.status==='fulfilled'))checked=Date.now();
+  applyLive();build();bookVer++;pending=true;paint();
+ }finally{busy=false}
+}
+/* redraw without stealing the keyboard, closing a sheet or losing your place */
+function paint(){
+ if(!pending||!DATA)return;
+ if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')||$('sheet').classList.contains('open'))return;
+ pending=false;
+ const keep=['main','detail','strip','games','stats','pstat'].map(id=>[id,$(id)?.scrollTop,$(id)?.scrollLeft]);
+ const wins=scrollY;
+ renderTop();if(!['parlay','slip'].includes(st.view)||st.q)renderView();if(st.sel)renderDetail();
+ for(const [id,y,x] of keep){const el=$(id);if(el){el.scrollTop=y||0;el.scrollLeft=x||0}}
+ if(scrollY!==wins)scrollTo(0,wins);
+}
+let lastTick=0;
+function tick(){
+ if(document.hidden)return;
+ const wait=onNow('NBA').length||onNow('NFL').length?2:5;
+ if(Date.now()-lastTick>=wait*6e4-2e3){lastTick=Date.now();refresh()}else paint();
+}
+function liveRows(sp){
+ const L=onNow(sp),F=doneNow(sp);if(!L.length&&!F.length)return '';
+ const k=sp==='NBA'?'pts':null;
+ const row=e=>{
+  let top='';
+  if(e.state==='in'&&e.box){
+   const ps=DATA[sp].players.filter(p=>p.now&&p.now.e.id===e.id);const sc=p=>k?p.now.b.pts:p.now.b.passyds/3+p.now.b.rushyds+p.now.b.recyds+p.now.b.td*25;
+   top=ps.sort((a,b)=>sc(b)-sc(a)).slice(0,3).map(p=>`<button class="hrow" data-player="${p.key}"><span class="av" style="--tc:${tc(sp,p.t)}">${esc(initials(p.n))}</span><div>${esc(p.n)}<small>${esc(nowTxt(p))}</small></div><b>›</b></button>`).join('');
+  }
+  const w=e.as>e.hs;
+  return `<div class="gcard"><div class="ghead"><div class="gtime">${e.state==='in'?'<span class="livet">LIVE</span>':''}<span style="display:block;margin-top:4px">${esc(e.detail)}</span></div><div class="gteams"><div><span>${esc(tname(sp,e.a))}</span><b style="${e.final&&!w?'color:var(--dim)':''}">${e.as}</b></div><div><span>${esc(tname(sp,e.h))}</span><b style="${e.final&&w?'color:var(--dim)':''}">${e.hs}</b></div></div></div>${top?`<div style="padding:0 14px 10px">${top}</div>`:'<div style="height:8px"></div>'}</div>`};
+ return (L.length?`<div class="sect"><span class="dot"></span>In progress · ${L.length}</div><div class="glist">${L.map(row).join('')}</div>`:'')+(F.length?`<div class="sect"><span class="dot"></span>Final · ${F.length}</div><div class="glist">${F.map(row).join('')}</div>`:'');
+}
+function nowTxt(p){
+ const b=p.now.b;if(p.sp==='NBA')return `${b.pts} pts · ${b.reb} reb · ${b.ast} ast · ${b['3pm']} threes`;
+ return [b.att?`${b.comp}/${b.att}, ${b.passyds} pass yds, ${b.passtd} TD`:'',b.carries?`${b.carries} car, ${b.rushyds} yds`:'',b.tgt||b.rec?`${b.rec} rec, ${b.recyds} yds`:'',b.td?`${b.td} TD`:'',b.tkl?`${b.tkl} tackles`:'',b.sacks?`${b.sacks} sacks`:''].filter(Boolean).join(' · ')||'No stats yet';
+}
+
 async function load(){
- const res=await fetch('data.json');const total=+res.headers.get('Content-Length')||0;
+ const res=await fetch('data.json',{cache:'no-cache'});dataTag=res.headers.get('ETag')||res.headers.get('Last-Modified');const total=+res.headers.get('Content-Length')||0;
  const rd=res.body.getReader();const parts=[];let got=0;
  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('prog').style.width=(total?Math.min(100,got/total*100):Math.min(95,got/9.5e3))+'%';$('progt').textContent=Math.round(got/1024)+' KB'}
  DATA=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
@@ -1069,6 +1233,7 @@ function start(data){
  load().then(()=>{
   const h=location.hash.slice(1);if(h&&PL[h]){st.sport=PL[h].sp;st.sel=[h,null]}else{const m=h.match(/^(?:(nba|nfl)-)?(home|props|games|best|parlay|slip|teams|saved)$/);if(m){if(m[1])st.sport=m[1].toUpperCase();st.view=m[2]}}
   $('q').value=st.q||'';render();
+  tick();setInterval(tick,3e4);document.addEventListener('visibilitychange',tick);
  }).catch(()=>{$('view').innerHTML=`<div class="empty">Couldn't load the player data. Reopen the page to try again.</div>`});
 }
 if('serviceWorker' in navigator&&!window.claude){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}

@@ -1,0 +1,201 @@
+"""Merge prediction market prices into site/odds.json. No key or quota needed.
+
+Polymarket: moneyline, spread, total and NBA player props.
+Kalshi: moneyline.
+Only games that haven't started are priced, because the app's model is pregame.
+"""
+import datetime, json, re, sys, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from zoneinfo import ZoneInfo
+
+from fetch_odds import norm
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'site/odds.json'
+DATA = sys.argv[2] if len(sys.argv) > 2 else 'site/data.json'
+GAMMA = 'https://gamma-api.polymarket.com'
+KALSHI = 'https://external-api.kalshi.com/trade-api/v2'
+PM_TAG = {'NBA': 745, 'NFL': 450}
+KAL_SERIES = {'NBA': 'KXNBAGAME', 'NFL': 'KXNFLGAME'}
+# Kalshi's team codes where they differ from ours
+KAL_CODE = {'NBA': {'NY': 'NYK', 'GS': 'GSW', 'SA': 'SAS', 'NO': 'NOP', 'UTAH': 'UTA', 'WSH': 'WAS'}, 'NFL': {'JAX': 'JAC'}}
+PM_PROPS = {'points': 'pts', 'rebounds': 'reb', 'assists': 'ast', 'threes': '3pm', 'steals': 'stl', 'blocks': 'blk'}
+WINDOW = {'NBA': datetime.timedelta(hours=36), 'NFL': datetime.timedelta(days=8)}
+MAX_SPREAD = 0.10       # skip markets nobody is really quoting
+MAX_OFF = 0.20          # a main line trades near even money; skip far-off alternate lines
+ISO = '%Y-%m-%dT%H:%M:%SZ'
+
+
+def get(url, **params):
+    if params:
+        url += '?' + urllib.parse.urlencode(params, doseq=True)
+    req = urllib.request.Request(url, headers={'User-Agent': 'scantography-odds/1.0', 'Accept': 'application/json'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def american(p):
+    return -round(p / (1 - p) * 100) if p >= .5 else round((1 - p) / p * 100)
+
+
+def quote(m):
+    """American prices to buy each outcome now, plus the midpoint, or None if the market is too thin."""
+    bid, ask = m.get('bestBid'), m.get('bestAsk')
+    if not bid or not ask or not 0 < bid < ask < 1 or ask - bid > MAX_SPREAD:
+        return None
+    return american(ask), american(1 - bid), (bid + ask) / 2
+
+
+def nickname_map(data, sp):
+    """Markets use nicknames ("Lakers"); our NBA names include the city."""
+    names = [(norm(name), ab) for ab, (name, _color) in data[sp]['teams'].items()]
+    def find(nick):
+        n = norm(nick)
+        return next((ab for name, ab in names if name == n or name.endswith(' ' + n)), None)
+    return find
+
+
+def polymarket_game(ev, a, h, find):
+    book, props = {}, {}
+    best = {}      # how far from even money the chosen line is
+    for m in ev.get('markets', []):
+        kind = m.get('sportsMarketType')
+        q = quote(m)
+        if not q or m.get('closed') or not m.get('acceptingOrders', True):
+            continue
+        first, second, mid = q
+        outs = json.loads(m['outcomes'])
+        off = abs(mid - .5)
+        if kind == 'moneyline':
+            t0 = find(outs[0])
+            if {t0, find(outs[1])} == {a, h}:
+                book['ml'] = [first, second] if t0 == a else [second, first]
+        elif kind == 'spreads' and m.get('line') is not None:
+            t0 = find(outs[0])
+            if t0 in (a, h) and off < best.get('sp', MAX_OFF):
+                best['sp'] = off
+                book['sp'] = [m['line'], second, first] if t0 == h else [-m['line'], first, second]
+        elif kind == 'totals' and m.get('line') is not None and outs[0] == 'Over':
+            if off < best.get('tot', MAX_OFF):
+                best['tot'] = off
+                book['tot'] = [m['line'], first, second]
+        elif kind in PM_PROPS and m.get('line') is not None and ':' in m['question']:
+            key = (norm(m['question'].split(':')[0]), PM_PROPS[kind])
+            if off < best.get(key, MAX_OFF):
+                best[key] = off
+                props[key] = [m['line'], first, second]
+    return book, props
+
+
+def polymarket(sp, find, now, add_book, add_prop):
+    listing = get(GAMMA + '/markets', limit=100, closed='false', sports_market_types='moneyline', tag_id=PM_TAG[sp],
+                  order='gameStartTime', ascending='true')
+    todo = []
+    for m in listing:
+        if not m.get('gameStartTime'):
+            continue
+        t = datetime.datetime.fromisoformat(m['gameStartTime'])
+        outs = json.loads(m['outcomes'])
+        a, h = find(outs[0]), find(outs[1])
+        if a and h and now < t < now + WINDOW[sp]:
+            todo.append((m['slug'], a, h, t))
+
+    def one(x):
+        try:
+            return x, get(GAMMA + '/events', slug=x[0])
+        except Exception as e:
+            print('polymarket', x[0], 'failed:', e)
+            return x, []
+    games = lines = 0
+    with ThreadPoolExecutor(3) as ex:
+        for (slug, a, h, t), evs in ex.map(one, todo):
+            for ev in evs:
+                book, props = polymarket_game(ev, a, h, find)
+                if book:
+                    add_book(sp, a, h, t, 'PM', book)
+                    games += 1
+                for (who, stat), v in props.items():
+                    add_prop(sp, who, stat, t, 'PM', v)
+                    lines += 1
+    print(f'Polymarket {sp}: {games} games, {lines} player props')
+
+
+def kalshi(sp, data, now, add_book):
+    markets, cursor = [], ''
+    for _ in range(5):
+        d = get(KALSHI + '/markets', series_ticker=KAL_SERIES[sp], status='open', limit=1000, cursor=cursor)
+        markets += d.get('markets') or []
+        cursor = d.get('cursor')
+        if not cursor:
+            break
+    price = {}
+    for m in markets:
+        ask = m.get('yes_ask_dollars')
+        ask = float(ask) if ask is not None else (m.get('yes_ask') or 0) / 100
+        if 0 < ask < 1:
+            price[m['ticker']] = ask
+    n = 0
+    code = lambda t: KAL_CODE[sp].get(t, t)
+    for a, h, et, done in data[sp]['games']:
+        t = datetime.datetime.fromisoformat(et).replace(tzinfo=ZoneInfo('America/New_York'))
+        if t <= now:
+            continue
+        ev = f"{KAL_SERIES[sp]}-{t.strftime('%y%b%d').upper()}{code(a)}{code(h)}"
+        pa, ph = price.get(f'{ev}-{code(a)}'), price.get(f'{ev}-{code(h)}')
+        if pa and ph and pa + ph < 1 + MAX_SPREAD:
+            add_book(sp, a, h, t.astimezone(datetime.timezone.utc), 'KAL', {'ml': [american(pa), american(ph)]})
+            n += 1
+    print(f'Kalshi {sp}: {len(markets)} markets, {n} games matched')
+
+
+def main():
+    data = json.load(open(DATA))
+    try:
+        out = json.load(open(OUT))
+    except (OSError, ValueError):
+        out = {}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    stamp = now.strftime(ISO)
+    # sportsbook prices stay until the game starts; market prices are replaced on every run
+    games = {}
+    for sp in ('NBA', 'NFL'):
+        for g in (out.get('games') or {}).get(sp, []):
+            g['books'] = {b: v for b, v in g['books'].items() if b not in ('PM', 'KAL')}
+            if g['t'] > stamp and g['books']:
+                games[(sp, g['a'], g['h'], g['t'][:10])] = g
+    props = {}
+    for k, v in (out.get('props') or {}).items():
+        v['b'] = {b: x for b, x in v['b'].items() if b not in ('PM', 'KAL')}
+        if v.get('t', '') > stamp and v['b']:
+            props[k] = v
+
+    def add_book(sp, a, h, t, code, book):
+        t = t.astimezone(datetime.timezone.utc).strftime(ISO)
+        games.setdefault((sp, a, h, t[:10]), {'a': a, 'h': h, 't': t, 'books': {}})['books'][code] = book
+
+    def add_prop(sp, who, stat, t, code, v):
+        t = t.astimezone(datetime.timezone.utc).strftime(ISO)
+        # a player can be priced for two games in the window; keep the sooner one
+        ent = props.setdefault(f'{sp}|{who}|{stat}', {'t': t, 'b': {}})
+        if t <= ent['t'] or not ent['b']:
+            ent['t'] = t
+            ent['b'][code] = v
+
+    ok = False
+    for sp in ('NBA', 'NFL'):
+        for name, run in (('Polymarket', lambda: polymarket(sp, nickname_map(data, sp), now, add_book, add_prop)),
+                          ('Kalshi', lambda: kalshi(sp, data, now, add_book))):
+            try:
+                run()
+                ok = True
+            except (urllib.error.URLError, OSError, ValueError, KeyError) as e:
+                print(name, sp, 'failed:', e)
+    out['games'] = {sp: [g for (s, *_), g in sorted(games.items(), key=lambda kv: kv[1]['t']) if s == sp] for sp in ('NBA', 'NFL')}
+    out['props'] = props
+    if ok:
+        out['markets'] = stamp
+    json.dump(out, open(OUT, 'w'), separators=(',', ':'))
+    print('wrote', OUT, len(props), 'props')
+
+
+if __name__ == '__main__':
+    main()

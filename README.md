@@ -4,12 +4,18 @@ NFL and NBA betting research: every team and roster, player props with hit rates
 a games board, best plays, a parlay builder and a slip checker, across sportsbooks,
 prediction markets and pick'em apps.
 
-- `site/` is the app (plain HTML, no build step). It reads `data.json` (stats) and `odds.json` (live odds).
-- `scripts/build_data.py` builds `data.json` from public nflverse and sportsdataverse data.
-- `scripts/fetch_odds.py` builds `odds.json` from The Odds API, paced to the plan's monthly credits.
-- `.github/workflows/update.yml` runs both on a schedule and publishes the site to GitHub Pages.
+- `site/` is the app (plain HTML, no build step). It reads `data.json` (stats) and `odds.json` (prices).
+  While it's open it also reads scores, box scores and DraftKings game lines from ESPN's public feed:
+  every 2 minutes during games, every 5 otherwise. That feed is unofficial and could change.
+- `scripts/build_data.py` builds `data.json` from public nflverse and sportsdataverse data. Those sources publish about once a day.
+- `scripts/fetch_markets.py` adds Polymarket and Kalshi prices to `odds.json`. No key needed.
+- `scripts/fetch_odds.py` adds sportsbook odds from The Odds API, only when a pull is due, paced to the plan's monthly credits.
+- `.github/workflows/update.yml` runs all three about every 10 minutes and publishes the site to GitHub Pages.
+  GitHub can start scheduled runs late, and turns the schedule off after 60 days without repository activity
+  (turn it back on in the Actions tab).
 
 ## Settings
 
-- Secret `ODDS_API_KEY`: your key from the-odds-api.com. Without it the app shows sample prices.
+- Secret `ODDS_API_KEY`: your key from the-odds-api.com. Without it, sportsbook prices other than DraftKings game lines are samples.
 - Variable `ODDS_PAID` = `1` once you're on a paid plan: pulls every prop market and adds Caesars and Fanatics.
+- Variable `ODDS_RUNS_PER_DAY`: how many times a day to pull sportsbook odds. Defaults to 1, or 144 when `ODDS_PAID` is `1`.

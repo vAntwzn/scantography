@@ -2,8 +2,8 @@ name: Update stats and odds
 
 on:
   schedule:
-    - cron: "0 11 * * *"   # 6 AM Eastern: fresh stats and the day's slate
-    - cron: "0 21 * * *"   # 4 PM Eastern: stats again plus live odds before games
+    # Every 10 minutes, off the top of the hour. GitHub may start these late or skip some when it's busy.
+    - cron: "3-59/10 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,6 +17,9 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,21 +29,20 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build player and team data
-        run: python scripts/build_data.py site/data.json
-      - name: Pull live odds
-        # The morning run skips odds so the free plan's monthly credits last.
-        if: github.event.schedule != '0 11 * * *'
+        # If a stats source is down, publish the last good data instead of failing.
+        run: python scripts/build_data.py /tmp/data.json && mv /tmp/data.json site/data.json || curl -fsSL "$SITE/data.json" -o site/data.json
+      - name: Start from the last published odds
+        run: curl -fsSL "$SITE/odds.json" -o site/odds.json || echo '{}' > site/odds.json
+      - name: Pull sportsbook odds when due
+        continue-on-error: true
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           ODDS_PAID: ${{ vars.ODDS_PAID }}
-          RUNS_PER_DAY: "1"
-          PREV_ODDS_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/odds.json
+          ODDS_RUNS_PER_DAY: ${{ vars.ODDS_RUNS_PER_DAY }}
         run: python scripts/fetch_odds.py site/odds.json site/data.json
-      - name: Keep the last odds if this run didn't pull any
-        run: |
-          if [ ! -f site/odds.json ]; then
-            curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/odds.json" -o site/odds.json || echo '{}' > site/odds.json
-          fi
+      - name: Pull prediction market prices
+        continue-on-error: true
+        run: python scripts/fetch_markets.py site/odds.json site/data.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
