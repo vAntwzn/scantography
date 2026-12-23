@@ -383,6 +383,7 @@ tr.off td{opacity:.38}
 .msg .leg{margin-top:0}.leg .lp small{text-align:right;font:700 11px Inter,sans-serif;color:inherit}.leg .lp{text-align:right;flex:none}.leg .av{font-size:11px}
 .sleg .leg{border-radius:14px 14px 0 0}.sleg .leg:last-child{border-radius:14px}.fix{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:4px 10px;font-size:12px;color:var(--faint);background:#0b1d2a}.fix span{flex:1}.fix.warn{border-color:var(--warn);color:var(--warn);font-weight:700}.fix button{min-width:38px;min-height:38px;border-radius:10px;border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:13px;padding:0 10px}.fix b{min-width:36px;text-align:center;color:var(--ink);font-size:14px}
 .askbar{position:sticky;bottom:-24px;z-index:3;display:flex;align-items:flex-end;gap:8px;margin-top:16px;padding:7px;border-radius:20px;border:2px solid #2a6fd6;background:#06131d;box-shadow:0 -10px 30px #03101acc}.askbar:focus-within{border-color:var(--cy)}.askbar textarea{flex:1;min-width:0;resize:none;background:none;border:0;outline:none;color:var(--ink);font:500 16px/1.4 Inter,sans-serif;padding:11px 4px;max-height:140px}.askbar .send{width:44px;height:44px;flex:none;border-radius:14px;background:linear-gradient(135deg,var(--cy),var(--cy2));color:#03141f;font-size:20px;font-weight:800}.askbar .iconbtn{flex:none}
+#peers{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}#peers h3,#peers p{margin:0}#peers .seg{justify-self:start;max-width:100%}#peers>.pill{justify-self:start;color:var(--ink)}.peers{display:grid;grid-template-columns:minmax(0,1fr)}.peer{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 0;border-top:1px solid var(--line);text-align:left;color:var(--ink)}.peer:first-child{border-top:0}.peer>div{flex:1;min-width:0}.peer small{display:block;color:var(--dim);font-size:12px}.peer .av{width:36px;height:36px;font-size:11px;flex:none}.peer .pv{font:800 17px Sora,sans-serif;flex:none}.peer .pm{flex:none;min-width:52px;text-align:right;font-size:12px}.peer .x{width:36px;height:36px;flex:none;color:var(--dim)}.peer .dots{margin-top:4px}.peer.me b{color:var(--cy)}#peerq{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:16px;padding:0 14px}
 #pchat{display:grid;gap:14px}#pchathi{display:grid;gap:12px}#pchathi[hidden]{display:none}#pchathi .note{margin:0}.pchatc{min-width:0}.pchatc .askbar{position:static;box-shadow:none;margin-top:14px}.pchatc .msg{scroll-margin-top:16px}
 @media (max-width:1099px){.askbar{bottom:-16px}.nav button{font-size:10.5px}.ask{padding-left:14px;gap:6px}.ask button{width:46px;height:46px}.ask input{min-width:0;font-size:16px}}
 .cam{transition-duration:.8s}
@@ -917,7 +918,8 @@ function teamsIn(raw){
 const statNorm=t=>' '+t.toLowerCase().replace(/[−–—]/g,'-').replace(/3[\s-]*(?:pt|pts|pointers?|points?)\b(?:\s*(?:field goals?|fg))?(?:\s*made)?|\bthrees?\b(?:\s*made)?|\b3[- ]?pm\b/g,' 3pm ').replace(/\bpoints?\b|\bpts?\b/g,'pts').replace(/\brebounds?\b|\brebs?\b/g,'reb').replace(/\bassists?\b|\basts?\b/g,'ast').replace(/\s*(?:&|\band\b)\s*(?=(?:pts|reb|ast)\b)/g,'+').replace(/\b(pts|reb),\s*(?=(?:reb|ast)\b)/g,'$1+').replace(/\brecs?\b(?!\s*(?:yds|yards|\.))/g,'reception').replace(/\btds?\b/g,'touchdown').replace(/\byds?\b|\byards?\b/g,'yds').replace(/\brec\.\s*/g,'rec ')+' ';
 const NOSTAT=/longest|double.?double|triple.?double|first (?:basket|touchdown|field)|1st (?:half|quarter)|first (?:half|quarter)|\b[1-4]q\b|\bq[1-4]\b|\b[12]h\b|fantasy|turnover|free throw|kicking|field goals? made/;
 function statIn(t,sp){for(const [re,k] of [[/pts\+reb\+ast|\bpra\b/,'pra'],[/pts\s*\+\s*reb/,'pr'],[/pts\s*\+\s*ast/,'pa'],[/reb\s*\+\s*ast/,'ra']])if(sp==='NBA'&&re.test(t.replace(/\s*\+\s*/g,'+')))return k;for(const [re,k] of KW[sp])if(re.test(t))return k;return null}
-const sideIn=t=>/\b(?:under|less|lower|fewer)\b|[↓▼]|\bu\s?\d/i.test(t)?'under':/\b(?:over|more|higher|atleast|at least)\b|[↑▲]|\bo\s?\d|\d\s?\+(?!\s*\d{3})/i.test(t)?'over':null;
+const BOTH=/\bover (?:or|and) under\b|\bunder or over\b|\bover ?\/ ?under\b|\bo\/u\b/i;
+const sideIn=t0=>{const t=t0.replace(/\bover (?:or|and) under\b|\bunder or over\b|\bover ?\/ ?under\b|\bo\/u\b/gi,' ');return /\b(?:under|less|lower|fewer)\b|[↓▼]|\bu\s?\d/i.test(t)?'under':/\b(?:over|more|higher|atleast|at least)\b|[↑▲]|\bo\s?\d|\d\s?\+(?!\s*\d{3})/i.test(t)?'over':null};
 const oddsIn=t=>{const m=[...t.replace(/[−–—]/g,'-').matchAll(/(?:^|[\s(@])([+-]\d{3,4})(?![\d.])/g)].map(x=>+x[1]).filter(x=>Math.abs(x)>=100);return m.length?m[m.length-1]:null};
 /* the line in a piece of text; "25+" means over 24.5, and a decimal point lost by the photo reader is put back */
 function numIn(t,avg){
@@ -1004,6 +1006,7 @@ function propCard(L){
  const p=L.p,sp=p.sp,k=L.k,G=gradeProp(L),{pr,v}=G,a=p.s[k],l10=a.slice(-10),l5=a.slice(-5),S=DATA[sp],N=Object.keys(S.teams).length,nx=p.nx,nm=STAT[sp][k].toLowerCase(),up=mean(l5)-mean(a),big=Math.abs(up)/Math.max(.5,mean(a))>.08,r=[];
  r.push(li('Trend',`${L.side==='over'?'Over':'Under'} ${L.line} in ${hits(l10,L.line,L.side)} of the last ${l10.length} and ${hits(a,L.line,L.side)} of ${a.length} this season. Averaging ${mean(l5).toFixed(1)} over the last 5, ${mean(a).toFixed(1)} on the season${big?(up>0)===(L.side==='over')?', so recent form helps you':', so recent form is going against you':''}.`));
  if(nx){const g=(L.side==='over')===(pr.rank>N/2),far=pr.rank>N*.66||pr.rank<=N*.33;r.push(li('Matchup',`${nx[1]?'vs':'at'} ${tname(sp,nx[0])}, ${fmtT(nx[2])}. They allow the ${pr.rank>N/2?(N-pr.rank?ord(N-pr.rank+1)+'-':'')+'most':(pr.rank>1?ord(pr.rank)+'-':'')+'fewest'} ${nm} to ${posN(p.g)}, which is ${!far?'about average':g?'good for you':'tough for you'}.`));
+  if(!isOut(p.inj)){const PG=peerGames(sp,grp(p),k,nx[0],mean(a),p);if(PG.length>3)r.push(li('Others',`${hits(PG.map(x=>x.v),L.line,L.side)} of ${PG.length} games by similar ${gMany(grp(p))} against them hit this line${k==='td'?'':`, and ${PG.filter(x=>x.v>x.avg).length} went over that player's own average`}.`))}
   const h2=a.filter((x,i)=>p.o[i]===nx[0]);if(h2.length)r.push(li('Head to head',`${h2.join(', ')} against them this season.`))}
  else r.push(li('Matchup','No upcoming game on the board yet.'));
  if(p.inj)r.push(li('Injury',`${p.inj.s}. ${injTxt(p.inj)}.${isOut(p.inj)?' Most books void a prop if the player sits, but check your app\'s rules.':' Check again close to game time.'}`));
@@ -1094,6 +1097,7 @@ function answer(text,photo){
  const H=namesIn(raw,true),T=teamsIn(raw),bet=numIn(raw),stat=statIn(t,(H[0]?H[0].c[0]:CTX&&CTX.p||{sp:st.sport}).sp),side=sideIn(t),inj=/injur|hurt|\bout\b|playing|\bplay (?:tonight|today)|\bactive\b|status|questionable|doubtful|healthy/.test(low);
  const why=/^\s*why\b/.test(low);
  if(NOSTAT.test(t)&&H.length)return bub(`I only track full-game player stats, so I can't grade that market for ${esc(H[0].c[0].n)}. I can do points, rebounds, assists, yards, catches, touchdowns and so on.`);
+ const pa=peerAnswer(low,raw,H,bet,stat,side);if(pa)return pa;
  /* "how did he do against Boston": Boston is the team here, not a player */
  const vs=raw.match(/\b(?:against|vs\.?|versus)\s+(.+)$/i),vt=vs&&!bet&&!inj?teamsIn(vs[1]):null;
  if(vt){const h=namesIn(raw.slice(0,vs.index),true)[0],p=h?h.c.find(c=>c.sp===vt.sp)||h.c[0]:teamsIn(raw.slice(0,vs.index))?null:CHERE?PL[CHERE]:CTX&&CTX.p;if(p&&p.sp===vt.sp&&!namesIn(vs[1],false).length){if(!CTX||CTX.p!==p)CTX={p};return vsView(p,vt.t[0])}}
@@ -1107,9 +1111,9 @@ function answer(text,photo){
   if(L.bad)return bub(`<b>${esc(L.bad)}:</b> ${esc(L.why)}`);
   if(inj&&L.line==null&&!L.k){CTX={p:L.p};return injView(L.p)+two}
   if(L.line==null&&!L.k&&!L.side){CTX={p:L.p};return playerView(L.p)+two}
-  const g=[];if(!L.k)g.push('stat');fixLeg(L);if(L.q.includes('line'))g.push('line');if(L.q.includes('side'))g.push('side');CTX={...L};
+  const both=BOTH.test(raw)&&L.line!=null&&L.k;if(both){const o=gradeProp({...L,side:'over'}).mp;L.side=o>=.5?'over':'under'}const g=[];if(!L.k)g.push('stat');fixLeg(L);if(L.q.includes('line'))g.push('line');if(L.q.includes('side'))g.push('side');CTX={...L};
   const note=g.length?`You didn't say the ${g.map(x=>x==='side'?'side':x).join(' or ')}, so I looked at <b>${esc(legName(L))}</b>.`:'';
-  return (note?bub(note):'')+propCard(L)+two+chipsQ([`What about the ${L.side==='over'?'under':'over'}?`,...(L.k!=='td'?[`What about ${L.side} ${L.side==='over'?Math.max(.5,L.line-1):L.line+1}?`]:[])]);
+  return (both?bub(`Between the two, I'd look at the <b>${L.side}</b>.`):note?bub(note):'')+propCard(L)+two+chipsQ([`What about the ${L.side==='over'?'under':'over'}?`,...(L.k!=='td'?[`What about ${L.side} ${L.side==='over'?Math.max(.5,L.line-1):L.line+1}?`]:[])]);
  }
  if(CHERE){const a=pageAnswer(PL[CHERE],{low,raw,T,bet,stat,side,inj});if(a)return a}
  if(T&&!(/best|top/.test(low)&&!bet)){
@@ -1122,7 +1126,7 @@ function answer(text,photo){
  if(CTX&&CTX.p){
   if(inj)return injView(CTX.p);const o=oddsIn(raw);
   if(why)return bub(GLOSS[3][1]);
-  if(side||bet||stat||o!=null){const L={p:CTX.p,k:stat&&CTX.p.s[stat]?stat:CTX.k,side:side||CTX.side,line:bet?bet.line:stat&&stat!==CTX.k?null:CTX.line,odds:o};if(stat&&!CTX.p.s[stat])return bub(`I don't have ${esc((STAT[CTX.p.sp][stat]||stat).toLowerCase())} for ${esc(CTX.p.n)}.`);fixLeg(L);CTX={...L};return propCard(L)}
+  if(side||bet||stat||o!=null||BOTH.test(raw)){const L={p:CTX.p,k:stat&&CTX.p.s[stat]?stat:CTX.k,side:side||CTX.side,line:bet?bet.line:stat&&stat!==CTX.k?null:CTX.line,odds:o};if(stat&&!CTX.p.s[stat])return bub(`I don't have ${esc((STAT[CTX.p.sp][stat]||stat).toLowerCase())} for ${esc(CTX.p.n)}.`);fixLeg(L);let pre='';if(BOTH.test(raw)){L.side=gradeProp({...L,side:'over'}).mp>=.5?'over':'under';pre=bub(`Between the two, I'd look at the <b>${L.side}</b>.`)}CTX={...L};return pre+propCard(L)}
  }
  if(CTX&&CTX.team){const g=CTX.team.g,C=CTX.team;if(C.kind&&!T&&(side||bet)&&(C.kind==='tot'||bet&&!side)){const sg=raw.match(/(?:^|\s)([+-]\d{1,2}(?:\.5)?)(?![\d.])/),B={...C,odds:oddsIn(raw),side:side||C.side,line:sg?+sg[1]:bet?(C.kind==='sp'?Math.sign(C.line||1)*bet.line:bet.line):C.line};if(C.kind==='ml')B.kind='sp';CTX={team:B};return teamCard(B)}const B=teamBet(raw+' '+g[0]+' '+g[1]);if(B&&(B.kind||oddsIn(raw)!=null)){if(!B.kind)Object.assign(B,CTX.team,{odds:oddsIn(raw)});if(B.kind!=='tot'&&CTX.team.t)B.t=CTX.team.t;CTX={team:B};return teamCard(B)}}
  if(CHERE)return bub(`I'm not sure what you mean. Try a line, like “over ${onScreen?onScreen.line:20.5}”, a stat, “how does the matchup look?” or “is he playing?”`);
@@ -1150,8 +1154,71 @@ function showChat(jump,w=''){
 const askBar=(f,t,ph)=>`<form class="askbar" id="${f}"><button type="button" class="iconbtn" data-slipup="1" aria-label="Upload a slip photo">📷</button><textarea id="${t}" rows="1" placeholder="${esc(ph)}" aria-label="${esc(ph)}"></textarea><button class="send" type="submit" aria-label="Send">↑</button></form>`;
 function playerChat(p,k,side,line){
  onScreen={key:p.key,k,side,line};const n=p.n.split(' ').slice(1).join(' ')||p.n,has=chatOf(p.key).length;
- const q=[k==='td'?`Is ${side==='over'?'anytime TD':'no TD'} a good bet?`:`Is ${side} ${line} ${STAT[p.sp][k].toLowerCase()} a good bet?`,`Best bet for ${n}?`,...(p.nx?[`How did ${n} do against ${tname(p.sp,p.nx[0])}?`]:[]),`Is ${n} playing?`];
+ const q=[k==='td'?`Is ${side==='over'?'anytime TD':'no TD'} a good bet?`:`Is ${side} ${line} ${STAT[p.sp][k].toLowerCase()} a good bet?`,`Best bet for ${n}?`,...(p.nx?[`How did ${n} do against ${tname(p.sp,p.nx[0])}?`,`How do other ${gMany(grp(p))} do against them?`]:[]),`Is ${n} playing?`];
  return `<div class="card pchatc"><h3>Ask about ${esc(p.n)}</h3><div id="pchathi" ${has?'hidden':''}><p class="note">Ask about a line, the matchup, form or injuries. No need to type the name.</p>${chipsQ(q)}</div><div id="pchat" aria-live="polite">${chatOf(p.key).map(msgHTML).join('')}</div>${askBar('paskbar','paskin','Ask about '+n)}</div>`;
+}
+/* ---------- same position: how others do at the same line ---------- */
+const grp=p=>p.g==='DEF'?p.p:p.g,GN={G:'guard',F:'forward',C:'center',QB:'quarterback',RB:'running back',WR:'receiver',TE:'tight end',DB:'defensive back',LB:'linebacker',DL:'defensive lineman'};
+const gOne=g=>GN[g]||g,gMany=g=>g==='DL'?'defensive linemen':gOne(g)+'s';
+let peerPick={};try{peerPick=JSON.parse(localStorage.getItem('scan.peers')||'{}')||{}}catch(e){}
+const PV={tab:'opp',own:0,all:0,q:'',key:''};
+const dayN=l=>{if(l[0]==='W')return +l.slice(1);const [m,d]=l.split('-').map(Number);return (m<8?m+12:m)*40+d};
+/* every game players at this position had against one team. ref keeps it to players with a similar role: averages near this number, or a wider net when that finds too few */
+function peerGames(sp,g,k,opp,ref,skip,wide){
+ const lo=wide?.5:.65,hi=wide?2:1.5,out=[];for(const q of DATA[sp].players){if(q===skip||!q.s||!q.s[k]||grp(q)!==g||q.s[k].length<4)continue;q.sp=sp;const avg=mean(q.s[k]);if(ref&&(avg<ref*lo||avg>ref*hi))continue;
+  q.o.forEach((o,i)=>{if(o===opp)out.push({p:q,v:q.s[k][i],avg,l:sp==='NFL'?'W'+q.w[i]:q.d[i]})})}
+ if(ref&&!wide&&out.length<6)return peerGames(sp,g,k,opp,ref,skip,1);
+ return out.sort((a,b)=>dayN(b.l)-dayN(a.l)||b.avg-a.avg);
+}
+const peerSim=(p,k)=>{const a=mean(p.s[k]);return DATA[p.sp].players.filter(q=>q!==p&&q.s&&q.s[k]&&grp(q)===grp(p)&&q.s[k].length>=5&&q.nx&&!isOut(q.inj)).map(q=>{q.sp=p.sp;return [q,Math.abs(mean(q.s[k])-a)]}).sort((x,y)=>x[1]-y[1]).slice(0,4).map(x=>x[0])};
+const peersOf=(p,k)=>(peerPick[p.key]||peerSim(p,k).map(q=>q.key)).map(x=>PL[x]).filter(q=>q&&q.s&&q.s[k]);
+const ownLine=(q,k)=>{const pr=PROPS[q.sp].find(x=>x.p===q&&x.k===k&&x.live);return pr?[pr.line,1]:[projLine(q.s[k],k),0]};
+const lineTxt=(k,side,line)=>k==='td'?(side==='over'?'an anytime TD':'no TD'):`${side} ${line} ${STAT_L(k)}`,STAT_L=k=>(STAT.NBA[k]||STAT.NFL[k]||k).toLowerCase();
+const won=(v,line,side)=>v===line?null:side==='over'?v>line:v<line,mark=w=>w==null?'<b style="color:var(--dim)">Push</b>':`<b style="color:${w?'var(--hit)':'var(--miss)'}">${w?'✓ Hit':'✕ Miss'}</b>`;
+/* the plain-English count at the top */
+function peerSum(G,g,k,side,line,opp,sp){
+ const h=G.filter(x=>won(x.v,line,side)).length,a=G.filter(x=>x.v>x.avg).length,few=G.length<6;
+ return `<b>${h} of ${G.length}</b> games by similar ${gMany(g)} against ${esc(tname(sp,opp))} hit ${esc(lineTxt(k,side,line))}.${k==='td'?'':` In <b>${a} of ${G.length}</b>, the ${gOne(g)} went over their own season average.`}${few?' That is a small sample.':''}`;
+}
+const peerRows=(G,k,side,line)=>G.map(x=>`<button class="peer" data-peeropen="${x.p.key}"><span class="av" style="--tc:${tc(x.p.sp,x.p.t)}">${face(x.p)}</span><div><b>${esc(x.p.n)}</b><small>${esc(x.p.t)} · ${x.l} · averages ${x.avg.toFixed(1)}</small></div><span class="pv">${x.v}</span><span class="pm">${mark(won(x.v,line,side))}</span></button>`).join('');
+function peerCard(p,k,side,line){
+ if(PV.key!==p.key){Object.assign(PV,{key:p.key,q:'',all:0})}
+ const sp=p.sp,g=grp(p),opp=p.nx&&p.nx[0],tab=opp?PV.tab:'pick',nm=k==='td'?(side==='over'?'anytime TD':'no TD'):`${side} ${line} ${STAT_L(k)}`;let b;
+ if(tab==='opp'){
+  const G=peerGames(sp,g,k,opp,mean(p.s[k]),p),n=PV.all?G.length:6;
+  b=G.length?`<p>${peerSum(G,g,k,side,line,opp,sp)}</p><div class="peers">${peerRows(G.slice(0,n),k,side,line)}</div>${G.length>6?`<button class="pill" data-peer="all">${PV.all?'Show fewer':`Show all ${G.length}`}</button>`:''}<p class="note">Only ${gMany(g)} whose average is in the same range as ${esc(p.n)}'s, so bench players don't skew it. Newest first.</p>`:`<p>No similar ${gMany(g)} have played ${esc(tname(sp,opp))} yet this season.</p>`;
+ }else{
+  const L=[p,...peersOf(p,k)],row=q=>{const [ol,real]=PV.own&&q!==p?ownLine(q,k):[line,1],l10=q.s[k].slice(-10),h=hits(l10,ol,side),pc=h/l10.length;
+   return `<div class="peer ${q===p?'me':''}"><button class="av" style="--tc:${tc(sp,q.t)}" data-peeropen="${q.key}" aria-label="Open ${esc(q.n)}">${face(q)}</button><div><b>${esc(q.n)}</b>${injB(q)}<small>${PV.own&&k!=='td'?`Line ${ol}${real?'':' (estimate)'} · `:''}averages ${mean(q.s[k]).toFixed(1)}${q.nx?` · ${q.nx[1]?'vs':'at'} ${q.nx[0]}`:''}</small>${dots(l10,ol,side)}</div><span class="pv" style="color:${pc>=.6?'var(--hit)':pc>=.45?'var(--warn)':'var(--miss)'}">${h}/${l10.length}</span>${q===p?'<span class="x"></span>':`<button class="x" data-peerrm="${q.key}" aria-label="Remove ${esc(q.n)}">✕</button>`}</div>`};
+  b=`${k==='td'?'':`<div class="seg" role="group" aria-label="Which line"><button data-peer="same" aria-pressed="${!PV.own}">Same line (${line})</button><button data-peer="own" aria-pressed="${!!PV.own}">Each player's own line</button></div>`}<div class="peers">${L.map(row).join('')}</div>${L.length<9?`<input id="peerq" autocomplete="off" placeholder="Add a ${gOne(g)}" aria-label="Add a ${gOne(g)}" value="${esc(PV.q)}"><div id="peerres">${peerFind(p,k)}</div>`:''}<p class="note">Hits in each player's last 10 games. ${PV.own&&k!=='td'?'A line marked estimate is worked out from that player\'s recent games, because there\'s no real one posted. ':''}Starts with the ${gMany(g)} closest to ${esc(p.n)}'s average who play next. Add or remove anyone.</p>`;
+ }
+ return `<h3>Other ${gMany(g)} · ${esc(nm)}</h3>${opp?`<div class="seg" role="group" aria-label="What to compare"><button data-peer="opp" aria-pressed="${tab==='opp'}">Against ${esc(opp)}</button><button data-peer="pick" aria-pressed="${tab==='pick'}">Pick players</button></div>`:''}${b}`;
+}
+function peerFind(p,k){
+ const w=nameKey(PV.q).split(' ').filter(Boolean);if(!w.length)return '';const inn=new Set([p.key,...peersOf(p,k).map(q=>q.key)]);
+ const L=DATA[p.sp].players.filter(q=>q.s&&q.s[k]&&grp(q)===grp(p)&&!inn.has(q.key)&&w.every(x=>nameKey(q.n+' '+tname(p.sp,q.t)).includes(x))).sort((a,b)=>mean(b.s[k])-mean(a.s[k])).slice(0,6);
+ const had=peersOf(p,k).find(q=>w.every(x=>nameKey(q.n).includes(x)));if(!L.length&&had)return `<p class="note">${esc(had.n)} is already in the list.</p>`;
+ return L.length?`<div class="achips">${L.map(q=>`<button class="pill" data-peeradd="${q.key}">+ ${esc(q.n)} <small>${esc(q.t)}</small></button>`).join('')}</div>`:`<p class="note">No ${gOne(grp(p))} by that name with ${esc(STAT_L(k))} this season.</p>`;
+}
+function drawPeers(){const c=$('peers'),o=onScreen;if(c&&o)c.innerHTML=peerCard(PL[o.key],o.k,o.side,o.line)}
+function peerClick(t){
+ const o=onScreen,p=o&&PL[o.key],D=t.dataset;if(D.peeropen){if(D.peeropen!==o.key||!$('peers'))openP(D.peeropen,o?o.k:null,o?o.side:null);return}
+ if(D.peer==='opp'||D.peer==='pick')PV.tab=D.peer;else if(D.peer==='own')PV.own=1;else if(D.peer==='same')PV.own=0;else if(D.peer==='all')PV.all=!PV.all;
+ if(D.peeradd||D.peerrm){let L=peersOf(p,o.k).map(q=>q.key);if(D.peeradd){L.push(D.peeradd);PV.q=''}else L=L.filter(x=>x!==D.peerrm);peerPick[p.key]=L;try{localStorage.setItem('scan.peers',JSON.stringify(peerPick))}catch(e){}}
+ drawPeers();
+}
+/* "how do other centers do against the Jazz at 5.5 rebounds" */
+const POSW=[[/\bcenters\b|\bbigs\b|other (?:center|big)\b/,'C'],[/\bguards\b|other guard\b/,'G'],[/\bforwards\b|other forward\b/,'F'],[/\bquarterbacks\b|\bqbs\b|other (?:quarterback|qb)\b/,'QB'],[/\brunning backs\b|\brbs\b|other (?:running back|rb)\b/,'RB'],[/\breceivers\b|\bwideouts\b|\bwrs\b|other (?:receiver|wr)\b/,'WR'],[/\btight ends\b|\btes\b|other (?:tight end|te)\b/,'TE']];
+function peerAnswer(low,raw,H,bet,stat,side){
+ let g=(POSW.find(x=>x[0].test(low))||[])[1];const any=/other (?:players|guys|people|ones)|others at|same position|(?:at|in) (?:his|that|this|the|their) position/.test(low);if(!g&&!any)return null;
+ let p=H.length?H[0].c[0]:CTX&&CTX.p||(CHERE?PL[CHERE]:null);if(p&&g&&grp(p)!==g)p=null;if(!g){if(!p)return null;g=grp(p)}
+ const sp=p?p.sp:'GFC'.includes(g)?'NBA':'NFL',T=teamsIn(raw.replace(/\b(?:QB|RB|WR|TE)S?\b/gi,' ')),tm=T&&T.sp===sp?T.t.find(t=>!p||t!==p.t):null,opp=tm||(p&&p.nx?p.nx[0]:null);
+ const C=CTX&&CTX.p===p&&p?CTX:{},k=statIn(statNorm(raw),sp)||C.k||(p&&PROPS[sp].find(x=>x.p===p)||{}).k;
+ const ex={C:'8.5 rebounds',G:'20.5 points',F:'18.5 points',QB:'230.5 passing yards',RB:'60.5 rushing yards'}[g]||'50.5 receiving yards';
+ if(!opp)return bub(`Which team should I check ${gMany(g)} against? Try “${gMany(g)} over ${ex} vs ${sp==='NBA'?'Jazz':'Bears'}”.`);if(!k)return bub(`Which stat? Try “${gMany(g)} over ${ex} vs ${esc(tname(sp,opp))}”.`);
+ if(p&&!p.s[k])return null;let line=k==='td'?.5:bet?bet.line:k===C.k&&C.line!=null?C.line:p?ownLine(p,k)[0]:null;if(line==null)return bub(`What line? Try “${gMany(g)} over ${ex.split(' ')[0]} ${esc(STAT_L(k))} vs ${esc(tname(sp,opp))}”.`);
+ const sd=bet&&bet.plus?'over':side||C.side||'over',G=peerGames(sp,g,k,opp,p?mean(p.s[k]):line,p);if(p)CTX={p,k,side:sd,line};
+ return G.length?bub(peerSum(G,g,k,sd,line,opp,sp))+`<div class="peers">${peerRows(G.slice(0,8),k,sd,line)}</div>`:bub(`No similar ${gMany(g)} have played ${esc(tname(sp,opp))} yet this season.`);
 }
 /* what a player did against one team this season */
 function vsView(p,t){
@@ -1286,7 +1353,7 @@ function renderView(){
 
 /* ---------- player page ---------- */
 function renderDetail(){
- const d=$('detail'),ob=$('paskin'),draft=ob&&onScreen?{key:onScreen.key,v:ob.value,h:ob.style.height,f:document.activeElement===ob,a:ob.selectionStart,b:ob.selectionEnd}:null;
+ const d=$('detail'),pe=$('peerq'),pf=pe&&document.activeElement===pe?pe.selectionStart||0:null,ob=$('paskin'),draft=ob&&onScreen?{key:onScreen.key,v:ob.value,h:ob.style.height,f:document.activeElement===ob,a:ob.selectionStart,b:ob.selectionEnd}:null;
  const pl=st.sel&&PL[st.sel[0]];
  if(!pl){d.classList.remove('open');$('scrim').classList.remove('open');d.innerHTML='';return}
  $('scrim').classList.add('open');
@@ -1339,6 +1406,7 @@ function renderDetail(){
    <div class="chips">${chipDefs.map(([n,a,w])=>{const p=pct(a);return `<button class="chip" ${w?`data-w="${w}"`:'disabled'} aria-pressed="${w===st.win}"><small>${n}${n==='H2H'&&a.length?' ('+a.length+')':''}</small><b style="color:${p==null?'var(--faint)':p>=60?'var(--hit)':p>=45?'var(--warn)':'var(--miss)'}">${p==null?'—':p+'%'}</b></button>`}).join('')}</div>
   </div>
   <button class="go addslip" data-addslip="${esc(JSON.stringify({key:pl.key,k,side,line}))}">+ Add ${isTD?(side==='over'?'anytime TD':'no TD'):(side==='over'?'over ':'under ')+line} to parlay slip</button>
+  <div class="card" id="peers">${peerCard(pl,k,side,line)}</div>
   <div class="card"><h3>Matchup${nx?' vs '+esc(tname(sp,nx[0])):''}</h3>
    <div class="kv">
     <div><span class="lbl">${nx?nx[0]:'OPP'} VS ${pl.g}s</span><b>${rank}<small style="font-size:12px;color:var(--dim)"> of ${Nt}</small></b><span class="lbl">${rank>Nt*.66?'Soft':rank>Nt*.33?'Average':'Tough'} on ${esc(STAT[sp][k])}</span></div>
@@ -1365,6 +1433,7 @@ function renderDetail(){
   ${playerChat(pl,k,side,line)}
  </div>`;
  const nb=$('paskin');if(nb&&draft&&draft.key===pl.key){nb.value=draft.v;if(draft.v)nb.style.height=draft.h;if(draft.f){nb.focus({preventScroll:true});nb.setSelectionRange(draft.a,draft.b)}}
+ if(pf!=null&&$('peerq')){const e=$('peerq');e.focus({preventScroll:true});e.setSelectionRange(pf,pf)}
  d.classList.add('open');
 }
 
@@ -1410,6 +1479,7 @@ document.addEventListener('click',e=>{
  if(t.id==='clearslip'){pushHist();st.slip=[];save();renderView();return}
  if(g==='pmode'){st.mode=t.dataset.v;save();$('pslip').innerHTML=slipHTML();return}
  if(t.id==='copyslip'){const txt=st.slip.map(legTxt).join('\n');navigator.clipboard?.writeText(txt).then(()=>{$('copied').textContent='Copied.'},()=>{$('copied').textContent='Copy blocked here. Select and copy: '+txt.replace(/\n/g,' / ')});return}
+ if(t.dataset.peer||t.dataset.peeropen||t.dataset.peeradd||t.dataset.peerrm){peerClick(t);return}
  if(t.dataset.sl){slipEdit(t.dataset.sl);return}
  if(t.dataset.slipup){$('slipfile').click();return}
  if(t.dataset.askq){ask(t.dataset.askq);return}
@@ -1444,6 +1514,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&st.sel)$('back')?.click()});
 document.addEventListener('submit',e=>{const b=e.target.id==='askf'?$('ask'):e.target.id==='askbar'?$('askin'):e.target.id==='paskbar'?$('paskin'):null;if(!b)return;e.preventDefault();const q=b.value.trim();if(!q)return;b.value='';b.style.height='';b.blur();ask(q)});
 document.addEventListener('keydown',e=>{if(/^p?askin$/.test(e.target.id)&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();e.target.form.requestSubmit()}});
+document.addEventListener('input',e=>{if(e.target.id==='peerq'){PV.q=e.target.value;$('peerres').innerHTML=peerFind(PL[onScreen.key],onScreen.k)}});
 document.addEventListener('input',e=>{if(/^p?askin$/.test(e.target.id)){e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'}});
 document.addEventListener('change',e=>{if(e.target.id==='slipfile'){const f=e.target.files[0];e.target.value='';slipPhoto(f)}});
 document.addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(f=>/^image\//.test(f.type));if(f&&(here()||['ask','home'].includes(st.view))){e.preventDefault();slipPhoto(f)}});
