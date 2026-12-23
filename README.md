@@ -14,9 +14,13 @@ prediction markets and pick'em apps.
   Slip photos are read on the device with Tesseract.js (`site/ocr/`, Apache-2.0, loaded only when a photo is picked).
 - Player pages compare a line with others at the same position: how similar players did against the same opponent, and any players you add (kept on the device).
 - `scripts/build_data.py` builds `data.json` from public nflverse and sportsdataverse data. Those sources publish about once a day.
+- `scripts/build_tennis.py` builds `tennis.json` (men's and women's tour results, rankings and surface ratings) from ESPN's public feed.
+  It adds new results to the published `tennis_hist.json.gz`; `data/tennis_seed.json.gz` is the starting copy. The page turns the
+  ratings into win, games, spread and set chances, and looks up Polymarket prices for a matchup when it lists one.
+  Checked on 2026 matches it hadn't seen: the favorite won 63% of the time. There are no ace, serve or injury numbers.
 - `scripts/fetch_markets.py` adds Polymarket and Kalshi prices to `odds.json`. No key needed.
 - `scripts/fetch_odds.py` adds sportsbook odds from The Odds API, only when a pull is due, paced to the plan's monthly credits.
-- `.github/workflows/update.yml` runs all three about every 10 minutes and publishes the site to GitHub Pages.
+- `.github/workflows/update.yml` runs all of them about every 10 minutes and publishes the site to GitHub Pages.
   GitHub can start scheduled runs late, and turns the schedule off after 60 days without repository activity
   (turn it back on in the Actions tab).
 

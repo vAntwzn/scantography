@@ -1,2 +1,5 @@
 __pycache__/
 site/odds.json
+
+site/tennis.json
+site/tennis_hist.json.gz

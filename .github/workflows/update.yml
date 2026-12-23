@@ -31,6 +31,12 @@ jobs:
       - name: Build player and team data
         # If a stats source is down, publish the last good data instead of failing.
         run: python scripts/build_data.py /tmp/data.json && mv /tmp/data.json site/data.json || curl -fsSL "$SITE/data.json" -o site/data.json
+      - name: Build tennis players, ratings and results
+        # Starts from the last published history, or the saved one, and only asks ESPN for what's new.
+        run: |
+          curl -fsSL "$SITE/tennis_hist.json.gz" -o /tmp/hist.json.gz || cp data/tennis_seed.json.gz /tmp/hist.json.gz
+          python scripts/build_tennis.py /tmp/hist.json.gz /tmp/tennis.json /tmp/new.json.gz && mv /tmp/tennis.json site/tennis.json && mv /tmp/new.json.gz site/tennis_hist.json.gz ||
+            { curl -fsSL "$SITE/tennis.json" -o site/tennis.json; cp /tmp/hist.json.gz site/tennis_hist.json.gz; }
       - name: Start from the last published odds
         run: curl -fsSL "$SITE/odds.json" -o site/odds.json || echo '{}' > site/odds.json
       - name: Pull sportsbook odds when due
