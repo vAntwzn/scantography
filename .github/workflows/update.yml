@@ -2,8 +2,8 @@ name: Update stats and odds
 
 on:
   schedule:
-    # Every 10 minutes, off the top of the hour. GitHub may start these late or skip some when it's busy.
-    - cron: "3-59/10 * * * *"
+    # Every 5 minutes, GitHub's shortest schedule. GitHub skips many of these when it's busy; about one an hour is normal.
+    - cron: "3-59/5 * * * *"
   workflow_dispatch:
   push:
     branches: [main]

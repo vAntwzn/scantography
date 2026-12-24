@@ -2,7 +2,7 @@
 
 Polymarket: moneyline, spread, total and NBA player props.
 Kalshi: moneyline, NBA double-doubles and triple-doubles.
-Only games that haven't started are priced, because the app's model is pregame.
+Only games that haven't started are priced. Lines from games that just started are kept in `tip` for the live view.
 """
 import datetime, json, re, sys, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -194,6 +194,13 @@ def main():
             g['books'] = {b: v for b, v in g['books'].items() if b not in ('PM', 'KAL')}
             if g['t'] > stamp and g['books']:
                 games[(sp, g['a'], g['h'], g['t'][:10])] = g
+    # remember the last line from before each game, so the app can use it while the game is on
+    old = (now - datetime.timedelta(hours=8)).strftime(ISO)
+    tip = {k: v for k, v in (out.get('tip') or {}).items() if v[1] > old}
+    for k, v in (out.get('props') or {}).items():
+        lines = sorted(x[0] for x in v['b'].values() if x and x[0] is not None)
+        if lines and old < v.get('t', '') <= stamp:
+            tip[k] = [lines[len(lines) // 2], v['t']]
     props = {}
     for k, v in (out.get('props') or {}).items():
         v['b'] = {b: x for b, x in v['b'].items() if b not in ('PM', 'KAL')}
@@ -225,6 +232,7 @@ def main():
                 print(name, sp, 'failed:', e)
     out['games'] = {sp: [g for (s, *_), g in sorted(games.items(), key=lambda kv: kv[1]['t']) if s == sp] for sp in ('NBA', 'NFL')}
     out['props'] = props
+    out['tip'] = tip
     out['pm'] = watch
     if ok:
         out['markets'] = stamp

@@ -6,8 +6,11 @@ prediction markets and pick'em apps.
 
 - `site/` is the app (plain HTML, no build step). It reads `data.json` (stats) and `odds.json` (prices).
   While it's open it also reads scores, box scores and DraftKings game lines from ESPN's public feed:
-  every 2 minutes during games, every 5 otherwise. That feed is unofficial and could change.
+  every 30 seconds during games (every 60 when more than four are on), every minute otherwise. That feed is unofficial and could change.
 - Injury status and player photos come straight from ESPN's public feed in the browser; initials show when a photo is missing.
+- Props for games in progress show each player's stats so far, a projected finish and the chance of going over or under. The model uses the season rate,
+  this game so far, time left and the score margin. It was fitted to 2025-26 play-by-play and checked on 2026-27 games. Interceptions and sacks are left out.
+  Lines are the last ones from before the game (`tip` in `odds.json`) or estimates; there are no live sportsbook prices.
 - `site/sim.js` is the game simulator: 10,000 possession-by-possession (NBA) or play-by-play (NFL) runs, in a Web Worker.
   It starts from season scoring blended with the betting line, minus injured players, or from the live score and clock.
 - The Ask page is a rule-based helper inside `site/index.html`: it matches questions to players, teams, stats and lines and answers from the same data. No AI service is involved.
@@ -24,8 +27,8 @@ prediction markets and pick'em apps.
   Checked on 2026 matches it hadn't seen: the favorite won 63% of the time. There are no ace, serve or injury numbers.
 - `scripts/fetch_markets.py` adds Polymarket and Kalshi prices to `odds.json`. No key needed.
 - `scripts/fetch_odds.py` adds sportsbook odds from The Odds API, only when a pull is due, paced to the plan's monthly credits.
-- `.github/workflows/update.yml` runs all of them about every 10 minutes and publishes the site to GitHub Pages.
-  GitHub can start scheduled runs late, and turns the schedule off after 60 days without repository activity
+- `.github/workflows/update.yml` runs all of them on a 5-minute schedule and publishes the site to GitHub Pages.
+  GitHub skips many scheduled runs, so about one an hour is normal. It also turns the schedule off after 60 days without repository activity
   (turn it back on in the Actions tab).
 
 ## Settings
