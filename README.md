@@ -14,6 +14,10 @@ prediction markets and pick'em apps.
   Slip photos are read on the device with Tesseract.js (`site/ocr/`, Apache-2.0, loaded only when a photo is picked).
 - Player pages compare a line with others at the same position: how similar players did against the same opponent, and any players you add (kept on the device).
 - `scripts/build_data.py` builds `data.json` from public nflverse and sportsdataverse data. Those sources publish about once a day.
+- Double-doubles and triple-doubles come from the game logs, with Kalshi prices when it lists them. The chance is based on how high a player's
+  second (or third) best stat usually gets. Anytime touchdowns blend how often a player scores with their touches.
+- NBA minutes and usage rate are in `data.json` (`mn`, `us`). Recent minutes shift a line a little. Usage doesn't: back-tested on 2025-26 and
+  2026-27, it made the percentages less accurate.
 - `scripts/build_tennis.py` builds `tennis.json` (men's and women's tour results, rankings and surface ratings) from ESPN's public feed.
   It adds new results to the published `tennis_hist.json.gz`; `data/tennis_seed.json.gz` is the starting copy. The page turns the
   ratings into win, games, spread and set chances, and looks up Polymarket prices for a matchup when it lists one.

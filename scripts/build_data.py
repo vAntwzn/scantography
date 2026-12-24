@@ -106,6 +106,15 @@ for g in 'GFC':
         ts=[(t,statistics.mean(nallow[(t,g,k)].values()) if nallow[(t,g,k)] else 0) for t in teams]
         ts.sort(key=lambda x:x[1])
         for i,(t,_) in enumerate(ts): ndvp.setdefault(t,{}).setdefault(g,{})[k]=i+1
+# usage rate: the share of the team's plays a player finishes while on the floor
+def load(r): return num(r['field_goals_attempted'])+.44*num(r['free_throws_attempted'])+num(r['turnovers'])
+tload=collections.Counter();tmin=collections.Counter()
+for r in box:
+    if r['did_not_play']=='false':
+        k=(r['game_id'],r['team_abbreviation']);tload[k]+=load(r);tmin[k]+=num(r['minutes'])
+def usage(r):
+    k=(r['game_id'],r['team_abbreviation']);d=num(r['minutes'])*tload[k]
+    return round(100*load(r)*tmin[k]/5/d,1) if d else None
 nplayers=[]
 for aid,r in last.items():
     L=bl.get(aid,[])
@@ -113,6 +122,7 @@ for aid,r in last.items():
     if L:
         rec['o']=[x['opponent_team_abbreviation'] for x in L];rec['d']=[x['game_date'][5:] for x in L]
         rec['m']=round(statistics.mean(num(x['minutes']) for x in L),1)
+        rec['mn']=[int(num(x['minutes'])) for x in L];rec['us']=[usage(x) for x in L]
         rec['s']={k:[nv(x,k) for x in L] for k in NK}
     nplayers.append(rec)
 sched=list(csv.DictReader(open(D+'nba_sched.csv')))

@@ -1,7 +1,7 @@
 """Merge prediction market prices into site/odds.json. No key or quota needed.
 
 Polymarket: moneyline, spread, total and NBA player props.
-Kalshi: moneyline.
+Kalshi: moneyline, NBA double-doubles and triple-doubles.
 Only games that haven't started are priced, because the app's model is pregame.
 """
 import datetime, json, re, sys, urllib.error, urllib.parse, urllib.request
@@ -18,6 +18,8 @@ PM_TAG = {'NBA': 745, 'NFL': 450}
 KAL_SERIES = {'NBA': 'KXNBAGAME', 'NFL': 'KXNFLGAME'}
 # Kalshi's team codes where they differ from ours
 KAL_CODE = {'NBA': {'NY': 'NYK', 'GS': 'GSW', 'SA': 'SAS', 'NO': 'NOP', 'UTAH': 'UTA', 'WSH': 'WAS'}, 'NFL': {'JAX': 'JAC'}}
+# yes-or-no player markets, by the app's stat key
+KAL_YESNO = {'dd': 'KXNBA2D', 't3': 'KXNBA3D'}
 PM_PROPS = {'points': 'pts', 'rebounds': 'reb', 'assists': 'ast', 'threes': '3pm', 'steals': 'stl', 'blocks': 'blk'}
 WINDOW = {'NBA': datetime.timedelta(hours=36), 'NFL': datetime.timedelta(days=8)}
 MAX_SPREAD = 0.10       # skip markets nobody is really quoting
@@ -125,14 +127,38 @@ def polymarket(sp, find, now, add_book, add_prop, watch):
     print(f'Polymarket {sp}: {games} games, {lines} player props')
 
 
-def kalshi(sp, data, now, add_book):
+def kalshi_open(series):
     markets, cursor = [], ''
     for _ in range(5):
-        d = get(KALSHI + '/markets', series_ticker=KAL_SERIES[sp], status='open', limit=1000, cursor=cursor)
+        d = get(KALSHI + '/markets', series_ticker=series, status='open', limit=1000, cursor=cursor)
         markets += d.get('markets') or []
         cursor = d.get('cursor')
         if not cursor:
             break
+    return markets
+
+
+def kalshi_yesno(data, now, add_prop):
+    """Double-double and triple-double prices, for games that haven't started."""
+    sp, start = 'NBA', {}
+    for a, h, et, done in data[sp]['games']:
+        t = datetime.datetime.fromisoformat(et).replace(tzinfo=ZoneInfo('America/New_York'))
+        if t > now:
+            start[f"{t.strftime('%y%b%d').upper()}{KAL_CODE[sp].get(a, a)}{KAL_CODE[sp].get(h, h)}"] = t
+    for stat, series in KAL_YESNO.items():
+        n, markets = 0, kalshi_open(series)
+        for m in markets:
+            t = start.get(m['event_ticker'].split('-', 1)[1])
+            yes, no = float(m.get('yes_ask_dollars') or 0), float(m.get('no_ask_dollars') or 0)
+            who = norm(m.get('yes_sub_title') or m.get('no_sub_title') or '')
+            if t and who and .02 < yes < .98 and .02 < no < .98 and yes + no < 1 + MAX_SPREAD:
+                add_prop(sp, who, stat, t, 'KAL', [.5, american(yes), american(no)])
+                n += 1
+        print(f'Kalshi {series}: {len(markets)} markets, {n} priced')
+
+
+def kalshi(sp, data, now, add_book):
+    markets = kalshi_open(KAL_SERIES[sp])
     price = {}
     for m in markets:
         ask = m.get('yes_ask_dollars')
@@ -190,7 +216,8 @@ def main():
     watch = {'NBA': [], 'NFL': []}      # the app re-reads these markets itself between runs
     for sp in ('NBA', 'NFL'):
         for name, run in (('Polymarket', lambda: polymarket(sp, nickname_map(data, sp), now, add_book, add_prop, watch[sp])),
-                          ('Kalshi', lambda: kalshi(sp, data, now, add_book))):
+                          ('Kalshi', lambda: kalshi(sp, data, now, add_book)),
+                          ('Kalshi doubles', lambda: sp == 'NBA' and kalshi_yesno(data, now, add_prop))):
             try:
                 run()
                 ok = True
