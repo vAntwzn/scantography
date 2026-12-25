@@ -241,9 +241,9 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.08}
 .evline.pos{border-color:var(--hit);color:var(--hit);background:#0c3a2c}.evline.neg{color:var(--dim)}
 .evline small{display:block;font-weight:500;color:var(--faint);font-size:12px}
 textarea{width:100%;margin-top:10px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px/1.5 Inter,sans-serif;padding:12px;resize:vertical}
-.addslip{width:100%;margin:4px 0}
+.addslip{width:100%;margin:4px 0}.addalt{display:block;margin:4px auto 10px}
 .smp{display:inline-block;font:800 10px Inter,sans-serif;letter-spacing:.03em;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:1px 5px;vertical-align:middle}
-.lnote{margin:0 0 12px;font-size:13px;line-height:1.45;color:var(--dim)}.lnote.warn{color:var(--warn)}.seg[hidden]{display:none}@media(max-width:700px){.livep .livet{display:none}.livep .pm{font-size:11px;letter-spacing:-.01em}.prop{grid-template-columns:44px minmax(0,1fr) 44px 56px 28px;column-gap:9px}.prop .av{width:44px;height:44px}.prop .num{padding:0;min-width:0}.prop.livep{grid-template-columns:44px minmax(0,1fr) 44px 54px 28px;column-gap:9px}.livep .av{width:44px;height:44px}.livep .num{padding:0;min-width:0}}.lbar{height:5px;border-radius:9px;background:#ffffff14;margin-top:6px;overflow:hidden}.lbar i{display:block;height:100%;border-radius:9px}.livep .num b{white-space:nowrap}.livep .num small+b+small,.livep .num b+small{margin-top:2px;display:block;font-weight:600}.game .livet{font-size:9px;padding:1px 4px}
+.lnote{margin:10px 0 12px;font-size:13px;line-height:1.45;color:var(--dim)}.lnote.warn{color:var(--warn)}.seg[hidden]{display:none}@media(max-width:700px){.chart:not(.long) .o{font-size:9px;letter-spacing:-.02em}.livep .livet{display:none}.livep .pm{font-size:11px;letter-spacing:-.01em}.prop{grid-template-columns:44px minmax(0,1fr) 44px 56px 28px;column-gap:9px}.prop .av{width:44px;height:44px}.prop .num{padding:0;min-width:0}.prop.livep{grid-template-columns:44px minmax(0,1fr) 44px 54px 28px;column-gap:9px}.livep .av{width:44px;height:44px}.livep .num{padding:0;min-width:0}}.lbar{height:5px;border-radius:9px;background:#ffffff14;margin-top:6px;overflow:hidden}.lbar i{display:block;height:100%;border-radius:9px}.livep .num b{white-space:nowrap}.livep .num small+b+small,.livep .num b+small{margin-top:2px;display:block;font-weight:600}.game .livet{font-size:9px;padding:1px 4px}
 .livet{display:inline-block;font:800 10px Inter,sans-serif;letter-spacing:.03em;color:#03141f;background:var(--hit);border-radius:5px;padding:2px 5px;vertical-align:middle}
 #pmode button{flex:1}
 body.home .top .hello,body.home .top .board,body.home .top .search{display:none}
@@ -272,12 +272,13 @@ body.home .top .hello,body.home .top .board,body.home .top .search{display:none}
 .stepper button:hover{background:var(--card2)}
 .stepper div{text-align:center;min-width:70px}
 .stepper b{font-family:Sora,sans-serif;font-size:20px;display:block}
-.chart{position:relative;height:220px;display:flex;align-items:flex-end;gap:4px;margin:24px 0 4px;padding-bottom:30px}
+.chart{position:relative;height:220px;display:flex;align-items:flex-end;gap:4px;margin:24px 0 4px;padding:0 46px 30px 0}
+.chart.long{height:252px;padding-bottom:62px;gap:3px}.chart.long .o{writing-mode:vertical-rl;transform:rotate(180deg);bottom:-60px;height:56px;line-height:1;text-align:right;white-space:nowrap;font-size:9.5px}.chart.long .col .v{font-size:10px}
 .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
-.col .v{font-size:11px;font-weight:800;margin-bottom:3px}
+.col .v{font-size:11px;font-weight:800;margin-bottom:3px;position:relative;z-index:1;text-shadow:0 0 3px var(--bg2),0 0 3px var(--bg2),0 0 3px var(--bg2)}
 .col .b{width:100%;max-width:36px;border-radius:7px 7px 3px 3px;min-height:3px;transform-origin:bottom;animation:grow .45s ease-out both}
 @keyframes grow{from{transform:scaleY(0)}}
-.col .o{position:absolute;bottom:-28px;font-size:10px;color:var(--faint);font-weight:700;text-align:center;line-height:1.15}
+.col .o{position:absolute;bottom:-28px;font-size:10px;color:var(--faint);font-weight:700;text-align:center;line-height:1.15;white-space:nowrap}
 .lineM{position:absolute;left:0;right:0;border-top:2px dashed var(--cy);pointer-events:none;filter:drop-shadow(0 0 4px var(--cy))}
 .lineM span{position:absolute;right:0;top:-13px;background:var(--bg2);border:1px solid var(--cy);color:var(--cy);font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px}
 .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
@@ -1674,13 +1675,14 @@ function renderDetail(){
     ${isTD?'':`<div class="stepper"><button id="minus" aria-label="Lower the line">−</button><div><span class="lbl"${isReal?'':' style="color:var(--warn)"'}>${isReal?'LINE':st.adj[key]!=null?'YOUR NUMBER':'ESTIMATE'}</span><b>${line}</b></div><button id="plus" aria-label="Raise the line">+</button></div>`}
    </div>
    ${isTD?(RL.length?'':`<p class="lnote warn">I don't have a real price for this one.</p>`):isReal?`<p class="lnote"><span class="livet">REAL</span> ${line} is the line ${inG?'from before the game':'at '+src}</p>`:`<p class="lnote warn">${RL.length?`<b>${line} isn't a line I have from any book.</b> ${inG?'The line before the game was':'The books have'} ${RL.slice(0,3).join(' or ')}.</p><button class="pill" data-useline="${RL[0]}" style="margin:0 0 12px">Go back to ${RL[0]}`:`<b>Not a betting line.</b> ${inG?"I don't have the line from before this game":"I don't have a sportsbook line for this one"}, so ${st.adj[key]!=null?'this is just the number you picked':`${line} is my estimate from this player's average`}.</p>`}${RL.length?'</button>':''}`}
-   <div class="chart" aria-label="Last ${N} games">
-    ${last.map((v,i)=>{const hit=side==='over'?v>line:v<line;return `<div class="col"><span class="v" style="color:${hit?'var(--hit)':'var(--miss)'}">${valT(k,v)}</span><div class="b" style="height:${Math.max(1.5,v/max*100)}%;background:linear-gradient(180deg,${hit?'#5dffc0,var(--hit)':'#ff7aa8,var(--miss)'});box-shadow:0 0 12px ${hit?'#2bf0a044':'#ff4f8b44'};animation-delay:${i*25}ms"></div><span class="o">${opps[i]}<br>${lab[i]}</span></div>`}).join('')}
-    <div class="lineM" style="bottom:${30+line/max*190}px"><span>${line}</span></div>
+   <div class="chart${N>10?' long':''}" aria-label="Last ${N} games">
+    ${last.map((v,i)=>{const hit=side==='over'?v>line:v<line;return `<div class="col"><span class="v" style="color:${hit?'var(--hit)':'var(--miss)'}">${valT(k,v)}</span><div class="b" style="height:${Math.max(1.5,v/max*100)}%;background:linear-gradient(180deg,${hit?'#5dffc0,var(--hit)':'#ff7aa8,var(--miss)'});box-shadow:0 0 12px ${hit?'#2bf0a044':'#ff4f8b44'};animation-delay:${i*25}ms"></div><span class="o">${opps[i]}${N>10?' ':'<br>'}${lab[i]}</span></div>`}).join('')}
+    <div class="lineM" style="bottom:${(N>10?62:30)+line/max*190}px"><span>${line}</span></div>
    </div>
    <div class="chips">${chipDefs.map(([n,a,w])=>{const p=pct(a);return `<button class="chip" ${w?`data-w="${w}"`:'disabled'} aria-pressed="${w===st.win}"><small>${n}${n==='H2H'&&a.length?' ('+a.length+')':''}</small><b style="color:${p==null?'var(--faint)':p>=60?'var(--hit)':p>=45?'var(--warn)':'var(--miss)'}">${p==null?'—':p+'%'}</b></button>`}).join('')}</div>
   </div>
-  <button class="go addslip" data-addslip="${esc(JSON.stringify({key:pl.key,k,side,line}))}">+ Add ${isTD?YN[k][side==='over'?0:1]:(side==='over'?'over ':'under ')+line} to parlay slip</button>
+  ${(()=>{const off=!isTD&&!isReal&&RL.length,b=(l,c,t)=>`<button class="${c}" data-addslip="${esc(JSON.stringify({key:pl.key,k,side,line:l}))}">${t}</button>`,sd=side==='over'?'over ':'under ';
+   return b(off?RL[0]:line,'go addslip',`+ Add ${isTD?YN[k][side==='over'?0:1]:sd+(off?RL[0]:line)} to parlay slip`)+(off?b(line,'pill addalt',`My book offers ${line}, add that instead`):'')})()}
   <div class="card" id="peers">${peerCard(pl,k,side,line)}</div>
   <div class="card"><h3>Matchup${nx?' vs '+esc(tname(sp,nx[0])):''}</h3>
    <div class="kv">
