@@ -27,6 +27,8 @@ prediction markets and pick'em apps.
   Checked on 2026 matches it hadn't seen: the favorite won 63% of the time. There are no ace, serve or injury numbers.
 - `scripts/fetch_markets.py` adds Polymarket and Kalshi prices to `odds.json`. No key needed.
 - `scripts/fetch_odds.py` adds sportsbook odds from The Odds API, only when a pull is due, paced to the plan's monthly credits.
+- Every line and price shown is from a real book or market. When there isn't one, the number is labeled ESTIMATE (from the player's average) and has no price.
+  A number typed or stepped to that no book has is labeled too.
 - When a prop has real prices, its chance starts from the books' own number (their cut removed) and the game-log model moves it only a little.
   Game lines count for 85% of a projection. Lines that don't add up, or sit far from the sportsbooks', are dropped in `fetch_markets.py`.
 - `.github/workflows/update.yml` runs all of them on a 5-minute schedule and publishes the site to GitHub Pages.
@@ -35,7 +37,7 @@ prediction markets and pick'em apps.
 
 ## Settings
 
-- Secret `ODDS_API_KEY`: your key from the-odds-api.com. Without it, sportsbook prices other than DraftKings game lines are samples.
+- Secret `ODDS_API_KEY`: your key from the-odds-api.com. Without it there are no sportsbook player props, only prediction market prices and DraftKings game lines.
 - Variable `ODDS_PAID` = `1` once you're on a paid plan: pulls every prop market and adds Caesars and Fanatics.
 - Variable `ODDS_RUNS_PER_DAY`: how many times a day to pull sportsbook odds. Defaults to 1, or 144 when `ODDS_PAID` is `1`.
 - The app re-reads the Polymarket markets listed in `odds.json` (`pm`) about every 5 minutes, so those prices don't wait for the next scheduled run.

@@ -128,9 +128,14 @@ def main():
         return
     out = {'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'games': {}, 'props': {}, 'books': {}}
     # keep props from earlier runs for games that haven't started
+    started = {}
     for k, v in (prev.get('props') or {}).items():
         if v.get('t', '') > now.strftime('%Y-%m-%dT%H:%M:%SZ'):
             out['props'][k] = v
+        elif v.get('t'):
+            started[k] = v      # fetch_markets.py turns these into `tip`, the line from before the game
+    out['props'].update(started)
+    out['tip'] = prev.get('tip') or {}
 
     line_books = dict(LINE_BOOKS)
     prop_books = dict(PROP_BOOKS)
