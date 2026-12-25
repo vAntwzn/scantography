@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 from fetch_odds import norm
 
+MAIN_BOOKS = ('DK', 'FD', 'MGM', 'CZR', 'FAN', 'BR', 'ESPN', 'HR')
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'site/odds.json'
 DATA = sys.argv[2] if len(sys.argv) > 2 else 'site/data.json'
 GAMMA = 'https://gamma-api.polymarket.com'
@@ -179,6 +180,43 @@ def kalshi(sp, data, now, add_book):
     print(f'Kalshi {sp}: {len(markets)} markets, {n} games matched')
 
 
+def implied(o):
+    return 100 / (o + 100) if o > 0 else -o / (100 - o)
+
+
+def clean_prop(key, books):
+    """Drop prices that can't be a book's main line: sides that don't add up, or a line far from the sportsbooks'."""
+    keep = {}
+    for b, x in books.items():
+        if not key.endswith('|td') and (not x[1] or not x[2] or not .97 <= implied(x[1]) + implied(x[2]) <= 1.2):
+            continue
+        if key.endswith('|td') and not x[1]:
+            continue
+        keep[b] = x
+    main = sorted(x[0] for b, x in keep.items() if b in MAIN_BOOKS)
+    if not main:
+        return {b: x for b, x in keep.items() if b not in ('NOV', 'PX')}
+    if key.endswith('|td'):
+        # every line is 0.5 here, so compare the price of a yes instead
+        yes = sorted(implied(x[1]) for b, x in keep.items() if b in MAIN_BOOKS)
+        mid = yes[len(yes) // 2]
+        return {b: x for b, x in keep.items() if abs(implied(x[1]) - mid) <= max(.03, .25 * mid)}
+    mid = main[len(main) // 2]
+    return {b: x for b, x in keep.items() if abs(x[0] - mid) <= max(1.01, .2 * mid)}
+
+
+def clean_game(books):
+    """The same for spreads and totals."""
+    for kind in ('sp', 'tot'):
+        ok = {b: v[kind] for b, v in books.items() if v.get(kind) and v[kind][1] and v[kind][2]
+              and .97 <= implied(v[kind][1]) + implied(v[kind][2]) <= 1.2}
+        main = sorted(x[0] for b, x in ok.items() if b in MAIN_BOOKS) or sorted(x[0] for x in ok.values())
+        for b, v in books.items():
+            if kind in v and (b not in ok or abs(v[kind][0] - main[len(main) // 2]) > 4):
+                del v[kind]
+    return {b: v for b, v in books.items() if v}
+
+
 def main():
     data = json.load(open(DATA))
     try:
@@ -191,7 +229,7 @@ def main():
     games = {}
     for sp in ('NBA', 'NFL'):
         for g in (out.get('games') or {}).get(sp, []):
-            g['books'] = {b: v for b, v in g['books'].items() if b not in ('PM', 'KAL')}
+            g['books'] = clean_game({b: v for b, v in g['books'].items() if b not in ('PM', 'KAL')})
             if g['t'] > stamp and g['books']:
                 games[(sp, g['a'], g['h'], g['t'][:10])] = g
     # remember the last line from before each game, so the app can use it while the game is on
@@ -203,7 +241,7 @@ def main():
             tip[k] = [lines[len(lines) // 2], v['t']]
     props = {}
     for k, v in (out.get('props') or {}).items():
-        v['b'] = {b: x for b, x in v['b'].items() if b not in ('PM', 'KAL')}
+        v['b'] = clean_prop(k, {b: x for b, x in v['b'].items() if b not in ('PM', 'KAL')})
         if v.get('t', '') > stamp and v['b']:
             props[k] = v
 

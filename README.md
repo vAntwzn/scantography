@@ -27,6 +27,8 @@ prediction markets and pick'em apps.
   Checked on 2026 matches it hadn't seen: the favorite won 63% of the time. There are no ace, serve or injury numbers.
 - `scripts/fetch_markets.py` adds Polymarket and Kalshi prices to `odds.json`. No key needed.
 - `scripts/fetch_odds.py` adds sportsbook odds from The Odds API, only when a pull is due, paced to the plan's monthly credits.
+- When a prop has real prices, its chance starts from the books' own number (their cut removed) and the game-log model moves it only a little.
+  Game lines count for 85% of a projection. Lines that don't add up, or sit far from the sportsbooks', are dropped in `fetch_markets.py`.
 - `.github/workflows/update.yml` runs all of them on a 5-minute schedule and publishes the site to GitHub Pages.
   GitHub skips many scheduled runs, so about one an hour is normal. It also turns the schedule off after 60 days without repository activity
   (turn it back on in the Actions tab).

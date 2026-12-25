@@ -60,6 +60,29 @@ def norm(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
+def implied(o):
+    return 100 / (o + 100) if o > 0 else -o / (100 - o)
+
+
+def main_pair(outcomes, one, two):
+    """[line, price one, price two] for a book's main line.
+
+    Exchanges list many alternate lines at once, so sides are paired by line, and the pair
+    closest to even money with a believable total is the main one. None if there isn't one.
+    """
+    by = {}
+    for side, point, price in outcomes:
+        if point is not None and price:
+            by.setdefault(point, {})[side] = price
+    best = None
+    for point, d in by.items():
+        if one in d and two in d:
+            p, q = implied(d[one]), implied(d[two])
+            if .97 <= p + q <= 1.2 and (best is None or abs(p - q) < best[0]):
+                best = (abs(p - q), [point, d[one], d[two]])
+    return best and best[1]
+
+
 def team_map(data, sp):
     teams = data[sp]['teams']
     m = {}
@@ -142,13 +165,16 @@ def main():
                     if mk['key'] == 'h2h':
                         b['ml'] = [o.get(norm(ev['away_team']), {}).get('price'), o.get(norm(ev['home_team']), {}).get('price')]
                     elif mk['key'] == 'spreads':
-                        hh = o.get(norm(ev['home_team'])); aa = o.get(norm(ev['away_team']))
-                        if hh and aa:
-                            b['sp'] = [hh.get('point'), aa.get('price'), hh.get('price')]
+                        home = norm(ev['home_team'])      # keyed by the home team's line
+                        v = main_pair([('h', x.get('point'), x.get('price')) if norm(x['name']) == home else
+                                       ('a', None if x.get('point') is None else -x['point'], x.get('price'))
+                                       for x in mk['outcomes']], 'a', 'h')
+                        if v:
+                            b['sp'] = v
                     elif mk['key'] == 'totals':
-                        ov = o.get('over'); un = o.get('under')
-                        if ov and un:
-                            b['tot'] = [ov.get('point'), ov.get('price'), un.get('price')]
+                        v = main_pair([(norm(x['name']), x.get('point'), x.get('price')) for x in mk['outcomes']], 'over', 'under')
+                        if v:
+                            b['tot'] = v
                 if b:
                     g['books'][code] = b
             games.append(g)
@@ -193,16 +219,19 @@ def main():
                     who = x.get('description') or ''
                     if not who:
                         continue
-                    d = by.setdefault(norm(who), {})
+                    d = by.setdefault(norm(who), {'all': []})
                     side = norm(x['name'])
                     if stat == 'td':
+                        if x.get('point') not in (None, 0.5):
+                            continue
                         d['line'] = 0.5
                         d['over' if side in ('yes', 'over') else 'under'] = x.get('price')
                     else:
-                        if x.get('point') is not None:
-                            d['line'] = x['point']
-                        d['over' if side == 'over' else 'under'] = x.get('price')
+                        d['all'].append((side, x.get('point'), x.get('price')))
                 for who, d in by.items():
+                    v = main_pair(d['all'], 'over', 'under')
+                    if v:
+                        d['line'], d['over'], d['under'] = v
                     if 'line' not in d:
                         continue
                     key = f'{sp}|{who}|{stat}'

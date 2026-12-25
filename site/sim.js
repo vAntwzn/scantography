@@ -39,7 +39,7 @@ function build(S, sp, a, h, opt = {}) {
   if (!m) return null;
   let src = 'model';
   if (opt.line && opt.line.hs != null && opt.line.tot != null) {
-    const { hs, tot } = opt.line, k = .65;           // the market knows about injuries and form that season averages miss
+    const { hs, tot } = opt.line, k = .85;           // the market knows about injuries and form that season averages miss
     m[0] = (1 - k) * m[0] + k * (tot + hs) / 2;
     m[1] = (1 - k) * m[1] + k * (tot - hs) / 2;
     src = 'blend';
