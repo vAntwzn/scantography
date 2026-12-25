@@ -42,7 +42,8 @@ jobs:
       - name: Pull sportsbook odds when due
         continue-on-error: true
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          # The key was saved as ODDS_APPI_KEY, so accept either spelling.
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY || secrets.ODDS_APPI_KEY }}
           ODDS_PAID: ${{ vars.ODDS_PAID }}
           ODDS_RUNS_PER_DAY: ${{ vars.ODDS_RUNS_PER_DAY }}
         run: python scripts/fetch_odds.py site/odds.json site/data.json
