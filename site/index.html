@@ -1185,34 +1185,38 @@ function teamCard(B){
  const w=M.pw;
  return `<div class="ans chatans" style="--tc:${tc(sp,B.t||h)}"><div class="hd"><div class="av" style="--tc:${tc(sp,B.t||h)}">${B.t||h}</div><div><h3>${esc(G?G.lab:`${tname(sp,a)} at ${tname(sp,h)}`)}</h3><div class="pk">${esc(fmtT(M.t))}</div></div><div class="verdict" style="color:${G?G.v[1]:'var(--cy)'};background:${G?G.v[2]:'var(--bg2)'};border:1px solid ${G?G.v[1]:'var(--line)'}">${G?G.v[0]:(w>=.5?h:a)+' '+Math.round(Math.max(w,1-w)*100)+'%'}<small>${G?Math.round(G.mp*100)+'% to hit':'to win'}</small></div></div>${G?`<p>${say(G.v[0])}</p>`:''}<ul>${r.join('')}</ul><div class="achips"><button class="pill" data-sim="${sp}-${a}-${h}">▶ Run 10,000 sims</button></div></div>`;
 }
-const legName=L=>L.p?`${L.p.n} ${YN[L.k]?ynT(L.k,L.side,L.line):L.side+' '+L.line+' '+STAT[L.p.sp][L.k]}`:gradeTeam(L).lab;
+const legName=L=>L.ten?tenLegName(L):L.p?`${L.p.n} ${YN[L.k]?ynT(L.k,L.side,L.line):L.side+' '+L.line+' '+STAT[L.p.sp][L.k]}`:gradeTeam(L).lab;
 /* fill gaps so a leg can be graded, and remember what was guessed */
 function fixLeg(L){
- if(L.bad||L.none||L.g&&!L.kind)return L;L.q=L.q||[];if(!L.p){const e=NXG?null:liveFor(L.sp,L.kind==='tot'?L.g.slice(0,2):[L.t]);if(e)L.le=e.id;return L}if(NXG)L.nx=1;
+ if(L.ten||L.bad||L.none||L.g&&!L.kind)return L;L.q=L.q||[];if(!L.p){const e=NXG?null:liveFor(L.sp,L.kind==='tot'?L.g.slice(0,2):[L.t]);if(e)L.le=e.id;return L}if(NXG)L.nx=1;
  if(!L.k){L.k=(PROPS[L.p.sp].find(x=>x.p===L.p)||{k:Object.keys(L.p.s)[0]}).k;L.q.push('stat')}
  if(!L.side){L.side='over';L.q.push('side')}
  if(L.line==null){const pr=PROPS[L.p.sp].find(x=>x.p===L.p&&x.k===L.k);L.line=!L.nx&&canLive(L.p,L.k)?liveLine(L.p,L.k):pr&&pr.live?pr.line:projLine(L.p.s[L.k],L.k);L.q.push('line')}
  return L;
 }
 function slipCard(m){
- const D=m.slip,J=D.legs.map((L,i)=>({L,i,G:L.bad||L.none||(L.g&&!L.kind)?null:L.p?gradeProp(L):gradeTeam(L)})),ok=J.filter(x=>x.G),n=ok.length;
+ const D=m.slip,J=D.legs.map((L,i)=>({L,i,G:L.bad||L.none||(L.g&&!L.kind)?null:L.ten?gradeTen(L):L.p?gradeProp(L):gradeTeam(L)})),ok=J.filter(x=>x.G&&x.G.mp!=null),n=ok.length,TT=J.filter(x=>x.L.ten),wait=TT.some(x=>x.L.load);
  const row=({L,i,G})=>{
+  if(L.ten)return tenRow(m,L,i,G);
   if(!G)return `<div class="leg miss"><div><b>${esc(L.bad||'One leg')}</b><small>${esc(L.why||(L.none?'No upcoming game on the board for that team.':"I couldn't read this one."))}</small></div><button class="x" data-sl="${m.id}|${i}|rm" aria-label="Remove">✕</button></div>`;
   const q=L.q||[];return `<div class="sleg"><div class="leg"><span class="av" style="--tc:${L.p?tc(L.p.sp,L.p.t):tc(L.sp,L.t||L.g[1])}">${L.p?face(L.p):L.t||'O/U'}</span><div><b>${esc(legName(L))}</b>${L.p?injB(L.p):''}<small>${L.p&&G.live?`LIVE, ${TWOX(L.k)?nowTxt(L.p):G.live.c+' so far'} · ${esc(L.p.now.e.detail)}`:L.p?`Hit ${hits(L.p.s[L.k].slice(-10),L.line,L.side)} of last ${Math.min(10,L.p.s[L.k].length)}${L.p.nx?` · ${L.p.nx[1]?'vs':'at'} ${L.p.nx[0]}`:''}`:G.le?`${G.le.final?'FINAL':'LIVE'}, ${esc(G.le.detail)} · ${esc(scoreT(G.le))}`:esc(G.M.a+' @ '+G.M.h)}${L.odds!=null?' · '+fmtO(L.odds):''}</small></div><span class="lp" style="color:${G.v[1]}">${Math.round(G.mp*100)}%<small>${G.v[0]}</small></span><button class="x" data-sl="${m.id}|${i}|rm" aria-label="Remove leg">✕</button></div>
    ${L.p&&!YN[L.k]?`<div class="fix ${q.length?'warn':''}"><span>${q.length?`Check the ${q.map(x=>({side:'over or under',line:'line',stat:'stat'})[x]).join(' and ')}`:D.built?'Change the line':'Wrong? Fix it'}</span><button data-sl="${m.id}|${i}|flip">${L.side==='over'?'Over':'Under'} ⇄</button><button data-sl="${m.id}|${i}|dn" aria-label="Lower the line">−</button><b>${L.line}</b><button data-sl="${m.id}|${i}|up" aria-label="Raise the line">+</button></div>`:''}</div>`};
  let tail='';
  if(n){
-  const all=ok.reduce((a,x)=>a*(isOut(x.L.p&&x.L.p.inj)?0:x.G.mp),1),worst=[...ok].sort((x,y)=>x.G.mp-y.G.mp)[0],outs=ok.filter(x=>x.L.p&&isOut(x.L.p.inj)),qs=ok.filter(x=>x.L.p&&x.L.p.inj&&!isOut(x.L.p.inj)&&x.L.p.inj.s!=='Probable');
+  const all=ok.reduce((a,x)=>a*(isOut(x.L.p&&x.L.p.inj)?0:x.G.mp),1),worst=[...ok].filter(x=>!x.G.fin).concat(ok).slice(0,Math.max(1,ok.filter(x=>!x.G.fin).length)).sort((x,y)=>x.G.mp-y.G.mp)[0],outs=ok.filter(x=>x.L.p&&isOut(x.L.p.inj)),qs=ok.filter(x=>x.L.p&&x.L.p.inj&&!isOut(x.L.p.inj)&&x.L.p.inj.s!=='Probable');
   const M=D.meta||{};let pay=null,ps='';
-  if(M.odds!=null){pay=dec(M.odds);ps=fmtO(M.odds)+' on your slip'}else if(M.stake&&M.pay){pay=(M.pay+(M.net?M.stake:0))/M.stake;ps='the payout on your slip'}else if(D.dfs&&POWER[n]&&J.length===n){pay=POWER[n];ps=`a typical ${pay}x power play`}else if(n===J.length&&ok.every(x=>x.L.odds!=null)){pay=ok.reduce((a,x)=>a*dec(x.L.odds),1);ps='the odds on each leg'}
-  if(J.length>n)pay=null;const need=pay?1/pay:null,e=pay?all*pay-1:null;const gm=ok.map(x=>x.L.p?(x.L.p.nx?[x.L.p.t,x.L.p.nx[0]].sort().join():x.i+''):[x.G.M.a,x.G.M.h].sort().join()),same=gm.length!==new Set(gm).size;
-  const chk=ok.some(x=>(x.L.q||[]).length)||J.length>n,v=chk&&!outs.length?['Check legs','var(--warn)','#3a300c']:outs.length?['No bet','var(--miss)','#3a1222']:n<2?ok[0].G.v:pay?(e>.15?['Good bet','var(--hit)','#0c3a2c']:e>-.05?['Fair price','var(--warn)','#3a300c']:['Pass','var(--miss)','#3a1222']):['Need odds','var(--dim)','var(--bg2)'];
-  const r=[];if(chk)r.push(li('First',J.length>n?'I couldn\'t read every leg, so this only covers the ones I could.':'I had to guess the parts marked in yellow. Fix them and this updates.'));if(n>1)r.push(li('Chance every leg hits',`${outs.length?0:(all*100).toFixed(1)}%${same?'. Some legs are from the same game, so the real chance can be higher or lower':''}.`));
-  if(outs.length);else if(need&&n>1)r.push(li('Price',`Based on ${ps}, it has to hit ${(need*100).toFixed(1)}% of the time to break even. ${e>0?`The model sees about $${(e*10).toFixed(2)} of extra value per $10.`:`The model expects you to lose about $${(-e*10).toFixed(2)} per $10 over time.`}`));else if(n>1)r.push(li('Price','I couldn\'t find the total odds. Type them, like “odds +550”, and I\'ll grade the whole slip.'));
+  if(M.odds!=null){pay=dec(M.odds);ps=fmtO(M.odds)+' on your slip'}else if(M.stake&&M.pay){pay=(M.pay+(M.net?M.stake:0))/M.stake;ps='the payout on your slip'}else if(D.dfs&&POWER[n]&&J.length===n){pay=POWER[n];ps=`a typical ${pay}x power play`}else if(n===J.length&&ok.every(x=>x.L.odds!=null)){pay=ok.reduce((a,x)=>a*dec(x.L.odds),1);ps=TT.length?'multiplying the price on each leg':'the odds on each leg'}
+  if(J.length>n||D.want>J.length&&ps!=='multiplying the price on each leg')pay=null;const need=pay?1/pay:null,e=pay?all*pay-1:null;const gm=ok.map(x=>x.L.ten?x.L.A+x.L.B:x.L.p?(x.L.p.nx?[x.L.p.t,x.L.p.nx[0]].sort().join():x.i+''):[x.G.M.a,x.G.M.h].sort().join()),same=gm.length!==new Set(gm).size;
+  const chk=ok.some(x=>(x.L.q||[]).length)||J.length>n,v=wait?['Checking','var(--dim)','var(--bg2)']:ok.some(x=>x.G.fin&&!x.G.mp)?['Lost','var(--miss)','#3a1222']:TT.length&&TT.every(x=>x.G&&x.G.un)&&TT.length===n?['Not checked','var(--dim)','var(--bg2)']:chk&&!outs.length?['Check legs','var(--warn)','#3a300c']:outs.length?['No bet','var(--miss)','#3a1222']:n<2?ok[0].G.v:pay?(e>.15?['Good bet','var(--hit)','#0c3a2c']:e>-.05?['Fair price','var(--warn)','#3a300c']:['Pass','var(--miss)','#3a1222']):['Need odds','var(--dim)','var(--bg2)'];
+  const r=[];if(D.want>J.length)r.push(li('Missing legs',`Your slip says ${D.want} picks and I can see ${J.length}. This only covers the ones in the photo.`));if(chk)r.push(li('First',J.length>n?'I couldn\'t read every leg, so this only covers the ones I could.':'I had to guess the parts marked in yellow. Fix them and this updates.'));if(n>1)r.push(li('Chance every leg hits',`${outs.length?0:(all*100).toFixed(1)}%${same?'. Some legs are from the same game, so the real chance can be higher or lower':''}.`));
+  if(outs.length||wait);else if(need&&n>1)r.push(li('Price',`Based on ${ps}, it has to hit ${(need*100).toFixed(1)}% of the time to break even. ${e>0?`The model sees about $${(e*10).toFixed(2)} of extra value per $10.`:`The model expects you to lose about $${(-e*10).toFixed(2)} per $10 over time.`}`));else if(n>1)r.push(li('Price','I couldn\'t find the total odds. Type them, like “odds +550”, and I\'ll grade the whole slip.'));
   const lvn=ok.some(x=>x.G.live||x.G.le);if(lvn)r.push(li('Live','Anyone playing right now is graded on this game. If the slip is for a later game, tap “Next game”.'));
-  if(ok.some(x=>!INJ[x.L.p?x.L.p.sp:x.L.sp].length))r.push(li('Injuries',"The injury list hasn't loaded, so I haven't checked who is playing. Look before you bet."));
+  if(ok.some(x=>!x.L.ten&&!INJ[x.L.p?x.L.p.sp:x.L.sp].length))r.push(li('Injuries',"The injury list hasn't loaded, so I haven't checked who is playing. Look before you bet."));
+  if(TT.some(x=>x.L.pm&&x.L.pm.live&&!x.L.pm.fin))r.push(li('Live','A match on here has already started, so its price has moved since you made the slip.'));
+  if(TT.length&&!wait){const un=TT.filter(x=>x.G&&x.G.un).length;if(un)r.push(li('Not checked',`${un} ${un===1?'pick has':'picks have'} no second price, so I used your slip's own number for ${un===1?'it':'them'}.`));
+   if(n>1&&all>0&&all<1&&!(D.want>J.length)&&J.length===n)r.push(li('Fair payout',`At these chances, $10 should pay back about $${(10/all).toFixed(all>.1?2:0)}. If your app offers less, you're paying extra for the combo.`))}
   if(outs.length)r.push(li('Out',outs.map(x=>x.L.p.n).join(', ')+' won\'t play. Swap that leg.'));if(qs.length)r.push(li('Keep an eye on',qs.map(x=>`${x.L.p.n} (${x.L.p.inj.s.toLowerCase()})`).join(', ')+'.'));
-  if(n>2&&!outs.length)r.push(li('Weakest leg',`${legName(worst.L)} at ${Math.round(worst.G.mp*100)}%. Without it, the rest hit together ${(all/worst.G.mp*100).toFixed(1)}% of the time.`));
+  if(n>2&&!outs.length&&!wait&&worst.G.mp>0)r.push(li('Weakest leg',`${legName(worst.L)} at ${Math.round(worst.G.mp*100)}%. Without it, the rest hit together ${(all/worst.G.mp*100).toFixed(1)}% of the time.`));
   tail=`<div class="ans chatans"><div class="hd"><div><h3>${n>1?`${D.built?'This':'Your'} ${n}-leg slip`:'Your slip'}</h3></div><div></div><div class="verdict" style="color:${v[1]};background:${v[2]};border:1px solid ${v[1]}">${v[0]}${n>1?`<small>${(all*100).toFixed(all<.1?1:0)}% to hit</small>`:''}</div></div>${r.length?`<ul>${r.join('')}</ul>`:''}<div class="achips">${ok.some(x=>x.L.p)?`<button class="pill" data-sl="${m.id}|0|load">Load into Parlay builder</button>`:''}${lvn?'<button class="pill" data-askq="Grade it for the next game">Next game</button>':''}</div></div>`;
  }
  return `<div class="bub">${D.built?'Here\'s one from different games, using real prices. More legs means it hits less often, so keep it small.':n?`I read ${J.length} leg${J.length===1?'':'s'}. Make sure they match your slip.`:"I couldn't read any legs."}</div>${J.map(row).join('')}${tail}`;
@@ -1339,9 +1343,12 @@ function answer(text,photo){
  const lastSlip=chatOf(CHERE).reverse().find(m=>m.slip),od=low.match(/^(?:the )?(?:total )?(?:odds|parlay odds|price)?\s*(?:are|is|at|of)?\s*([+-]\d{3,5})$/);
  if(NXG&&CTX&&CTX.slip&&lastSlip&&raw.length<45&&!/\d/.test(raw))return {slip:{...lastSlip.slip,legs:lastSlip.slip.legs.map(x=>({...x,nx:1,le:null}))}};
  if(od&&CTX&&CTX.slip&&lastSlip){lastSlip.slip.meta={odds:+od[1]};return {slip:{...lastSlip.slip,legs:lastSlip.slip.legs.map(x=>({...x}))}}}
+ /* tennis legs are read first, so a tennis name isn't mistaken for an NBA or NFL player */
+ const TS1=photo||raw.includes('\n')?tenSlip(raw):null;
+ if(TS1){const R=readSlip(TS1.rest),more=R.legs.filter(L=>L.p?L.k&&L.side&&(L.line!=null||YN[L.k]):L.kind);more.forEach(fixLeg);return {slip:{legs:[...TS1.legs,...more],meta:R.meta,want:TS1.want}}}
  /* a pasted slip, or several legs in one message */
  const S=readSlip(raw.replace(/,\s+(?=[A-Z])/g,'\n'),!photo&&raw.includes('\n')),good=S.legs.filter(L=>L.p?(L.line!=null||YN[L.k]):L.kind);
- if(photo||good.length>1||raw.includes('\n')&&S.legs.length){if(!S.legs.length&&TEN&&tenNames(raw).some(x=>x.full))return bub('That looks like a tennis slip. I can\'t grade tennis from a photo yet, but type one bet at a time, like “Sinner -4.5 games vs Alcaraz”, and I\'ll check it.');if(!S.legs.length)return bub("I couldn't find any players or teams I know in that. A straight, uncropped screenshot of the slip works best, or type the legs one per line.");S.legs.forEach(fixLeg);return {slip:S}}
+ if(photo||good.length>1||raw.includes('\n')&&S.legs.length){if(!S.legs.length)return bub("I couldn't find any players or teams I know in that. A straight, uncropped screenshot of the slip works best, or type the legs one per line.");S.legs.forEach(fixLeg);return {slip:S}}
  if(/^(?:hi|hey|hello|yo|sup|what'?s up|wassup)\b[\s!.?]*$/.test(low))return bub('Hey! Tell me a bet and I\'ll tell you what I think of it. A few ideas:')+chipsQ(askEx());
  if(/^(?:thanks?|thank you|thx|ty|ok|okay|cool|nice|bet|got it)\b[\s!.]*$/.test(low))return bub('Anytime. Good luck, and keep it fun.');
  for(const [re,a] of GLOSS)if(re.test(low)&&!/\d/.test(low))return bub(a);
@@ -1405,7 +1412,7 @@ function ask(text,shown,w=here()){
  text=(text||'').trim().slice(0,3000);if(!text)return;
  CHAT.push({id:chatN++,w,me:true,html:`<div class="bub me">${esc(shown||text).replace(/\n/g,'<br>')}</div>`});reply(()=>answer(text),w);
 }
-function reply(f,w=''){let r;enter(w);try{r=f()}catch(e){console.error(e);r=bub('Something went wrong reading that. Try wording it another way.')}const m={id:chatN++,w};if(r&&r.slip){m.slip=r.slip;CTX={slip:true}}else m.html=r;if(CTX&&CTX.ten)m.tenS=CTX.ten;leave();CHAT.push(m);if(CHAT.length>60)CHAT.splice(0,CHAT.length-60);showChat(true,w)}
+function reply(f,w=''){let r;enter(w);try{r=f()}catch(e){console.error(e);r=bub('Something went wrong reading that. Try wording it another way.')}const m={id:chatN++,w};if(r&&r.slip){m.slip=r.slip;CTX={slip:true};tenFill(m)}else m.html=r;if(CTX&&CTX.ten)m.tenS=CTX.ten;leave();CHAT.push(m);if(CHAT.length>60)CHAT.splice(0,CHAT.length-60);showChat(true,w)}
 const msgHTML=m=>`<div class="msg ${m.me?'mine':''}" data-m="${m.id}">${m.slip?slipCard(m):m.html}</div>`;
 function showChat(jump,w=''){
  let c;if(w){if(here()!==w)return;c=$('pchat');if(!c)return;$('pchathi').hidden=chatOf(w).length>0}
@@ -1538,8 +1545,8 @@ async function ocr(canvas){
  const at=f=>new URL('ocr/'+f,location.href).href;
  if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=at('tesseract.min.js');s.onload=ok;s.onerror=()=>{s.remove();no(new Error('load'))};document.head.append(s)});
  if(!ocrW){const w=await Tesseract.createWorker('eng',1,{workerPath:at('worker.min.js'),corePath:at('tesseract-core-simd-lstm.wasm.js'),langPath:at('').replace(/\/$/,''),workerBlobURL:false,logger:m=>ocrSay(m)});ocrW=w}
- await ocrW.setParameters({tessedit_pageseg_mode:'6'});const t=(await ocrW.recognize(canvas)).data.text,score=x=>{const L=readSlip(x).legs;return L.reduce((a,l)=>a+(l.p?1+(l.k?1:0)+(l.side?1:0)+(l.line!=null?1:0):l.kind?4:.5),0)-L.length*4*.75},s1=score(t),n=readSlip(t).legs.length;
- if(n&&s1>=n-.01)return t;
+ await ocrW.setParameters({tessedit_pageseg_mode:'6'});const t=(await ocrW.recognize(canvas)).data.text,tsc=x=>{const T=tenSlip(x);return T?T.legs.reduce((a,l)=>a+(l.bad?.3:l.odds==null?1:2),0):0},T1=tenSlip(t);if(T1&&T1.legs.every(l=>l.ten&&l.odds!=null)&&T1.legs.length>=T1.want)return t;const score=x=>{const q=tsc(x);if(q)return q;const L=readSlip(x).legs;return L.reduce((a,l)=>a+(l.p?1+(l.k?1:0)+(l.side?1:0)+(l.line!=null?1:0):l.kind?4:.5),0)-L.length*4*.75},s1=score(t),n=readSlip(t).legs.length;
+ if(!T1&&n&&s1>=n-.01)return t;
  /* pick'em cards put numbers and buttons in columns: look again for loose words, in both colours, and rebuild the rows by position */
  await ocrW.setParameters({tessedit_pageseg_mode:'11'});const words=async()=>((await ocrW.recognize(canvas,{},{text:true,blocks:true})).data.blocks||[]).flatMap(b=>b.paragraphs.flatMap(p=>p.lines.flatMap(l=>l.words))).filter(w=>w.confidence>35&&/[a-z0-9↑↓]/i.test(w.text)).map(w=>({t:w.text,c:w.confidence,...w.bbox,m:(w.bbox.y0+w.bbox.y1)/2}));
  const A=await words(),x=canvas.getContext('2d');x.globalCompositeOperation='difference';x.fillStyle='#fff';x.fillRect(0,0,canvas.width,canvas.height);x.globalCompositeOperation='source-over';
@@ -1552,15 +1559,16 @@ async function slipPhoto(file,w=here()){
  const me={id:chatN++,w,me:true,html:'<div class="bub me">📷 My slip</div>'},wait={id:chatN++,w,html:bub('<span id="ocrp">Opening your photo…</span>')};CHAT.push(me,wait);showChat(true,w);
  const done=f=>{CHAT.splice(CHAT.indexOf(wait),1);reply(f,w)};
  try{
-  const {c,thumb}=await prepPhoto(file);me.html=`<div class="bub me"><img src="${thumb}" alt="Your slip"></div>`;showChat(true,w);
+  loadTen().then(()=>pullTen()).catch(()=>{});const {c,thumb}=await prepPhoto(file);me.html=`<div class="bub me"><img src="${thumb}" alt="Your slip"></div>`;showChat(true,w);
   ocrSay=m=>{const e=$('ocrp');if(e)e.textContent=m.status==='recognizing text'?`Reading your slip… ${Math.round(m.progress*100)}%`:'Getting the reader ready. The first time takes a little longer…'};
-  const txt=await ocr(c);window.__ocr=txt;done(()=>txt.trim().length<4?bub("I couldn't see any text in that photo. Try a straight, sharp screenshot, or type the legs."):answer(txt,true));
+  await loadTen().catch(()=>{});const txt=await ocr(c);window.__ocr=txt;done(()=>txt.trim().length<4?bub("I couldn't see any text in that photo. Try a straight, sharp screenshot, or type the legs."):answer(txt,true));
  }catch(e){console.error(e);ocrW=null;done(()=>bub("I couldn't read that photo on this device. You can type or paste the legs instead, one per line."))}
 }
 function slipEdit(s){
  const [id,i,op]=s.split('|'),m=CHAT.find(x=>x.id===+id);if(!m||!m.slip)return;const L=m.slip.legs[+i];
  if(op==='load'){pushHist();for(const L of m.slip.legs)if(L.p&&L.k&&L.line!=null&&st.slip.length<12&&!st.slip.some(x=>x.key===L.p.key&&x.k===L.k))st.slip.push({key:L.p.key,k:L.k,side:L.side,line:L.line});if(m.slip.dfs)st.mode='power';st.sel=null;try{history.replaceState(null,'','#parlay')}catch(_){}st.view='parlay';render();$('main').scrollTop=0;return}
- if(op==='rm'){m.slip.legs.splice(+i,1);if(m.slip.meta)m.slip.meta={}}
+ if(L.ten&&op==='flip'){if(['total','sets'].includes(L.mk))L.side=L.side==='over'?'under':'over';else{L.who=L.who==='a'?'b':'a';if(L.mk==='spread')L.line=-L.line}L.odds=null}
+ else if(op==='rm'){m.slip.legs.splice(+i,1);if(m.slip.meta)m.slip.meta={}}
  else{if(op==='flip'){L.side=L.side==='over'?'under':'over';L.q=(L.q||[]).filter(x=>x!=='side')}else{L.line=Math.max(.5,L.line+(op==='up'?1:-1)*(L.line%1?1:.5));L.q=(L.q||[]).filter(x=>x!=='line')}}
  const e=document.querySelector(`.msg[data-m="${id}"]`);if(e)e.innerHTML=slipCard(m);
 }
@@ -2657,6 +2665,71 @@ function tenAnswer(raw,low){
  if(s.mk==='win'&&o==null&&!pre){const f=M.p>=.5?s.a:s.b;pre=bub(`I'd expect <b>${esc(tP(f).n)}</b> to win, about ${Math.round(Math.max(M.p,1-M.p)*100)}% of the time on ${SFN[s.sf]}. Expected score is around ${(M.ga+M.gb).toFixed(0)} total games.`)}
  CTX={ten:s};if(!TPM[tenKey(s.a,s.b)])tenPrices(s.a,s.b).then(()=>{if(TPM[tenKey(s.a,s.b)].L.length){const m=CHAT.find(m=>m.tenS===s);if(m){m.html=pre+tenCard(s,1);const e=document.querySelector(`.msg[data-m="${m.id}"]`);if(e)e.innerHTML=m.html}}}).catch(()=>{});
  return pre+tenCard(s,1)+chipsQ(s.mk==='win'?[`Over ${tenLine(M,'total','a',s.bo)} games?`,`${tLast(s.a)} ${fmtL(tenLine(M,'spread','a',s.bo))} games?`,`On ${s.sf==='C'?'grass':'clay'}?`]:['Who wins?',...(s.mk==='spread'?[]:[`What about the ${s.side==='over'?'under':'over'}?`])]);
+}
+
+/* ---------- tennis slips, from a photo or pasted text ---------- */
+const TSLIP=/\b[mw](?:15|25|35|50|75|100|125)\b|\batp\b|\bwta\b|\bitf\b|\butr\b|challenger|tennis|wimbledon|roland garros|french open|australian open|total games|game (?:spread|handicap)|(?:1st|first) set|set (?:1|winner)\b/i;
+const editD=(a,b)=>{let r=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(r[j]+1,n[j-1]+1,r[j-1]+(a[i-1]!==b[j-1]));r=n}return r[b.length]};
+/* photos misread a letter here and there, so long names may be slightly off */
+const wordEq=(a,b)=>{const n=Math.min(a.length,b.length);return a===b||n>3&&editD(a,b)<=(n>6?2:1)};
+const tWords=x=>nameKey(x||'').split(' ').filter(w=>w.length>1),tSame=(x,y)=>{const B=tWords(y);return tWords(x).filter(w=>B.some(b=>wordEq(w,b))).length};
+let TSUR=null;const tSur=x=>{if(!TSUR||TSUR.d!==TEN)TSUR={d:TEN,s:new Set(Object.values(TEN.players).map(p=>tWords(p.n).pop()))};return x.split('/').some(q=>TSUR.s.has(tWords(q).pop()))};
+const tLastW=x=>x.split('/').map(p=>tWords(p).pop()||'').join(' ').trim();
+/* just the names from one line of a slip: no times, prices, icons or buttons */
+const slipName=x=>x.replace(/^[^:]*[a-z]{3}[^:]*:\s+(?=[A-Z])/i,'').replace(/\b(?:today|tomorrow|tonight|mon|tue|wed|thu|fri|sat|sun)(?:s|nes|rs|ur)?(?:day)?\b.*$/i,'').replace(/\d[\d:.]*\s*[ap]\.?m\b.*$/i,'').replace(/[+-]?\d.*$/,'').replace(/\b(?:over|under|money ?line|match winner|to win|winner)\b.*$/i,'').replace(/[^\p{L}\/'’. -]/gu,' ').replace(/\s+/g,' ').replace(/^(?:\S{1,2}\s+|[^\p{L}]+)+(?=\p{Lu}\S{2,})/u,'').replace(/(?:\s+[xX]|[\s/.'-]+)+$/,'').trim();
+function tenSlip(text){
+ if(!TEN)return null;const L=text.split(/\n|;|•|\|/).map(l=>l.replace(/[−–—]/g,'-').trim()).filter(l=>l.length>1),M=[],used=new Set(),legs=[];
+ L.forEach((l,i)=>{const m=l.match(/^(.+?)\s+(?:vs?\.?|versus|@)\s+(.+)$/i);if(!m)return;const A=slipName(m[1]),B=slipName(m[2]);if(tWords(A).length&&tWords(B).length&&!teamsIn(A)&&!teamsIn(B))M.push({i,A,B})});
+ const known=l=>tenNames(l).find(x=>x.full);
+ if(!TSLIP.test(text)&&!M.some(m=>known(L[m.i])||tSur(m.A)&&tSur(m.B))&&!L.some(l=>known(l)&&!namesIn(l,false).some(h=>h.n>1)))return null;
+ const isM=i=>M.some(m=>m.i===i),near=i=>[M.filter(m=>m.i<i).pop(),M.find(m=>m.i>i)].filter(Boolean),pct=l=>{const m=l.match(/(?:^|\s)(\d{1,2})\s?%/);return m&&+m[1]?american(cl(+m[1]/100,.01,.99)):null};
+ const P=[];L.forEach((l,i)=>{if(isM(i))return;const n=slipName(l);let best=null;
+  if(n)for(const m of near(i)){const a=tSame(n,m.A),b=tSame(n,m.B);if(a!==b&&(!best||Math.max(a,b)>best.s))best={m,who:a>b?'a':'b',s:Math.max(a,b)}}
+  const t=l.match(/\b(over|under)\s*(\d{1,2}(?:\.5)?)\b/i);if(best)P.push({i,l,n,t,...best});else if(t&&near(i).length&&!namesIn(l,false).length)P.push({i,l,t,m:near(i)[0],who:'a',tot:1});
+  else{const k=known(l);if(k&&!namesIn(l,false).some(h=>h.n>1)&&!M.length)P.push({i,l,t,n:tP(k.i).n,m:{A:tP(k.i).n,B:null,i},who:'a'})}});
+ /* when the match is printed under the pick, a pick belongs to the match below it */
+ if(M.length&&P.length&&P[0].i<M[0].i)for(const p of P)if(p.tot)p.m=M.find(m=>m.i>p.i)||p.m;
+ P.forEach((p,x)=>{const end=Math.min(P[x+1]?P[x+1].i:L.length,p.i+4);let w=p.l;for(let i=p.i+1;i<end&&!(isM(i)&&i!==p.m.i);i++)w+='\n'+L[i];
+  const sg=p.l.match(/(?:^|\s)([+-]\d{1,2}(?:\.5)?)(?![\d.%])/),mk=p.t?+p.t[2]<6?'sets':p.tot?'total':'pgames':/(?:1st|first) set|\bset 1\b/i.test(w)?'set1':sg&&Math.abs(+sg[1])<16?'spread':'win',o=oddsIn(p.l)??pct(p.l)??oddsIn(w)??pct(w);
+  const same=legs.find(q=>q.m===p.m&&q.mk===mk);used.add(p.i);if(p.m.B)used.add(p.m.i);if(same){if(same.odds==null)same.odds=o;return}
+  let {A,B}=p.m;if(p.n&&tWords(p.n).length>tWords(p.who==='a'?A:B).length)p.who==='a'?A=p.n:B=p.n;
+  legs.push({ten:1,sp:'TEN',m:p.m,A,B,who:p.who,mk,side:p.t?p.t[1].toLowerCase():'over',line:p.t?+p.t[2]:mk==='spread'?+sg[1]:null,odds:o,load:1})});
+ for(const m of M)if(!legs.some(q=>q.m===m)){used.add(m.i);legs.push({m,bad:`${m.A} vs ${m.B}`,why:"I couldn't tell which side you picked."})}
+ if(!legs.some(q=>q.ten))return null;legs.sort((a,b)=>a.m.i-b.m.i);legs.forEach(q=>{delete q.m});
+ const w=text.match(/\b(\d{1,2})[\s-]*(?:picks?|legs?|selections?)\b/i);return {legs:legs.slice(0,15),rest:L.filter((_,i)=>!used.has(i)).join('\n'),want:w?+w[1]:0};
+}
+const tenId=n=>{if(!n||n.includes('/'))return null;tenNames('');return TN.full[nameKey(n)]||null};
+/* find each match on Polymarket: it covers the small tournaments the player data doesn't */
+async function tenFind1(L){
+ const num=x=>{try{return JSON.parse(x)}catch(e){return []}},a=tLastW(L.A),b=L.B?tLastW(L.B):'',duo=/\//.test(L.A+(L.B||''));
+ for(const q of [...new Set([(a+' '+b).trim(),L.who==='b'?b:a,L.who==='b'?a:b])].filter(Boolean)){
+  let hit=null;const j=await Promise.race([getJ(GAMMA+'/public-search?limit_per_type=20&events_status=active&q='+encodeURIComponent(q)),new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),9000))]).catch(()=>({}));
+  for(const ev of j.events||[]){const t=+new Date(ev.startTime||ev.endDate||0);if(ev.closed||t<Date.now()-12*36e5||t>Date.now()+12*864e5||!/^(?:atp|wta|itf|utr|chall)/.test(ev.slug||'')&&!(ev.tags||[]).some(x=>x.slug==='tennis'))continue;
+   for(const m of ev.markets||[]){const o=num(m.outcomes),p=num(m.outcomePrices).map(Number);if(m.sportsMarketType!=='moneyline'||o.length!==2||!(p[0]>=0)||/\//.test(o[0])!==duo||m.spread!=null&&+m.spread>.12)continue;
+    const f=(x,y)=>{const A=tSame(L.A,x),B=L.B?tSame(L.B,y):0;return A&&B?A+B+2:Math.max(L.who==='a'?A:0,L.who==='b'?B:0)>1?2:0},s=f(o[0],o[1]),r=f(o[1],o[0]);if(Math.max(s,r)&&(!hit||Math.max(s,r)>hit.s))hit={s:Math.max(s,r),o:s>=r?o:[o[1],o[0]],p:s>=r?p:[p[1],p[0]],t,lab:(ev.title||'').split(':')[0]}}}
+  if(hit){L.A=hit.o[0];L.B=hit.o[1];L.pm={p:hit.p,t:hit.t,lab:hit.lab,fin:Math.max(...hit.p)>=.995&&hit.t<Date.now(),live:hit.t<Date.now()};return}
+ }
+}
+async function tenFill(m){
+ const T=m.slip.legs.filter(L=>L.ten&&L.load);if(!T.length)return;
+ await Promise.all(T.map(async L=>{try{await tenFind1(L)}catch(e){}L.ia=tenId(L.A);L.ib=tenId(L.B);if(L.ia&&!L.ib&&!L.B){const n=tenNext(L.ia);if(n){L.ib=n.a===L.ia?n.b:n.a;L.B=tP(L.ib).n}}if(L.ia&&L.ib&&tP(L.ia).t!==tP(L.ib).t)L.ib=null;if(L.ia&&L.ib&&L.mk!=='win')await tenPrices(L.ia,L.ib).catch(()=>{});L.load=0}));
+ const e=document.querySelector(`.msg[data-m="${m.id}"]`);if(e)e.innerHTML=slipCard(m);
+}
+const tenLegName=L=>{const n=(L.who==='b'?L.B:L.A)||'?';return L.mk==='win'?n+' to win':L.mk==='set1'?n+' to win the first set':L.mk==='spread'?`${n} ${fmtL(L.line)} games`:L.mk==='pgames'?`${n} ${L.side} ${L.line} games`:`${L.side==='over'?'Over':'Under'} ${L.line} ${L.mk==='sets'?'sets':'games'}`};
+function gradeTen(L){
+ const slip=L.odds==null?null:impl(L.odds),f=L.who==='b'?1:0,G={M:{a:L.A,h:L.B||''},slip,mkt:null,mod:null};
+ if(L.load)return {...G,mp:slip,v:['Checking','var(--dim)','var(--bg2)'],wait:1};
+ if(L.mk==='win'&&L.pm){if(L.pm.fin){const w=L.pm.p[f]>.5;return {...G,mp:w?1:0,fin:1,v:w?['Won','var(--hit)','#0c3a2c']:['Lost','var(--miss)','#3a1222']}}G.mkt=L.pm.p[f]}
+ if(L.ia&&L.ib&&!(L.pm&&L.pm.live)){const n=tenNext(L.ia,L.ib),s={a:L.ia,b:L.ib,sf:n?n.sf:'H',bo:n?n.bo:3,mk:L.mk,who:L.who,side:L.side,line:L.line},M=tenModel(s.a,s.b,s.sf,s.bo);if(M.thin>=20)G.mod=tenProb(M,s.mk,s.who,s.side,s.line);if(L.mk!=='win'){const q=TPM[tenKey(s.a,s.b)],x=f?s.b:s.a,l=q&&q.L.find(l=>l.mk===s.mk&&(l.x==null||l.x===x)&&(l.side==null||l.side===s.side)&&(l.line==null||l.line===s.line));if(l)G.mkt=cl(impl(l.price)-.01,.01,.99)}}
+ /* the market knows about injuries and tiredness, so the model only nudges it */
+ const base=G.mkt??slip,mp=G.mod==null?base:base==null?G.mod:cl(base+cl(.25*(G.mod-base),-.05,.05),.01,.99);if(mp==null)return null;
+ const e=slip==null?null:mp-slip;return {...G,mp,e,un:G.mkt==null&&G.mod==null,v:G.mkt==null&&G.mod==null?['Not checked','var(--dim)','var(--bg2)']:L.pm&&L.pm.live?['Live','var(--cy)','var(--bg2)']:e==null?['Fair '+fmtO(american(cl(mp,.02,.98))),'var(--cy)','var(--bg2)']:e>.02?['Good price','var(--hit)','#0c3a2c']:e>-.025?['Fair price','var(--warn)','#3a300c']:['Overpriced','var(--miss)','#3a1222']};
+}
+function tenRow(m,L,i,G){
+ const id=L.who==='b'?L.ib:L.ia,nm=(L.who==='b'?L.B:L.A)||'?',op=L.who==='b'?L.A:L.B,duo=nm.includes('/'),tot=['total','sets'].includes(L.mk),P=x=>Math.round(x*100)+'%',mine=G&&G.slip!=null?`your slip has ${P(G.slip)}`:'',small=!!(L.pm&&/^[MW]\d/.test(L.pm.lab)),yr=new Date(Date.now()-365*864e5).toISOString().slice(2,10),w=id?tenLog(id).filter(x=>x.d>=yr).slice(-10):[];
+ const why=!G?"I couldn't find a price or enough matches for this one. Check the spelling, or type it with the odds.":G.wait?'Looking for live prices…':G.fin?'This match is over.':G.mkt!=null?`Polymarket ${L.pm&&L.pm.live?'has it live at':'has'} ${P(G.mkt)}${mine?`, ${mine}`:''}.`:G.mod!=null?`The model says ${P(G.mod)}${mine?`, ${mine}`:''}.`:`No other price or stats for this ${duo?'doubles pair':'match'}, so ${P(G.slip)} is just your slip's number.`;
+ const form=w.length>=5&&!tot?` Won ${w.filter(x=>x.w===id).length} of the last ${w.length} ${small?'at bigger events, which are tougher than this one':'on file'}.`:'';
+ return `<div class="sleg"><div class="leg">${id&&!tot?tFace(id):`<span class="av" style="--tc:#1f6b57">${tot?'🎾':esc(initials(duo?nm.split('/').map(x=>tWords(x).pop()||'').join(' '):nm))}</span>`}<div><b>${esc(tenLegName(L))}</b><small>${esc([tot?`${L.A} vs ${L.B}`:op?'vs '+op:'',L.pm?L.pm.lab:'',L.pm&&!L.pm.fin?L.pm.live?'LIVE':new Date(L.pm.t).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'}):''].filter(Boolean).join(' · '))}</small></div><span class="lp" style="color:${G?G.v[1]:'var(--faint)'}">${G&&G.mp!=null?P(G.mp):'?'}<small>${G?G.v[0]:'No data'}</small></span><button class="x" data-sl="${m.id}|${i}|rm" aria-label="Remove leg">✕</button></div><div class="fix"><span>${esc(why+form)}</span>${tot||L.B?`<button data-sl="${m.id}|${i}|flip" aria-label="Switch to the other side">⇄</button>`:''}</div></div>`;
 }
 
 async function load(){

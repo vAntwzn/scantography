@@ -15,6 +15,7 @@ prediction markets and pick'em apps.
   It starts from season scoring blended with the betting line, minus injured players, or from the live score and clock.
 - The Ask page is a rule-based helper inside `site/index.html`: it matches questions to players, teams, stats and lines and answers from the same data. No AI service is involved.
   Slip photos are read on the device with Tesseract.js (`site/ocr/`, Apache-2.0, loaded only when a photo is picked).
+  Tennis slips work too: each match is looked up on Polymarket, which also covers the small ITF events, and picks with no second price say "Not checked".
 - Player pages compare a line with others at the same position: how similar players did against the same opponent, and any players you add (kept on the device).
 - `scripts/build_data.py` builds `data.json` from public nflverse and sportsdataverse data. Those sources publish about once a day.
 - Double-doubles and triple-doubles come from the game logs, with Kalshi prices when it lists them. The chance is based on how high a player's
